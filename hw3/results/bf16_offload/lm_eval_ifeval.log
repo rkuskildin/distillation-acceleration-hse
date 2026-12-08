@@ -1,0 +1,2440 @@
+2026-12-08:14:57:47 WARNING  [config.evaluate_config:337] --limit SHOULD ONLY BE USED FOR TESTING. REAL METRICS SHOULD NOT BE COMPUTED USING LIMIT.
+2026-12-08:14:57:50 INFO     [_cli.run:392] Selected Tasks: ['ifeval']
+2026-12-08:14:57:50 INFO     [evaluator:214] Setting random seed to 0 | Setting numpy seed to 1234 | Setting torch manual seed to 1234 | Setting fewshot manual seed to 1234
+2026-12-08:14:57:50 INFO     [evaluator:239] Initializing local-chat-completions model, with arguments: {'model': 'bf16_offload', 'base_url': 'http://127.0.0.1:8090/v1/chat/completions', 'num_concurrent': 16, 'max_retries': 3, 'tokenizer_backend': None}
+2026-12-08:14:57:50 INFO     [models.api_models:176] Using max length 2048 - 1
+2026-12-08:14:57:50 INFO     [models.api_models:197] Using tokenizer None
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-08:14:57:53 INFO     [evaluator_utils:472] Selected tasks:
+2026-12-08:14:57:53 INFO     [evaluator_utils:506] Task: ifeval (ifeval/ifeval.yaml)
+2026-12-08:14:57:53 INFO     [evaluator:314] ifeval: Using gen_kwargs: {'until': [], 'do_sample': False, 'temperature': 0.0, 'max_gen_toks': 1280}
+2026-12-08:14:57:53 INFO     [api.task:312] Building contexts for ifeval on rank 0...
+  0%|          | 0/300 [00:00<?, ?it/s]100%|██████████| 300/300 [00:00<00:00, 82176.80it/s]
+2026-12-08:14:57:53 INFO     [evaluator:589] Running generate_until requests
+2026-12-08:14:57:53 INFO     [models.api_models:752] Tokenized requests are disabled. Context + generation length is not checked.
+Requesting API:   0%|          | 0/300 [00:00<?, ?it/s]Requesting API:   0%|          | 1/300 [00:13<1:05:04, 13.06s/it]Requesting API:   1%|          | 2/300 [00:19<45:51,  9.23s/it]  Requesting API:   1%|          | 3/300 [00:36<1:02:15, 12.58s/it]Requesting API:   1%|▏         | 4/300 [00:37<41:00,  8.31s/it]  Requesting API:   2%|▏         | 5/300 [00:54<54:36, 11.11s/it]Requesting API:   2%|▏         | 6/300 [01:00<46:47,  9.55s/it]Requesting API:   2%|▏         | 7/300 [01:49<1:49:01, 22.33s/it]Requesting API:   3%|▎         | 8/300 [01:52<1:19:23, 16.31s/it]Requesting API:   3%|▎         | 9/300 [01:57<1:01:08, 12.61s/it]Requesting API:   3%|▎         | 10/300 [02:09<1:01:19, 12.69s/it]Requesting API:   4%|▎         | 11/300 [02:14<48:55, 10.16s/it]  Requesting API:   4%|▍         | 12/300 [02:14<34:41,  7.23s/it]Requesting API:   4%|▍         | 13/300 [02:30<46:55,  9.81s/it]Requesting API:   5%|▍         | 14/300 [02:47<56:29, 11.85s/it]Requesting API:   5%|▌         | 15/300 [02:55<51:44, 10.89s/it]Requesting API:   5%|▌         | 16/300 [03:02<46:08,  9.75s/it]Requesting API:   6%|▌         | 17/300 [03:05<35:28,  7.52s/it]Requesting API:   6%|▌         | 18/300 [03:07<28:02,  5.97s/it]Requesting API:   6%|▋         | 19/300 [03:08<20:17,  4.33s/it]Requesting API:   7%|▋         | 20/300 [03:11<19:14,  4.12s/it]Requesting API:   7%|▋         | 21/300 [03:22<28:26,  6.12s/it]Requesting API:   7%|▋         | 22/300 [03:30<31:09,  6.72s/it]Requesting API:   8%|▊         | 23/300 [03:32<24:45,  5.36s/it]Requesting API:   8%|▊         | 24/300 [03:34<19:11,  4.17s/it]Requesting API:   8%|▊         | 25/300 [03:36<15:52,  3.46s/it]Requesting API:   9%|▊         | 26/300 [03:37<12:54,  2.83s/it]Requesting API:   9%|▉         | 27/300 [04:04<45:15,  9.95s/it]Requesting API:   9%|▉         | 28/300 [04:06<35:29,  7.83s/it]Requesting API:  10%|▉         | 29/300 [04:17<38:37,  8.55s/it]Requesting API:  10%|█         | 30/300 [04:55<1:18:23, 17.42s/it]Requesting API:  10%|█         | 31/300 [04:59<59:57, 13.37s/it]  2026-12-08:15:02:53 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:02:53 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:02:53 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:02:53 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:02:53 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:02:53 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:02:53 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:02:53 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  11%|█         | 32/300 [05:05<50:01, 11.20s/it]Requesting API:  11%|█         | 33/300 [05:18<52:44, 11.85s/it]Requesting API:  11%|█▏        | 34/300 [05:29<51:48, 11.69s/it]Requesting API:  12%|█▏        | 35/300 [05:31<38:32,  8.73s/it]Requesting API:  12%|█▏        | 36/300 [05:40<38:20,  8.71s/it]Requesting API:  12%|█▏        | 37/300 [05:48<37:28,  8.55s/it]Requesting API:  13%|█▎        | 38/300 [05:56<36:45,  8.42s/it]Requesting API:  13%|█▎        | 39/300 [06:33<1:14:00, 17.01s/it]Requesting API:  13%|█▎        | 40/300 [06:51<1:14:28, 17.19s/it]Requesting API:  14%|█▎        | 41/300 [06:54<56:20, 13.05s/it]  2026-12-08:15:04:50 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:04:50 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  14%|█▍        | 42/300 [06:59<45:16, 10.53s/it]Requesting API:  14%|█▍        | 43/300 [07:04<38:37,  9.02s/it]Requesting API:  15%|█▍        | 44/300 [07:20<46:46, 10.96s/it]Requesting API:  15%|█▌        | 45/300 [07:24<38:16,  9.01s/it]Requesting API:  15%|█▌        | 46/300 [07:36<41:42,  9.85s/it]2026-12-08:15:05:56 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:05:56 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  16%|█▌        | 47/300 [08:19<1:23:36, 19.83s/it]Requesting API:  16%|█▌        | 48/300 [08:27<1:08:33, 16.32s/it]2026-12-08:15:06:24 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:06:24 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  16%|█▋        | 49/300 [08:50<1:15:28, 18.04s/it]Requesting API:  17%|█▋        | 50/300 [09:00<1:05:25, 15.70s/it]Requesting API:  17%|█▋        | 51/300 [09:34<1:28:32, 21.34s/it]Requesting API:  17%|█▋        | 52/300 [09:37<1:05:19, 15.81s/it]2026-12-08:15:07:54 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:07:54 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:07:54 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:07:54 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  18%|█▊        | 53/300 [10:09<1:24:28, 20.52s/it]2026-12-08:15:08:12 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:08:12 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:08:25 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:08:25 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  18%|█▊        | 54/300 [10:46<1:44:26, 25.47s/it]Requesting API:  18%|█▊        | 55/300 [10:50<1:18:14, 19.16s/it]Requesting API:  19%|█▊        | 56/300 [10:56<1:01:13, 15.06s/it]Requesting API:  19%|█▉        | 57/300 [11:04<53:13, 13.14s/it]  Requesting API:  19%|█▉        | 58/300 [11:06<39:45,  9.86s/it]Requesting API:  20%|█▉        | 59/300 [11:11<33:14,  8.28s/it]Requesting API:  20%|██        | 60/300 [11:14<27:13,  6.81s/it]2026-12-08:15:09:27 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:09:27 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  20%|██        | 61/300 [11:35<44:00, 11.05s/it]Requesting API:  21%|██        | 62/300 [11:37<32:51,  8.28s/it]2026-12-08:15:09:51 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:09:51 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:09:58 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:09:58 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  21%|██        | 63/300 [12:15<1:07:49, 17.17s/it]Requesting API:  21%|██▏       | 64/300 [12:26<59:58, 15.25s/it]  Requesting API:  22%|██▏       | 65/300 [12:50<1:09:53, 17.84s/it]Requesting API:  22%|██▏       | 66/300 [12:53<52:03, 13.35s/it]  Requesting API:  22%|██▏       | 67/300 [13:17<1:04:46, 16.68s/it]2026-12-08:15:11:25 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:11:25 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  23%|██▎       | 68/300 [13:48<1:20:27, 20.81s/it]Requesting API:  23%|██▎       | 69/300 [13:49<58:08, 15.10s/it]  2026-12-08:15:11:43 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:11:43 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  23%|██▎       | 70/300 [13:53<44:43, 11.67s/it]Requesting API:  24%|██▎       | 71/300 [14:02<41:40, 10.92s/it]Requesting API:  24%|██▍       | 72/300 [14:18<47:17, 12.44s/it]Requesting API:  24%|██▍       | 73/300 [14:33<49:57, 13.21s/it]2026-12-08:15:12:28 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:12:28 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  25%|██▍       | 74/300 [14:59<1:04:28, 17.12s/it]Requesting API:  25%|██▌       | 75/300 [15:05<51:41, 13.79s/it]  Requesting API:  25%|██▌       | 76/300 [15:20<52:46, 14.14s/it]Requesting API:  26%|██▌       | 77/300 [15:37<55:02, 14.81s/it]Requesting API:  26%|██▌       | 78/300 [15:51<54:23, 14.70s/it]Requesting API:  26%|██▋       | 79/300 [15:55<42:14, 11.47s/it]Requesting API:  27%|██▋       | 80/300 [16:06<41:16, 11.26s/it]2026-12-08:15:14:00 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:14:00 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  27%|██▋       | 81/300 [16:12<35:36,  9.76s/it]2026-12-08:15:14:29 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:14:29 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  27%|██▋       | 82/300 [16:56<1:12:22, 19.92s/it]2026-12-08:15:14:52 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:14:52 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  28%|██▊       | 83/300 [17:06<1:01:13, 16.93s/it]Requesting API:  28%|██▊       | 84/300 [17:09<45:46, 12.71s/it]  2026-12-08:15:15:09 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:15:09 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  28%|██▊       | 85/300 [17:20<43:42, 12.20s/it]2026-12-08:15:15:44 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:15:44 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:15:47 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:15:47 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  29%|██▊       | 86/300 [17:58<1:11:11, 19.96s/it]Requesting API:  29%|██▉       | 87/300 [18:00<52:05, 14.67s/it]  Requesting API:  29%|██▉       | 88/300 [18:06<42:06, 11.92s/it]2026-12-08:15:16:11 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:16:11 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  30%|██▉       | 89/300 [18:26<51:29, 14.64s/it]Requesting API:  30%|███       | 90/300 [18:47<57:07, 16.32s/it]2026-12-08:15:16:47 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:16:47 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  30%|███       | 91/300 [18:56<49:38, 14.25s/it]Requesting API:  31%|███       | 92/300 [19:01<39:46, 11.47s/it]Requesting API:  31%|███       | 93/300 [19:02<28:14,  8.19s/it]Requesting API:  31%|███▏      | 94/300 [19:11<29:22,  8.55s/it]2026-12-08:15:17:12 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:17:12 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  32%|███▏      | 95/300 [19:39<48:58, 14.34s/it]Requesting API:  32%|███▏      | 96/300 [19:42<37:33, 11.05s/it]Requesting API:  32%|███▏      | 97/300 [20:10<54:41, 16.17s/it]Requesting API:  33%|███▎      | 98/300 [20:16<43:39, 12.97s/it]Requesting API:  33%|███▎      | 99/300 [20:19<33:17,  9.94s/it]Requesting API:  33%|███▎      | 100/300 [20:27<31:53,  9.57s/it]Requesting API:  34%|███▎      | 101/300 [20:51<46:00, 13.87s/it]2026-12-08:15:18:45 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:18:45 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  34%|███▍      | 102/300 [20:58<38:32, 11.68s/it]Requesting API:  34%|███▍      | 103/300 [21:06<34:20, 10.46s/it]Requesting API:  35%|███▍      | 104/300 [21:15<32:53, 10.07s/it]Requesting API:  35%|███▌      | 105/300 [21:27<34:57, 10.75s/it]2026-12-08:15:20:10 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:20:10 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  35%|███▌      | 106/300 [22:25<1:20:57, 25.04s/it]2026-12-08:15:20:48 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:20:48 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  36%|███▌      | 107/300 [23:16<1:45:04, 32.67s/it]2026-12-08:15:21:41 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:21:41 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:21:55 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:21:55 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:21:56 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:21:56 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  36%|███▌      | 108/300 [24:08<2:03:03, 38.45s/it]Requesting API:  36%|███▋      | 109/300 [24:29<1:45:31, 33.15s/it]2026-12-08:15:22:33 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:22:33 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  37%|███▋      | 110/300 [24:44<1:28:24, 27.92s/it]Requesting API:  37%|███▋      | 111/300 [25:01<1:17:42, 24.67s/it]Requesting API:  37%|███▋      | 112/300 [25:24<1:15:36, 24.13s/it]2026-12-08:15:23:21 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:23:21 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  38%|███▊      | 114/300 [25:39<50:48, 16.39s/it]  Requesting API:  38%|███▊      | 115/300 [25:41<39:40, 12.87s/it]Requesting API:  39%|███▊      | 116/300 [25:49<35:21, 11.53s/it]2026-12-08:15:23:45 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:23:45 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  39%|███▉      | 117/300 [25:58<33:25, 10.96s/it]2026-12-08:15:23:52 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:23:52 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  39%|███▉      | 118/300 [26:03<27:44,  9.14s/it]Requesting API:  40%|███▉      | 119/300 [26:08<24:25,  8.10s/it]2026-12-08:15:24:09 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:24:09 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:24:21 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:24:21 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  40%|████      | 120/300 [26:39<43:56, 14.65s/it]Requesting API:  40%|████      | 121/300 [26:43<34:20, 11.51s/it]Requesting API:  41%|████      | 122/300 [26:55<34:51, 11.75s/it]Requesting API:  41%|████      | 123/300 [27:03<31:30, 10.68s/it]Requesting API:  41%|████▏     | 124/300 [27:08<26:20,  8.98s/it]Requesting API:  42%|████▏     | 125/300 [27:26<33:44, 11.57s/it]Requesting API:  42%|████▏     | 126/300 [27:34<30:33, 10.54s/it]Requesting API:  42%|████▏     | 127/300 [27:54<38:43, 13.43s/it]Requesting API:  43%|████▎     | 128/300 [28:06<37:07, 12.95s/it]Requesting API:  43%|████▎     | 129/300 [28:13<31:52, 11.19s/it]2026-12-08:15:26:10 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:26:10 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  43%|████▎     | 130/300 [28:33<39:07, 13.81s/it]Requesting API:  44%|████▎     | 131/300 [29:00<50:11, 17.82s/it]2026-12-08:15:26:56 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:26:56 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  44%|████▍     | 132/300 [29:11<44:11, 15.78s/it]Requesting API:  44%|████▍     | 133/300 [29:15<33:35, 12.07s/it]Requesting API:  45%|████▍     | 134/300 [29:15<23:48,  8.61s/it]Requesting API:  45%|████▌     | 135/300 [29:18<18:42,  6.80s/it]Requesting API:  45%|████▌     | 136/300 [29:23<17:31,  6.41s/it]Requesting API:  46%|████▌     | 137/300 [29:44<29:09, 10.73s/it]Requesting API:  46%|████▌     | 138/300 [29:50<24:43,  9.16s/it]Requesting API:  46%|████▋     | 139/300 [29:52<18:57,  7.07s/it]Requesting API:  47%|████▋     | 140/300 [30:10<27:23, 10.27s/it]Requesting API:  47%|████▋     | 141/300 [30:16<23:51,  9.00s/it]Requesting API:  47%|████▋     | 142/300 [30:22<21:46,  8.27s/it]2026-12-08:15:28:18 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:28:18 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  48%|████▊     | 143/300 [30:25<17:24,  6.65s/it]Requesting API:  48%|████▊     | 144/300 [30:32<17:48,  6.85s/it]Requesting API:  48%|████▊     | 145/300 [30:43<20:19,  7.87s/it]Requesting API:  49%|████▊     | 146/300 [30:46<16:45,  6.53s/it]Requesting API:  49%|████▉     | 147/300 [30:50<14:38,  5.74s/it]Requesting API:  49%|████▉     | 148/300 [30:58<16:21,  6.46s/it]2026-12-08:15:28:52 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:28:52 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:29:02 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:29:02 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  50%|████▉     | 149/300 [31:15<24:27,  9.72s/it]Requesting API:  50%|█████     | 150/300 [31:37<33:22, 13.35s/it]Requesting API:  50%|█████     | 151/300 [31:45<28:51, 11.62s/it]Requesting API:  51%|█████     | 152/300 [31:45<20:27,  8.29s/it]Requesting API:  51%|█████     | 153/300 [31:51<18:02,  7.37s/it]Requesting API:  51%|█████▏    | 154/300 [32:15<29:59, 12.33s/it]2026-12-08:15:30:20 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:30:20 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:30:28 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:30:28 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  52%|█████▏    | 155/300 [32:39<38:53, 16.09s/it]Requesting API:  52%|█████▏    | 156/300 [33:00<41:58, 17.49s/it]Requesting API:  52%|█████▏    | 157/300 [33:07<33:51, 14.20s/it]2026-12-08:15:31:07 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:31:07 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  53%|█████▎    | 158/300 [33:17<30:36, 12.93s/it]Requesting API:  53%|█████▎    | 159/300 [33:21<24:25, 10.39s/it]Requesting API:  53%|█████▎    | 160/300 [33:40<30:25, 13.04s/it]Requesting API:  54%|█████▎    | 161/300 [33:43<22:46,  9.83s/it]Requesting API:  54%|█████▍    | 162/300 [33:48<19:15,  8.38s/it]Requesting API:  54%|█████▍    | 163/300 [34:08<27:15, 11.93s/it]Requesting API:  55%|█████▍    | 164/300 [34:10<20:08,  8.89s/it]Requesting API:  55%|█████▌    | 165/300 [34:15<17:23,  7.73s/it]Requesting API:  55%|█████▌    | 166/300 [34:18<14:22,  6.44s/it]Requesting API:  56%|█████▌    | 167/300 [34:35<21:21,  9.63s/it]Requesting API:  56%|█████▌    | 168/300 [34:37<16:01,  7.29s/it]Requesting API:  56%|█████▋    | 169/300 [34:44<15:46,  7.23s/it]Requesting API:  57%|█████▋    | 170/300 [34:46<12:08,  5.61s/it]2026-12-08:15:32:44 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:32:44 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  57%|█████▋    | 171/300 [34:56<15:11,  7.07s/it]Requesting API:  57%|█████▋    | 172/300 [35:09<18:46,  8.80s/it]Requesting API:  58%|█████▊    | 173/300 [35:32<27:33, 13.02s/it]2026-12-08:15:33:26 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:33:26 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  58%|█████▊    | 174/300 [35:36<21:25, 10.21s/it]Requesting API:  58%|█████▊    | 175/300 [35:48<22:16, 10.69s/it]Requesting API:  59%|█████▊    | 176/300 [35:50<17:13,  8.34s/it]2026-12-08:15:33:44 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:33:44 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  59%|█████▉    | 177/300 [35:58<16:39,  8.12s/it]Requesting API:  59%|█████▉    | 178/300 [36:07<16:50,  8.28s/it]Requesting API:  60%|█████▉    | 179/300 [36:10<13:25,  6.65s/it]2026-12-08:15:34:09 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:34:09 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  60%|██████    | 180/300 [36:17<14:00,  7.00s/it]Requesting API:  60%|██████    | 181/300 [36:24<13:38,  6.88s/it]Requesting API:  61%|██████    | 182/300 [36:27<11:28,  5.84s/it]Requesting API:  61%|██████    | 183/300 [36:40<15:29,  7.95s/it]Requesting API:  61%|██████▏   | 184/300 [36:49<16:04,  8.32s/it]Requesting API:  62%|██████▏   | 185/300 [37:00<17:21,  9.06s/it]Requesting API:  62%|██████▏   | 186/300 [37:07<16:05,  8.47s/it]Requesting API:  62%|██████▏   | 187/300 [37:31<24:40, 13.10s/it]Requesting API:  63%|██████▎   | 188/300 [37:36<19:53, 10.66s/it]Requesting API:  63%|██████▎   | 189/300 [38:01<27:21, 14.79s/it]Requesting API:  63%|██████▎   | 190/300 [38:09<23:26, 12.79s/it]Requesting API:  64%|██████▎   | 191/300 [38:15<19:32, 10.76s/it]Requesting API:  64%|██████▍   | 192/300 [38:20<16:31,  9.18s/it]Requesting API:  64%|██████▍   | 193/300 [38:27<15:14,  8.55s/it]2026-12-08:15:36:37 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:36:37 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  65%|██████▍   | 194/300 [38:48<21:26, 12.13s/it]Requesting API:  65%|██████▌   | 195/300 [38:58<19:57, 11.40s/it]Requesting API:  65%|██████▌   | 196/300 [39:03<16:41,  9.63s/it]Requesting API:  66%|██████▌   | 197/300 [39:16<18:12, 10.60s/it]2026-12-08:15:37:12 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:37:12 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  66%|██████▌   | 198/300 [39:19<14:04,  8.28s/it]2026-12-08:15:37:29 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:37:29 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  66%|██████▋   | 199/300 [39:44<22:36, 13.43s/it]2026-12-08:15:37:38 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:37:38 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  67%|██████▋   | 200/300 [39:48<17:38, 10.59s/it]Requesting API:  67%|██████▋   | 201/300 [39:59<17:33, 10.64s/it]Requesting API:  67%|██████▋   | 202/300 [40:08<16:24, 10.05s/it]Requesting API:  68%|██████▊   | 203/300 [40:23<18:53, 11.68s/it]Requesting API:  68%|██████▊   | 204/300 [40:28<15:27,  9.67s/it]2026-12-08:15:38:26 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:38:26 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:38:27 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:38:27 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:38:30 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:38:30 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  68%|██████▊   | 205/300 [40:52<21:54, 13.84s/it]Requesting API:  69%|██████▊   | 206/300 [40:52<15:25,  9.84s/it]2026-12-08:15:38:52 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:38:52 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  69%|██████▉   | 207/300 [41:04<16:08, 10.42s/it]Requesting API:  69%|██████▉   | 208/300 [41:10<13:57,  9.10s/it]Requesting API:  70%|██████▉   | 209/300 [41:19<13:37,  8.98s/it]Requesting API:  70%|███████   | 211/300 [41:28<10:19,  6.96s/it]Requesting API:  71%|███████   | 212/300 [41:31<08:54,  6.07s/it]Requesting API:  71%|███████   | 213/300 [41:46<12:10,  8.39s/it]Requesting API:  71%|███████▏  | 214/300 [41:48<09:39,  6.74s/it]Requesting API:  72%|███████▏  | 215/300 [41:58<10:39,  7.53s/it]Requesting API:  72%|███████▏  | 216/300 [42:15<14:08, 10.10s/it]Requesting API:  72%|███████▏  | 217/300 [42:20<11:56,  8.63s/it]Requesting API:  73%|███████▎  | 218/300 [42:29<12:00,  8.79s/it]Requesting API:  73%|███████▎  | 219/300 [42:32<09:42,  7.19s/it]Requesting API:  73%|███████▎  | 220/300 [42:37<08:30,  6.38s/it]Requesting API:  74%|███████▎  | 221/300 [42:38<06:36,  5.02s/it]Requesting API:  74%|███████▍  | 222/300 [42:43<06:18,  4.85s/it]Requesting API:  74%|███████▍  | 223/300 [42:45<05:15,  4.10s/it]Requesting API:  75%|███████▍  | 224/300 [42:58<08:19,  6.58s/it]Requesting API:  75%|███████▌  | 225/300 [43:04<08:01,  6.41s/it]Requesting API:  75%|███████▌  | 226/300 [43:23<12:37, 10.24s/it]Requesting API:  76%|███████▌  | 227/300 [43:33<12:27, 10.25s/it]Requesting API:  76%|███████▌  | 228/300 [43:45<13:02, 10.87s/it]Requesting API:  76%|███████▋  | 229/300 [43:46<09:11,  7.77s/it]Requesting API:  77%|███████▋  | 230/300 [43:59<11:06,  9.52s/it]Requesting API:  77%|███████▋  | 231/300 [44:02<08:27,  7.36s/it]2026-12-08:15:41:57 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:41:57 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  77%|███████▋  | 232/300 [44:15<10:29,  9.26s/it]Requesting API:  78%|███████▊  | 233/300 [44:19<08:32,  7.65s/it]Requesting API:  78%|███████▊  | 234/300 [44:22<06:50,  6.22s/it]Requesting API:  78%|███████▊  | 235/300 [44:23<04:53,  4.51s/it]Requesting API:  79%|███████▊  | 236/300 [44:45<10:25,  9.77s/it]Requesting API:  79%|███████▉  | 237/300 [44:58<11:14, 10.70s/it]Requesting API:  79%|███████▉  | 238/300 [45:02<09:06,  8.82s/it]Requesting API:  80%|███████▉  | 239/300 [45:12<09:13,  9.08s/it]2026-12-08:15:44:22 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:44:22 INFO     [models.api_models:607] Retry attempt 1
+2026-12-08:15:45:57 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:45:57 INFO     [models.api_models:607] Retry attempt 1
+Requesting API:  80%|████████  | 240/300 [48:10<59:56, 59.95s/it]2026-12-08:15:46:27 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:46:27 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:46:39 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:46:39 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:46:40 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:46:40 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:46:56 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:46:56 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:46:58 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:46:58 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:47:09 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:47:09 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:47:13 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:47:13 INFO     [models.api_models:607] Retry attempt 2
+Requesting API:  80%|████████  | 241/300 [49:22<1:02:19, 63.38s/it]2026-12-08:15:47:16 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:47:16 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:47:17 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:47:17 INFO     [models.api_models:607] Retry attempt 2
+Requesting API:  81%|████████  | 242/300 [49:56<52:53, 54.71s/it]  2026-12-08:15:47:56 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:47:56 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:48:06 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:48:06 INFO     [models.api_models:607] Retry attempt 2
+Requesting API:  81%|████████  | 243/300 [51:11<57:34, 60.61s/it]2026-12-08:15:49:23 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:49:23 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:50:58 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:50:58 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:51:04 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:51:04 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:51:28 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:51:28 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:51:40 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:51:40 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:51:41 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:51:41 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:51:59 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:51:59 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:52:10 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:52:10 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:52:14 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:52:14 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:52:16 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:52:16 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:52:17 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:52:17 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:52:18 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:52:18 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:52:50 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:52:50 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:52:57 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:52:57 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:53:07 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:53:07 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:54:05 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:54:05 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:54:24 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:54:24 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:55:59 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:55:59 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:56:05 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:56:05 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:56:29 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:56:29 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:56:41 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:56:41 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:56:42 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:56:42 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:57:00 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:57:00 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:57:11 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:57:11 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:57:15 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:57:15 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:57:17 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:57:17 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:57:18 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:57:18 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:57:19 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:57:19 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:57:51 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:57:51 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:57:58 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:57:58 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:58:08 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:58:08 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:59:06 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:59:06 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:15:59:25 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:15:59:25 INFO     [models.api_models:607] Retry attempt 2
+Requesting API:  81%|████████▏ | 244/300 [1:01:39<3:35:36, 231.02s/it]2026-12-08:16:01:06 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:01:06 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:16:01:30 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:01:30 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:16:01:42 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:01:42 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:16:01:43 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:01:43 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:16:02:01 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:02:01 INFO     [models.api_models:607] Retry attempt 2
+Requesting API:  82%|████████▏ | 245/300 [1:04:13<3:10:27, 207.77s/it]Requesting API:  82%|████████▏ | 246/300 [1:04:16<2:11:48, 146.45s/it]2026-12-08:16:02:12 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:02:12 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:16:02:16 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:02:16 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:16:02:19 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:02:19 INFO     [models.api_models:607] Retry attempt 2
+Requesting API:  82%|████████▏ | 247/300 [1:04:56<1:41:00, 114.34s/it]2026-12-08:16:02:52 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+2026-12-08:16:02:52 INFO     [models.api_models:607] Retry attempt 2
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:TimeoutError(), (no outputs), retrying.
+Requesting API:  82%|████████▏ | 247/300 [1:05:16<14:00, 15.85s/it]   
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ServerDisconnectedError('Server disconnected'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:ClientConnectionError('Connector is closed.'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+2026-12-08:16:03:09 ERROR    [models.api_models:557] Exception:RuntimeError('Session is closed'), (no outputs), retrying.
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+asyncio.exceptions.CancelledError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/bin/lm_eval", line 8, in <module>
+    sys.exit(cli_evaluate())
+             ^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/__main__.py", line 10, in cli_evaluate
+    parser.execute(args)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/_cli/harness.py", line 60, in execute
+    args.func(args)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/_cli/run.py", line 395, in _execute
+    results = simple_evaluate(
+              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/evaluator.py", line 363, in simple_evaluate
+    results = evaluate(
+              ^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/utils.py", line 580, in _wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/evaluator.py", line 600, in evaluate
+    resps = getattr(lm, reqtype)(cloned_reqs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 831, in generate_until
+    asyncio.run(
+  File "/usr/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 632, in get_batched_requests
+    return await tqdm_asyncio.gather(*tasks, desc="Requesting API")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 89, in gather
+    res = [await f for f in cls.as_completed(ifs, loop=loop, timeout=timeout,
+           ^^^^^^^
+  File "/usr/lib/python3.12/asyncio/tasks.py", line 631, in _wait_for_one
+    return f.result()  # May raise f.exception().
+           ^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 740, in start
+    with self._timer:
+         ^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/helpers.py", line 759, in __exit__
+    raise asyncio.TimeoutError from exc_val
+TimeoutError
+Task exception was never retrieved
+future: <Task finished name='Task-410' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-402' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-560' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-530' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-432' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-428' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-326' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-499' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-330' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-382' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-527' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-508' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-346' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-563' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-538' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ServerDisconnectedError('Server disconnected')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+Task exception was never retrieved
+future: <Task finished name='Task-577' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=ClientConnectionError('Connector is closed.')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 675, in connect
+    raise ClientConnectionError("Connector is closed.")
+aiohttp.client_exceptions.ClientConnectionError: Connector is closed.
+Task exception was never retrieved
+future: <Task finished name='Task-311' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-319' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-327' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-367' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-383' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-442' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-531' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-556' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-548' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-323' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-331' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-355' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-395' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-403' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-420' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-438' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-447' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-483' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-501' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-569' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-320' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-344' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-408' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-416' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-443' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-540' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-599' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-348' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-475' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-520' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-529' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed
+Task exception was never retrieved
+future: <Task finished name='Task-545' coro=<tqdm_asyncio.gather.<locals>.wrap_awaitable() done, defined at /home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py:80> exception=RuntimeError('Session is closed')>
+Traceback (most recent call last):
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tqdm/asyncio.py", line 82, in wrap_awaitable
+    return i, await f
+              ^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 232, in async_wrapped
+    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 126, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 171, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 130, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 482, in exc_check
+    retry_exc.reraise()
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 216, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 130, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/lm_eval/models/api_models.py", line 514, in amodel_call
+    async with session.post(
+               ^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/rkuskildin/hw3/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 615, in _request
+    raise RuntimeError("Session is closed")
+RuntimeError: Session is closed

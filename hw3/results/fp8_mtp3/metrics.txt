@@ -1,0 +1,5 @@
+vllm:spec_decode_num_drafts_total{engine="0",model_name="fp8_mtp3"} 4934.0
+vllm:spec_decode_num_draft_tokens_total{engine="0",model_name="fp8_mtp3"} 14802.0
+vllm:spec_decode_num_accepted_tokens_total{engine="0",model_name="fp8_mtp3"} 10316.0
+vllm:prefix_cache_queries_total{engine="0",model_name="fp8_mtp3"} 1.012316e+06
+vllm:prefix_cache_hits_total{engine="0",model_name="fp8_mtp3"} 489216.0

@@ -1,0 +1,5 @@
+vllm:spec_decode_num_drafts_total{engine="0",model_name="nvfp4_mtp3"} 59936.0
+vllm:spec_decode_num_draft_tokens_total{engine="0",model_name="nvfp4_mtp3"} 179808.0
+vllm:spec_decode_num_accepted_tokens_total{engine="0",model_name="nvfp4_mtp3"} 112251.0
+vllm:prefix_cache_queries_total{engine="0",model_name="nvfp4_mtp3"} 1.469014e+06
+vllm:prefix_cache_hits_total{engine="0",model_name="nvfp4_mtp3"} 489216.0

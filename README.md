@@ -6,3 +6,4 @@
 |---|---|---|
 | 1 | Qwen3.8-27B на RTX 3060 12 ГБ: где тормозит и как ускорить | [hw1/README.md](hw1/README.md) · замеры: [hw1/RESULTS.md](hw1/RESULTS.md) |
 | 2 | Прунинг слоёв Qwen3.8-27B (Q4_K_M) против квантизации IQ3_XXS, плюс «лечение» обрезанной модели дистилляцией | [hw2/README.md](hw2/README.md) · код: [hw2/](hw2/) · лечение: [hw2/heal/](hw2/heal/) |
+| 3 | Стратегия ускорения Qwen3.8-27B как бэкенда агента на RTX PRO 5000 Blackwell: MTP, префикс-кэш, FP8 KV-кэш, NVFP4 (vLLM) | [hw3/README.md](hw3/README.md) · код и замеры: [hw3/](hw3/) |

@@ -1,0 +1,58 @@
+W1208 00:09:31.563000 201513 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1208 00:09:31.563000 201513 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1208 00:09:31.564000 201513 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x758b2ae93ec0>, trust_remote_code=False, seed=0, num_prompts=16, dataset_name='custom', no_stream=False, dataset_path='data/agent_workload.jsonl', no_oversample=False, skip_chat_template=True, enable_multimodal_chat=False, disable_shuffle=True, custom_output_len=768, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='qualitative', speed_bench_output_len=4096, speed_bench_category=None, label=None, backend='vllm', base_url='http://127.0.0.1:8090', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=8, model='fp8_mtp5', input_len=None, output_len=None, tokenizer='/home/rkuskildin/models/qwen38-fp8', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=False, num_warmups=0, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=None, result_dir='results/fp8_mtp5', result_filename='bench_c8.json', ignore_eos=False, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90', goodput=None, request_id_prefix='bench-23094b7a-', top_p=None, top_k=None, min_p=None, temperature=0.0, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', formatter='text', configure_logging=True, pylogging_config_file=None))
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: 8
+  0%|          | 0/16 [00:00<?, ?it/s]  6%|▋         | 1/16 [00:20<05:14, 20.96s/it] 12%|█▎        | 2/16 [00:22<02:17,  9.82s/it] 19%|█▉        | 3/16 [00:28<01:41,  7.79s/it] 25%|██▌       | 4/16 [00:29<00:59,  5.00s/it] 31%|███▏      | 5/16 [00:35<00:59,  5.42s/it] 38%|███▊      | 6/16 [00:46<01:13,  7.36s/it] 44%|████▍     | 7/16 [00:50<00:57,  6.40s/it] 50%|█████     | 8/16 [00:58<00:53,  6.69s/it] 56%|█████▋    | 9/16 [01:01<00:39,  5.67s/it] 62%|██████▎   | 10/16 [01:05<00:30,  5.05s/it] 69%|██████▉   | 11/16 [01:08<00:22,  4.49s/it] 75%|███████▌  | 12/16 [01:08<00:12,  3.18s/it] 81%|████████▏ | 13/16 [01:11<00:09,  3.16s/it] 88%|████████▊ | 14/16 [01:17<00:08,  4.07s/it] 94%|█████████▍| 15/16 [01:18<00:02,  2.97s/it]100%|██████████| 16/16 [01:19<00:00,  2.53s/it]100%|██████████| 16/16 [01:19<00:00,  4.99s/it]
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     16        
+Failed requests:                         0         
+Maximum request concurrency:             8         
+Benchmark duration (s):                  79.80     
+Total input tokens:                      449926    
+Total generated tokens:                  7567      
+Request throughput (req/s):              0.20      
+Output token throughput (tok/s):         94.82     
+Peak output token throughput (tok/s):    72.00     
+Peak concurrent requests:                9.00      
+Total token throughput (tok/s):          5732.85   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          17993.05  
+Median TTFT (ms):                        16564.87  
+P50 TTFT (ms):                           16564.87  
+P90 TTFT (ms):                           25822.14  
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          40.40     
+Median TPOT (ms):                        40.36     
+P50 TPOT (ms):                           40.36     
+P90 TPOT (ms):                           57.54     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           142.07    
+Median ITL (ms):                         82.78     
+P50 ITL (ms):                            82.78     
+P90 ITL (ms):                            428.89    
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          35707.53  
+Median E2EL (ms):                        36033.77  
+P50 E2EL (ms):                           36033.77  
+P90 E2EL (ms):                           48585.12  
+---------------Speculative Decoding---------------
+Acceptance rate (%):                     55.92     
+Acceptance length:                       3.80      
+Drafts:                                  1995      
+Draft tokens:                            9975      
+Accepted tokens:                         5578      
+Per-position acceptance (%):
+  Position 0:                            83.81     
+  Position 1:                            66.27     
+  Position 2:                            53.28     
+  Position 3:                            42.61     
+  Position 4:                            33.63     
+==================================================
