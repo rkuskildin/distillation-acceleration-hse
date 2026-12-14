@@ -244,12 +244,86 @@ select{font:inherit;font-family:'JetBrains Mono',monospace;font-size:14px;backgr
 время_на_токен ≥ размер_весов / пропускная_способность
 FP8:      29,6 ГБ / 1344 ГБ/с = <span class="k">22 мс</span>   (измерено 26,7)
 RTX 3060: 10,9 ГБ /  360 ГБ/с = <span class="k">30 мс</span>   (измерено ~48, т.е. 21 ток/с)</pre>
+<div class="widget" id="napkin">
+  <div class="wtitle">Интерактив · расчёт на салфетке против замера</div>
+  <div class="ctrls">
+    <label>Конфигурация <select id="nk-cfg">
+      <option value="iq3">RTX 3060 · IQ3_XXS (ДЗ 1)</option>
+      <option value="bf16">RTX PRO 5000 · BF16</option>
+      <option value="fp8" selected>RTX PRO 5000 · FP8</option>
+      <option value="nvfp4">RTX PRO 5000 · NVFP4 (итог)</option>
+    </select></label>
+    <label>MTP <span class="seg" id="nk-mtp"><button data-v="0">выкл</button><button data-v="1">вкл</button></span></label>
+  </div>
+  <pre id="nk-formula" style="margin-bottom:14px"></pre>
+  <div class="tiles" id="nk-tiles"></div>
+  <div class="status" id="nk-note"></div>
+</div>
+<p style="font-size:16px;color:var(--muted)">Метод расчёта — из лекции <a href="https://xufana.github.io/llm-system-engineering/01week_introduction/part_02_transformer_inference.html">«Transformer с точки зрения инференса»</a> (курс «Инженерия LLM-систем»): при одном запросе шаг decode не быстрее, чем «объём весов / пропускная способность памяти».</p>
 <div class="quiz"><div class="eyebrow">Проверь себя</div><h3>Модель стала считать вдвое быстрее, а веса остались прежними. Что будет со скоростью генерации?</h3>
 <div class="opts"><button class="opt" data-ok="0">Вырастет почти вдвое</button><button class="opt" data-ok="1">Почти не изменится</button><button class="opt" data-ok="0">Упадёт</button></div>
 <div class="why">Генерация упирается в чтение весов. Быстрее считать — не значит быстрее читать: время шага почти не изменится. А вот обработку длинного промпта это ускорит — там узкое место именно вычисления.</div></div>
 </section>
 
 <!-- 03 -->
+<section class="block" id="b2t" data-title="Теория инференса">
+<div class="eyebrow">Блок 00 · теория</div>
+<h2>Теория инференса на моей модели</h2>
+<p>Теория пересказана по лекции <a href="https://xufana.github.io/llm-system-engineering/01week_introduction/part_02_transformer_inference.html">«Transformer с точки зрения инференса»</a> (курс «Инженерия LLM-систем»). В лекции всё считается на Llama-3-8B и H100, здесь — на Qwen3.8-27B и моих картах. Эти пять пунктов объясняют, почему в работе выбраны именно такие методы.</p>
+
+<h3 style="font-size:24px;margin:30px 0 12px">1. Модель — это стопка весов</h3>
+<p>Языковая модель-декодер устроена так: таблица эмбеддингов → 64 одинаковых блока (нормализация, смешивание токенов, нормализация, FFN) → финальная нормализация → голова словаря. При генерации всё это — набор матриц, которые лежат в памяти видеокарты и читаются на каждом шаге. Всё остальное (векторы токенов, Q, промежуточные результаты) живёт только внутри шага. Между шагами сохраняются только K и V — это и есть KV-кэш.</p>
+<p>Особенность Qwen3.8: она гибридная. В 48 блоках из 64 токены смешиваются <b>линейным вниманием</b> с состоянием фиксированного размера, и только в 16 — <b>полным вниманием</b>, где 24 головы запросов делят 4 пары голов K,V (GQA). Сверху есть голова MTP для угадывания следующих токенов, а голова словаря на 248 тыс. токенов — это ~1,3 млрд параметров, которые тоже читаются на каждом шаге.</p>
+<table><tr><th>Формат весов</th><th class="n">Байт на параметр</th><th class="n">Веса 27,3 млрд</th><th>RTX 3060 · 12 ГБ</th><th>RTX PRO 5000 · 48 ГБ</th></tr>
+<tr><td>BF16</td><td class="n">2</td><td class="n">55 ГБ</td><td><span class="tag no">нет</span></td><td><span class="tag no">нет</span></td></tr>
+<tr><td>FP8 (+ масштабы, часть слоёв в BF16)</td><td class="n">~1,1</td><td class="n">29,6 ГБ</td><td><span class="tag no">нет</span></td><td><span class="tag ok">да, кэшу 14 ГиБ</span></td></tr>
+<tr><td>NVFP4 (смешанная точность)</td><td class="n">~0,8</td><td class="n">21,2 ГБ</td><td><span class="tag no">нет</span></td><td><span class="tag ok">да, кэшу 22 ГиБ</span></td></tr>
+<tr><td>IQ3_XXS (GGUF)</td><td class="n">~0,4</td><td class="n">10,9 ГБ</td><td><span class="tag ok">да, впритык</span></td><td>—</td></tr></table>
+<p>Число параметров — это ещё и число операций: на каждый вес приходится одно умножение и одно сложение, то есть <b>≈ 2·N FLOP на токен</b>. Для 27,3 млрд параметров — около 55 GFLOP на каждый токен.</p>
+
+<h3 style="font-size:24px;margin:30px 0 12px">2. Prefill и decode — два разных режима</h3>
+<p>Одни и те же веса работают по-разному в зависимости от того, сколько токенов идёт через них за раз.</p>
+<table><tr><th></th><th>Prefill — обработка промпта</th><th>Decode — печать ответа</th></tr>
+<tr><td>Вход блока</td><td>[T, 5120] — все T токенов промпта сразу</td><td>[1, 5120] — один новый токен</td></tr>
+<tr><td>Умножение на веса</td><td>матрица × матрица</td><td>вектор × матрица</td></tr>
+<tr><td>Операций</td><td>≈ 2·N·T на запрос</td><td>≈ 2·N на токен</td></tr>
+<tr><td>Чтение весов</td><td>один раз на T токенов</td><td>заново на каждый токен</td></tr>
+<tr><td>Упирается в</td><td>вычисления</td><td>пропускную способность памяти</td></tr>
+<tr><td>Метрика</td><td>TTFT — время до первого токена</td><td>TPOT — время на каждый следующий</td></tr>
+<tr><td>Мой замер, FP8</td><td>промпт 28k без кэша: 5,38 с ≈ <b>285 TFLOPS</b> эффективно</td><td>26,7 мс на токен при потолке 22 мс (82 %)</td></tr>
+<tr><td>Что ускорило у меня</td><td>префикс-кэш (не считать повторно), NVFP4 (FP4-ядра: 5,38 → 4,33 с)</td><td>MTP (больше токенов за чтение), NVFP4 (меньше байт), FlashInfer</td></tr></table>
+<p>Полное время ответа: <b>e2e ≈ TTFT + N<sub>out</sub> × TPOT</b>. Для типичного ответа агента в 1 500 токенов на FP8: 2,4 с + 1 500 × 26,7 мс = 42,4 с, и <b>94 % этого времени — печать ответа</b>. Поэтому главная цель ДЗ 3 — время на токен, а время до первого токена — вторичная.</p>
+<div class="fig"><div class="canvas">
+  <div class="cap-top">ответ агента 1 500 токенов · в масштабе</div>
+  <div class="memrow"><span>FP8, 42,4 с</span><div class="mem"><div style="flex:2.39;background:var(--blue-soft)">TTFT</div><div style="flex:40.05;background:var(--soft)">decode: 1 500 × 26,7 мс = 40,1 с</div></div></div>
+  <div class="memrow"><span>итог, 12,6 с</span><div style="display:flex"><div class="mem" style="width:29.7%"><div style="flex:2.14;background:var(--blue-soft)">TTFT</div><div style="flex:10.5;background:var(--acc-soft)">10,5 с</div></div></div></div>
+</div><div class="caption">Синий — prefill (время до первого токена), остальное — печать ответа. Длина полос пропорциональна времени.</div></div>
+
+<h3 style="font-size:24px;margin:30px 0 12px">3. Арифметическая интенсивность</h3>
+<p>Интенсивность — сколько операций приходится на один прочитанный из памяти байт. У каждой видеокарты есть точка баланса (пиковые FLOPS / пропускная способность памяти) — порядка сотен FLOP на байт. Ниже неё простаивают вычислители, выше — память.</p>
+<p>Decode с одним запросом: 2 FLOP на параметр, а параметр занимает 2 байта в BF16 — интенсивность около 1. Это в сотни раз ниже баланса: <b>GPU почти всё время ждёт память</b>. Prefill промпта в 28k токенов — интенсивность в тысячи, он сразу упирается в вычисления. Методы ускорения decode — это способы поднять интенсивность:</p>
+<table><tr><th>Рычаг</th><th>Что меняется</th><th>Интенсивность decode</th><th>В моей работе</th></tr>
+<tr><td>Квантизация весов</td><td>меньше байт на параметр</td><td>BF16 ≈ 1 → FP8 ≈ 2 → FP4 ≈ 4</td><td>FP8 → NVFP4</td></tr>
+<tr><td>Спекулятивное декодирование</td><td>несколько позиций на одно чтение весов</td><td>× (k + 1) проверяемых позиций</td><td>MTP, k = 3: ~3,1 токена за проход</td></tr>
+<tr><td>Батчинг</td><td>B сессий делят одно чтение весов</td><td>× B</td><td>FP8: 1 сессия 37 ток/с → 8 сессий 81 ток/с суммарно</td></tr></table>
+
+<h3 style="font-size:24px;margin:30px 0 12px">4. KV-кэш ограничивает число сессий</h3>
+<p>Из-за причинной маски новый токен добавляет в матрицу внимания только свою строку, а старые строки не меняются. Значит, K и V прошлых токенов можно посчитать один раз и хранить. Без кэша каждый шаг заново прогонял бы через модель весь контекст: ответ в 1 500 токенов на промпте 29k — около 45 млн токен-проходов вместо 1 500. Цена кэша — память: формула и интерактив в блоке «Память». Именно кэш, а не веса, ограничивает, сколько длинных сессий агента помещается одновременно.</p>
+<p>Как движки экономят кэш: <b>PagedAttention</b> в vLLM выделяет кэш страницами по факту, а не резервирует под максимальную длину; <b>префикс-кэш</b> хранит общее начало запросов один раз; <b>GQA</b> уменьшает число голов K,V; <b>квантизация кэша</b> в FP8 — мой случай.</p>
+
+<h3 style="font-size:24px;margin:30px 0 12px">5. Батчинг: веса делятся, кэш — нет</h3>
+<p>vLLM использует continuous batching: новые запросы подмешиваются в уже идущий батч, и один проход модели обслуживает все активные сессии. Веса при этом читаются один раз на всех — поэтому суммарная скорость растёт почти бесплатно. Но KV-кэш у каждой сессии свой, и его чтение не делится: с длинными контекстами оно начинает доминировать. Поэтому у меня при 4 сессиях каждая медленнее (7,0 → 16,5 мс), хотя суммарно сервер печатает больше. Это видно в интерактиве «что происходит, когда сессий несколько» в блоке про стек.</p>
+
+<div class="cell" style="margin-top:24px"><span class="label">шпаргалка формул</span>
+<pre style="margin:8px 0 0;border:none;padding:0;background:none">веса, байт          = параметры × байт на параметр
+FLOP на токен       ≈ 2 × параметры                      <span class="c"># 27,3 млрд → ~55 GFLOP</span>
+TPOT (1 запрос)     ≥ веса / пропускная способность      <span class="c"># 29,6 ГБ / 1344 ГБ/с = 22 мс</span>
+TTFT (без кэша)     ≈ 2 × параметры × T / эфф. FLOPS      <span class="c"># 28k: 5,4 с на FP8</span>
+e2e                 ≈ TTFT + N_out × TPOT                 <span class="c"># 1 500 токенов: 42 → 12,6 с</span>
+KV на токен         = 2 × слоёв_полн. × голов_KV × ширина × байт   <span class="c"># 2·16·4·256·2 = 64 КиБ</span>
+интенсивность       = FLOP / прочитанные байты            <span class="c"># decode BF16 ≈ 1</span></pre></div>
+</section>
+
 <section class="block" id="b3" data-title="Методы курса">
 <div class="eyebrow">Блок 03</div>
 <h2>Шесть методов и какой рычаг они двигают</h2>
@@ -259,7 +333,7 @@ RTX 3060: 10,9 ГБ /  360 ГБ/с = <span class="k">30 мс</span>   (изме�
   <div class="cell"><span class="label">перенос знаний</span><h3>Дистилляция</h3>Ученик повторяет вероятности или ответы учителя.</div>
   <div class="cell hl" data-g="tok"><span class="label">больше токенов за проход</span><h3>Спекуляция</h3>Черновик угадывает, модель проверяет разом.</div>
   <div class="cell"><span class="label">не считать дважды</span><h3>Кэширование</h3>KV-кэш и префикс-кэш общих начал запросов.</div>
-  <div class="cell"><span class="label">меньше походов в память</span><h3>Эффективные ядра</h3>FlashAttention, FlashInfer: см. блок 09б.</div>
+  <div class="cell"><span class="label">меньше походов в память</span><h3>Эффективные ядра</h3>FlashAttention, FlashInfer: см. блок «FlashAttention и FlashInfer».</div>
 </div>
 <p>Все шесть я применил. В итог вошли квантизация, спекуляция, кэширование и ядра; прунинг и дистилляция проверены и отвергнуты по числам.</p>
 </section>
@@ -426,6 +500,16 @@ vllm serve ~/models/qwen38-nvfp4 \
   <span class="k">--speculative-config '{"method":"mtp","num_speculative_tokens":3}'</span> \
   <span class="k">--kv-cache-dtype fp8</span> \
   --max-model-len 65536 --max-num-seqs 16 --gpu-memory-utilization 0.88</pre>
+<div class="widget" id="conc">
+  <div class="wtitle">Интерактив 4 · что происходит, когда сессий несколько</div>
+  <div class="ctrls">
+    <label>Конфигурация <span class="seg" id="cc-cfg"><button data-v="fp8">FP8, без ускорений</button><button data-v="fin">итог</button></span></label>
+    <label>Параллельных сессий <span class="seg" id="cc-n"><button data-v="1">1</button><button data-v="4">4</button><button data-v="8">8</button></span></label>
+  </div>
+  <div id="cc-lanes" class="vstack" style="margin-bottom:14px"></div>
+  <div class="tiles" id="cc-tiles"></div>
+  <div class="status" id="cc-note"></div>
+</div>
 <details><summary>Почему FP8-кэш не ускорил генерацию, хотя кэш стал вдвое меньше</summary><div class="in"><p>В vLLM FP8-кэш работает только с бэкендом FlashInfer, поэтому в первом прогоне поменялись две вещи сразу и ускорение выглядело как заслуга кэша. Контрольный прогон «FlashInfer + обычный кэш» (шаг 3) показал: ускорение даёт FlashInfer, он быстрее выполняет проверку черновика MTP. Сам FP8-кэш даёт вместимость, а время до первого токена из-за него растёт на ~0,25 с.</p></div></details>
 </section>
 
@@ -544,6 +628,19 @@ vllm serve ~/models/qwen38-nvfp4 \
   </div>
 </div>
 <div class="caption">Живое демо: 40 → 157 ток/с, MTP принимает 87 % угаданных токенов, префикс-кэш 3,2 → 0,12 с на промпте 21k, вызовы инструментов 8 / 8.</div></div>
+<div class="widget" id="stream">
+  <div class="wtitle">Интерактив · стриминг ответа до и после (замеренные TTFT и время на токен)</div>
+  <div class="ctrls">
+    <label>Ответ <span class="seg" id="sm-len"><button data-v="300">300 токенов</button><button data-v="1500">1 500 — типичный ответ агента</button></span></label>
+    <label>Скорость показа <span class="seg" id="sm-sp"><button data-v="1">реальная</button><button data-v="4">×4</button></span></label>
+    <button class="btn" id="sm-go">Сгенерировать</button>
+  </div>
+  <div class="grid2">
+    <div class="cell"><span class="label">FP8 без ускорений · TTFT 2,39 с · 26,7 мс/токен</span><pre id="sm-a" style="height:190px;overflow:hidden;margin:8px 0;font-size:12px;white-space:pre-wrap"></pre><div class="mono" id="sm-ac" style="font-size:13px"></div></div>
+    <div class="cell"><span class="label">итог · TTFT 2,14 с · 7,0 мс/токен</span><pre id="sm-b" style="height:190px;overflow:hidden;margin:8px 0;font-size:12px;white-space:pre-wrap"></pre><div class="mono" id="sm-bc" style="font-size:13px"></div></div>
+  </div>
+  <div class="status">Полное время ответа ≈ TTFT + число токенов × время на токен. Токены показаны кусочками слов; текст — учебный, тайминги — медианы замеров ДЗ 3 для одного пользователя с тёплым префикс-кэшем.</div>
+</div>
 <pre><span class="c"># в ~/final на сервере</span>
 ./serve.sh final            <span class="c"># или base / prod / ds-fp8 / ds-awq</span>
 python3 demo_speed.py       <span class="c"># стрим ответа + TTFT, ток/с, приём MTP</span>
@@ -731,6 +828,56 @@ const SOLO={"0":121828.6106,"1":9.7381,"2":9.7485,"3":9.6268,"4":9.7355,"5":9.60
       tile('сессий по 64k · ≥ 4',fmt(c.s,2)+' '+(p?d(c.s,p.s,2,'',false):''),'',c.s>=4);
   }
   go(0);
+})();
+
+
+// салфетка против замера
+(function(){
+  const C={iq3:{gpu:'RTX 3060',bw:360,gb:10.93,fmt:'IQ3_XXS',m0:21.0,m1:38.8,tp:2.8,mtpNote:'черновик 2 токена, ~2,8 токена за проход на коде'},
+    bf16:{gpu:'RTX PRO 5000',bw:1344,gb:55,fmt:'BF16',m0:null,m1:null,tp:3.09,fit:false},
+    fp8:{gpu:'RTX PRO 5000',bw:1344,gb:29.6,fmt:'FP8',m0:37.45,m1:63.3,tp:3.09,mtpNote:'черновик 3 токена, 3,09 за проход'},
+    nvfp4:{gpu:'RTX PRO 5000',bw:1344,gb:21.2,fmt:'NVFP4',m0:null,m1:142.9,tp:3.12,mtpNote:'черновик 3 токена, 3,12 за проход; плюс FlashInfer и FP8-кэш'}};
+  let mtp=0;const sel=document.getElementById('nk-cfg');
+  const sm=seg(document.getElementById('nk-mtp'),v=>{mtp=+v;draw()});sm(0);
+  function draw(){const c=C[sel.value],ms=c.gb/c.bw*1000,tp=mtp&&c.fit!==false?c.tp:1,ceil=1000/ms*tp,meas=mtp?c.m1:c.m0;
+    document.getElementById('nk-formula').innerHTML=`<span class="c"># потолок decode при 1 запросе: шаг ≥ веса / пропускная способность</span>\n${fmt(c.gb,1)} ГБ / ${c.bw} ГБ/с = <span class="k">${fmt(ms,1)} мс</span> на проход${mtp?` × ${fmt(tp,2)} токена за проход`:''} → <span class="k">${Math.round(ceil)} ток/с</span>`;
+    if(c.fit===false){document.getElementById('nk-tiles').innerHTML=tile('веса',fmt(c.gb,0),'ГБ',false)+tile('память карты','48','ГБ',null)+tile('потолок, если бы влезла',Math.round(ceil),'ток/с',null)+tile('замер','не влезает','',null);
+      document.getElementById('nk-note').innerHTML='Расчёт говорит, что даже потолок был бы ~24 ток/с, но веса больше памяти карты. С выгрузкой 12 ГБ в ОЗУ BF16 работал медленнее 2 ток/с — его использовали только как эталон качества.';return}
+    document.getElementById('nk-tiles').innerHTML=tile('веса '+c.fmt,fmt(c.gb,1),'ГБ',null)+tile('потолок',Math.round(ceil),'ток/с',null)+tile('замер',meas==null?'не замерял':fmt(meas,1),meas==null?'':'ток/с',null)+tile('доля потолка',meas==null?'—':Math.round(meas/ceil*100)+' %','',null);
+    document.getElementById('nk-note').innerHTML=mtp?(c.mtpNote?`MTP: ${c.mtpNote}. `:'')+'Потолок умножается на токены за проход, но сам проход дороже: проверяются несколько позиций, работает голова MTP. Поэтому доля потолка ниже, а абсолютная скорость — выше.':(meas==null?'NVFP4 без MTP я не измерял: итоговая конфигурация сразу включала MTP.':'Без спекуляции 1 проход = 1 токен, и замер близок к потолку: ускорить можно только уменьшив байты или получив больше токенов за проход.')}
+  sel.onchange=draw;draw();
+})();
+
+// параллельные сессии
+(function(){
+  const D={fp8:{c:{1:26.7,4:40.7,8:62.7},ttft8:4.2,tps8:81},fin:{c:{1:7.0,4:16.5,8:31.4},ttft8:6.2,tps8:151}};
+  let cfg='fin',n=4;
+  const s1=seg(document.getElementById('cc-cfg'),v=>{cfg=v;draw()}),s2=seg(document.getElementById('cc-n'),v=>{n=+v;draw()});s1('fin');s2(4);
+  function draw(){const d=D[cfg],t=d.c[n],per=1000/t;
+    document.getElementById('cc-lanes').innerHTML=Array.from({length:n},(_,i)=>`<div class="passbar"><span class="mono" style="width:90px">сессия ${i+1}</span><div class="w" style="width:${Math.max(60,per/150*420)}px;background:${cfg==='fin'?'var(--acc-soft)':'var(--soft)'}">${Math.round(per)} ток/с</div></div>`).join('');
+    document.getElementById('cc-tiles').innerHTML=tile('время на токен в каждой сессии',fmt(t),'мс',n===1?t<=20:n===4?t<=30:null)+tile('скорость одной сессии',Math.round(per),'ток/с',null)+tile('во сколько медленнее, чем одна',n===1?'—':'×'+fmt(t/d.c[1],1),'',null)+tile('8 сессий: всего ток/с · TTFT',`${d.tps8} · ${fmt(d.ttft8,1)} с`,'',null);
+    document.getElementById('cc-note').innerHTML=n===1?'Одна сессия: каждый проход модели обслуживает только её.':`Веса читаются один раз на всех ${n}: суммарная скорость растёт. Но каждой сессии становится медленнее — на каждом шаге читается KV-кэш всех сессий (батчинг его не делит), а MTP проверяет черновики всех сразу.${cfg==='fin'&&n===4?' Требование «≤ 30 мс при 4 сессиях» выполнено.':''}`}
+  draw();
+})();
+
+// стриминг до/после
+(function(){
+  const TXT=`def merge_intervals(intervals):\n    """Объединяет пересекающиеся отрезки."""\n    if not intervals:\n        return []\n    intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            last[1] = max(last[1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\n\ndef test_merge():\n    assert merge_intervals([[1, 3], [2, 6], [8, 10]]) == [[1, 6], [8, 10]]\n    assert merge_intervals([]) == []\n\n`;
+  const toks=TXT.match(/\s+|\w{1,4}|[^\w\s]/g);
+  let len=300,sp=1,timers=[];
+  seg(document.getElementById('sm-len'),v=>{len=+v})('300');seg(document.getElementById('sm-sp'),v=>{sp=+v})('1');
+  function lane(pre,cnt,ttft,tpot){pre.textContent='';cnt.textContent='ждём первый токен…';const t0=performance.now();let i=0;
+    const total=ttft+len*tpot;
+    const id=setInterval(()=>{const el=(performance.now()-t0)/1000*sp;
+      if(el<ttft){cnt.textContent=`ждём первый токен… ${fmt(el,1)} с`;return}
+      const want=Math.min(len,Math.floor((el-ttft)/tpot)+1);
+      while(i<want){pre.textContent+=toks[i%toks.length];i++}
+      pre.scrollTop=pre.scrollHeight;
+      cnt.innerHTML=`${i} / ${len} токенов · ${fmt(Math.min(el,total),1)} с`+(i>=len?` · <b>готово за ${fmt(total,1)} с</b>`:'');
+      if(i>=len)clearInterval(id)},40);timers.push(id)}
+  document.getElementById('sm-go').onclick=()=>{timers.forEach(clearInterval);timers=[];
+    lane(document.getElementById('sm-a'),document.getElementById('sm-ac'),2.39,0.0267);
+    lane(document.getElementById('sm-b'),document.getElementById('sm-bc'),2.14,0.0070)};
 })();
 
 // конструктор стека
