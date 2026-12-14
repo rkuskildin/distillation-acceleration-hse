@@ -1,0 +1,22 @@
+{
+ "tokens_ds-awq": {
+  "all": {
+   "ppl": 3.979,
+   "ppl_ratio": 1.0114,
+   "top1_agree": 0.9549,
+   "mean_abs_dlogp": 0.0943
+  },
+  "code": {
+   "ppl": 1.6626,
+   "ppl_ratio": 1.0041,
+   "top1_agree": 0.9831,
+   "mean_abs_dlogp": 0.0412
+  },
+  "web": {
+   "ppl": 9.5225,
+   "ppl_ratio": 1.0188,
+   "top1_agree": 0.9267,
+   "mean_abs_dlogp": 0.1474
+  }
+ }
+}

@@ -1,0 +1,20 @@
+[1m=== модель base, запрос 1/2 ===[0m
+Based on the provided documentation, here are the 5 key steps to build llama.cpp with CUDA:
+
+*   **Install the CUDA Toolkit:** Ensure the NVIDIA CUDA toolkit is installed on your system, which can be downloaded from the official NVIDIA developer site or installed via a Fedora Toolbox container if using an Atomic Desktop or unsupported host OS.
+*   **Configure the Build with CMake:** Run the CMake configuration command with the CUDA flag enabled using `cmake -B build -DGGML_CUDA=ON`.
+*   **Compile the Project:** Build the project in Release mode by executing `cmake --build build --config Release`, optionally adding the `-j` argument (e.g., `-j 8`) to run multiple jobs in parallel for faster compilation.
+*   **Handle Non-Native or Specific Architectures:** If `nvcc` cannot detect your GPU or you need to support multiple GPUs, disable native detection with `-DGGML_NATIVE=OFF` or explicitly specify compute capabilities using `-DCMAKE_CUDA_ARCHITECTURES="86;89"` (replacing the numbers with your specific GPU's compute capability).
+*   **Override CUDA Version (if necessary):** If you have multiple CUDA installations, specify the exact compiler and library paths to target a specific version, such as `cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_COMPILER=/opt/cuda-11.7/bin/nvcc -DCMAKE_INSTALL[0m
+[1mПромпт:[0m 21227 токенов   [1mпервый токен через:[0m 0.14 с   [1mответ:[0m 300 токенов за 7.8 с = [1m38 ток/с[0m
+
+[1m=== модель base, запрос 2/2 ===[0m
+Based on the provided documentation, here are the 5 key steps to build llama.cpp with CUDA:
+
+*   **Install the CUDA Toolkit:** Ensure the NVIDIA CUDA toolkit is installed on your system, which can be downloaded from the official NVIDIA developer site or installed via a Fedora Toolbox container if using an Atomic Desktop or unsupported host OS.
+*   **Configure the Build with CMake:** Run the CMake configuration command with the CUDA flag enabled using `cmake -B build -DGGML_CUDA=ON`.
+*   **Compile the Project:** Build the project in Release mode by executing `cmake --build build --config Release`, optionally adding the `-j` argument (e.g., `-j 8`) to run multiple jobs in parallel for faster compilation.
+*   **Handle Non-Native or Specific Architectures:** If `nvcc` cannot detect your GPU or you need to support multiple GPUs, disable native detection with `-DGGML_NATIVE=OFF` or explicitly specify compute capabilities using `-DCMAKE_CUDA_ARCHITECTURES="86;89"` (replacing the numbers with your specific GPU's compute capability).
+*   **Override CUDA Version (if necessary):** If you have multiple CUDA installations, specify the exact compiler and library paths to target a specific version, such as `cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_COMPILER=/opt/cuda-11.7/bin/nvcc -DCMAKE_INSTALL[0m
+[1mПромпт:[0m 21227 токенов   [1mпервый токен через:[0m 0.14 с   [1mответ:[0m 300 токенов за 7.8 с = [1m38 ток/с[0m
+

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen-агент на Blackwell · схема итоговой работы</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --bg:#F7F5F0; --paper:#FCFBF8; --ink:#16181D; --muted:#5A5F6B; --line:#D9D5CB; --soft:#EEEBE3;
+  --acc:#B4531A; --acc-soft:#F6E3D3; --ok:#2F6B4A; --ok-soft:#DDEEE3; --no:#9A3A22; --no-soft:#F4DDD6; --blue:#2F5597; --blue-soft:#DEE6F4;
+}
+html[data-theme="dark"]{
+  --bg:#15171B; --paper:#1C1F25; --ink:#ECE9E2; --muted:#A3A8B3; --line:#343944; --soft:#252932;
+  --acc:#F0A060; --acc-soft:#3A2A1E; --ok:#7FC79B; --ok-soft:#1E3327; --no:#F08B72; --no-soft:#3A221D; --blue:#8FB0EC; --blue-soft:#1F2A3F;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'PT Serif',Georgia,serif;font-size:19px;line-height:1.6}
+.mono,code,pre,.label,.node,.toc,.eyebrow{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+h1,h2,h3{font-family:'Inter',Arial,sans-serif;line-height:1.12;margin:0;letter-spacing:-0.02em}
+a{color:var(--blue)}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+aside.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:28px 22px;font-size:13px;display:flex;flex-direction:column;gap:18px}
+.side .brand{color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+.side .title{font-family:'Inter',sans-serif;font-weight:800;font-size:16px;line-height:1.3}
+.toc{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.toc a{color:var(--muted);text-decoration:none;display:flex;gap:10px;padding:3px 6px;border-radius:6px}
+.toc a span{color:var(--line)}
+.toc a.on{color:var(--ink);background:var(--soft)}
+.toc a.on span{color:var(--acc)}
+.side button{font:inherit;font-size:13px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer;align-self:flex-start}
+.side .foot{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.7}
+main{max-width:900px;min-width:0;padding:56px 56px 120px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:64px;font-weight:800;margin:14px 0 22px}
+.lead{font-size:22px;color:var(--muted);margin:0 0 18px}
+section.block{padding-top:56px;margin-top:40px;border-top:1px solid var(--line)}
+section.block h2{font-size:36px;font-weight:800;margin:10px 0 18px}
+p{margin:0 0 16px}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:22px 0 26px;overflow:hidden}
+.fig .canvas{padding:26px 22px;overflow-x:auto}
+.fig .caption{border-top:1px solid var(--line);background:var(--soft);padding:16px 22px;font-size:17px;color:var(--muted)}
+.fig .cap-top{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-align:center;margin-bottom:16px}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.flow + .flow{margin-top:14px}
+.node{border:1px solid var(--ink);border-radius:4px;padding:10px 14px;font-size:13px;line-height:1.45;text-align:center;background:var(--paper);min-width:120px;transition:background .15s}
+.node b{font-weight:700}
+.node small{display:block;color:var(--muted);font-size:11.5px}
+.node.acc{border-color:var(--acc);background:var(--acc-soft)}
+.node.ok{border-color:var(--ok);background:var(--ok-soft)}
+.node.no{border-color:var(--no);background:var(--no-soft)}
+.node.blue{border-color:var(--blue);background:var(--blue-soft)}
+.node.ghost{border-style:dashed;color:var(--muted)}
+.node.wide{flex:1}
+.arrow{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:15px;white-space:nowrap}
+.arrow small{display:block;font-size:10.5px;text-align:center}
+.vstack{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cell{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--paper);font-size:16px;line-height:1.5}
+.cell .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:4px}
+.cell h3{font-size:18px;margin-bottom:6px}
+.hl{transition:background .15s, border-color .15s}
+.hl.lit{background:var(--acc-soft)!important;border-color:var(--acc)!important}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px}
+.bar{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:12px}
+.bar .t{display:flex;align-items:center;gap:10px}
+.bar .f{height:22px;background:var(--line);border-radius:3px}
+.bar .f.acc{background:var(--acc)} .bar .f.blue{background:var(--blue)}
+.bar .v{white-space:nowrap}
+/* layers */
+.layers{display:flex;gap:3px;justify-content:center;flex-wrap:nowrap}
+.layers i{display:block;width:10px;height:44px;border:1px solid var(--ink);border-radius:2px;background:var(--paper)}
+.layers i.full{background:var(--blue-soft);border-color:var(--blue)}
+.layers i.cut{border-style:dashed;border-color:var(--no);background:transparent;opacity:.55}
+.legend{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);display:flex;gap:18px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:14px;border:1px solid var(--ink);border-radius:2px;vertical-align:-2px;margin-right:6px}
+/* memory stack */
+.mem{display:flex;height:46px;border:1px solid var(--ink);border-radius:4px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:11.5px}
+.mem div{display:flex;align-items:center;justify-content:center;border-right:1px solid var(--ink);text-align:center;line-height:1.2;padding:0 4px}
+.mem div:last-child{border-right:none}
+.memrow{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.memrow + .memrow{margin-top:12px}
+pre{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:13.5px;line-height:1.6;overflow-x:auto;margin:0 0 18px}
+pre .c{color:var(--muted)} pre .k{color:var(--acc);font-weight:700}
+code{font-size:.85em;background:var(--soft);padding:1px 5px;border-radius:4px}
+details{border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:0 0 18px}
+details summary{cursor:pointer;padding:12px 16px;font-family:'Inter',sans-serif;font-weight:600;font-size:16px;list-style:none}
+details summary::before{content:"+ ";color:var(--acc);font-family:'JetBrains Mono',monospace}
+details[open] summary::before{content:"− "}
+details .in{padding:0 18px 6px;font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:'Inter',sans-serif;font-size:13px;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-family:'JetBrains Mono',monospace}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.no{background:var(--no-soft);color:var(--no)} .tag.mine{background:var(--acc-soft);color:var(--acc)}
+/* quiz */
+.quiz{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:18px 20px;margin:22px 0}
+.quiz .eyebrow{margin-bottom:8px}
+.quiz h3{font-size:20px;margin-bottom:14px}
+.quiz .opts{display:flex;flex-direction:column;gap:8px}
+.quiz button.opt{font:inherit;font-size:16px;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.quiz button.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.quiz button.opt.wrong{border-color:var(--no);background:var(--no-soft)}
+.quiz .why{display:none;margin-top:12px;font-size:16px;color:var(--muted)}
+.quiz.done .why{display:block}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.big div{border-top:2px solid var(--ink);padding-top:10px}
+.big b{display:block;font-family:'JetBrains Mono',monospace;font-size:30px;color:var(--acc)}
+.big span{font-size:15px;color:var(--muted);line-height:1.4;display:block}
+
+/* interactive */
+.widget{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:22px 0 26px;padding:22px}
+.widget .wtitle{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.ctrls{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-bottom:18px;font-size:16px}
+.ctrls label{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--bg);color:var(--ink);border:none;border-right:1px solid var(--line);padding:7px 12px;cursor:pointer}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--ink);color:var(--bg)}
+input[type=range]{accent-color:var(--ink);width:200px}
+select{font:inherit;font-family:'JetBrains Mono',monospace;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg)}
+.tile .k{font-size:13px;color:var(--muted);line-height:1.3;display:block;min-height:34px}
+.tile .val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;display:block;margin:4px 0}
+.tile.pass{border-color:var(--ok)} .tile.fail{border-color:var(--no)}
+.status{font-family:'JetBrains Mono',monospace;font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.6}
+.status b{color:var(--ink)}
+.lbtns{display:grid;grid-template-columns:repeat(32,1fr);gap:3px}
+.lbtns button{height:34px;border:1px solid var(--ink);border-radius:3px;background:var(--paper);cursor:pointer;padding:0;font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted)}
+.lbtns button.full{background:var(--blue-soft);border-color:var(--blue)}
+.lbtns button.cut{border-style:dashed;border-color:var(--no);background:var(--no-soft);color:var(--no)}
+.lbtns button.sel{outline:2px solid var(--acc);outline-offset:1px}
+.toks{display:flex;flex-wrap:wrap;gap:5px;min-height:34px;align-items:center}
+.chip{font-family:'JetBrains Mono',monospace;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:4px 8px;background:var(--bg);white-space:pre}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft)}
+.chip.no{border-color:var(--no);background:var(--no-soft);text-decoration:line-through}
+.chip.skip{opacity:.4}
+.chip.own{border-color:var(--acc);background:var(--acc-soft)}
+.rowlbl{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin:14px 0 6px}
+.btn{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--ink);color:var(--bg);border:none;border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.sxrow{border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-family:'JetBrains Mono',monospace;font-size:12.5px;background:var(--bg);line-height:1.4}
+.sxrow small{display:block;color:var(--muted);font-size:11px}
+.sxrow.on{border-color:var(--ink);background:var(--paper)}
+.sxrow.off{opacity:.45;border-style:dashed}
+.sxrow.new{border-color:var(--acc);background:var(--acc-soft);box-shadow:0 0 0 2px var(--acc-soft)}
+.sxrow .nw{float:right;color:var(--acc);font-weight:700}
+.passbar{display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:13px;flex-wrap:wrap}
+.passbar .w{height:30px;background:var(--soft);border:1px solid var(--ink);border-radius:4px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;transition:width .4s}
+.passbar .tk{display:flex;gap:4px}
+.passbar .tk i{width:22px;height:30px;border-radius:4px;background:var(--ok-soft);border:1px solid var(--ok);display:block}
+.passbar .tk i.part{background:linear-gradient(90deg,var(--ok-soft) var(--p),transparent var(--p));border-style:dashed}
+.mem div{transition:flex .4s}
+#pa-nodes .node{cursor:pointer}
+#pa-nodes .node.sel{border-color:var(--acc);background:var(--acc-soft);border-width:2px}
+.mlist{margin:0;padding-left:18px}
+.mlist li{margin-bottom:6px}
+.delta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.delta.good{color:var(--ok)} .delta.bad{color:var(--no)}
+@media (max-width:1100px){.sx-grid{grid-template-columns:1fr!important}}
+
+@media (max-width:1100px){.tiles{grid-template-columns:1fr 1fr}.lbtns{grid-template-columns:repeat(16,1fr)}}
+
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr} aside.side{display:none}
+  main{padding:32px 20px 80px} h1{font-size:42px} .big{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr} .grid2{grid-template-columns:1fr} .bar{grid-template-columns:150px 1fr}
+  .flow{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+  <div class="brand">ВШЭ · Дистилляция и ускорение моделей</div>
+  <div class="title">Итоговая работа<br>Qwen-агент на Blackwell</div>
+  <ol class="toc" id="toc"></ol>
+  <button id="reset">Сбросить ответы</button>
+  <button id="theme">Тема</button>
+  <div class="foot">Роберт Кускильдин · 2026<br><a href="https://github.com/rkuskildin/distillation-acceleration-hse">github: distillation-acceleration-hse</a></div>
+</aside>
+
+<main>
+<div class="eyebrow">Схема работы · ДЗ 1–3 + прототип</div>
+<h1>Сильная модель агента на одной видеокарте</h1>
+<p class="lead">Как Qwen3.8-27B — модель моего кодового агента — запущена сначала на RTX 3060, а потом на RTX PRO 5000 Blackwell под реальную нагрузку. Каждый блок — схема, короткое объяснение и вопрос для самопроверки.</p>
+<div class="big">
+  <div><b>×3,8</b><span>быстрее печатает ответ<br>26,7 → 7,0 мс/токен</span></div>
+  <div><b>×2</b><span>длинных сессий в памяти<br>3,07 → 6,22</span></div>
+  <div><b>+1,8 %</b><span>перплексия к эталону BF16<br>порог +2 %</span></div>
+  <div><b>8 / 8</b><span>вызовов инструментов<br>корректны в 4 битах</span></div>
+</div>
+<p>Наведите курсор на элемент схемы — связанные блоки подсветятся. Подробности — в раскрывающихся блоках.</p>
+
+<!-- 01 -->
+<section class="block" id="b1" data-title="Задача">
+<div class="eyebrow">Блок 01</div>
+<h2>Задача: модель не помещается</h2>
+<p>Агенту нужна сильная модель: 27B решает мои сценарные задачи, а модели поменьше путаются в вызовах инструментов. Но в BF16 она весит 55 ГБ — больше любой из моих видеокарт. Требования взяты не с потолка, а из счётчиков реального трафика агента.</p>
+<div class="fig"><div class="canvas">
+  <div class="cap-top">откуда берутся требования</div>
+  <div class="flow">
+    <div class="node">агент + 3 подагента<small>до 4 сессий</small></div>
+    <span class="arrow">→<small>промпт 29k</small></span>
+    <div class="node acc">Qwen3.8-27B<small>BF16 = 55 ГБ</small></div>
+    <span class="arrow">→<small>ответ 1,5k</small></span>
+    <div class="node">код, файлы, команды<small>вызовы инструментов</small></div>
+  </div>
+  <div class="flow">
+    <div class="node no">RTX 3060 · 12 ГБ<small>не помещается</small></div>
+    <div class="node no">RTX PRO 5000 · 48 ГБ<small>не помещается</small></div>
+  </div>
+</div>
+<div class="caption">63 % промпта повторяется между запросами — это пригодится для префикс-кэша. Ограничения: локально, без внешнего API и без дообучения модели в итоговой конфигурации.</div></div>
+<details><summary>Восемь требований (ДЗ 3)</summary><div class="in">
+<p><b>Скорость:</b> первый токен в тёплом режиме ≤ 2,0 с; время на токен ≤ 20 мс для одной сессии и ≤ 30 мс для четырёх. <b>Память:</b> ≤ 45 ГиБ видеопамяти и ≥ 4 одновременных сессий по 64k токенов. <b>Качество:</b> GSM8K и IFEval не хуже эталона более чем на 2 п.п., перплексия ≤ ×1,02 к BF16.</p></div></details>
+</section>
+
+<!-- 02 -->
+<section class="block" id="b2" data-title="Узкое место">
+<div class="eyebrow">Блок 02</div>
+<h2>Узкое место — память, а не вычисления</h2>
+<p>Генерация идёт по одному токену, и на каждый токен нужно прочитать из памяти <b>все</b> веса. Поэтому скорость задаёт пропускная способность памяти, а не мощность ядер.</p>
+<div class="fig"><div class="canvas">
+  <div class="cap-top">один шаг генерации (FP8, RTX PRO 5000)</div>
+  <div class="flow">
+    <div class="node hl" data-g="bytes">веса в видеопамяти<small>29,6 ГБ</small></div>
+    <span class="arrow">→<small>1344 ГБ/с</small></span>
+    <div class="node">тензорные ядра<small>простаивают</small></div>
+    <span class="arrow">→</span>
+    <div class="node hl" data-g="tok">1 токен<small>потолок 22 мс · факт 26,7 мс</small></div>
+  </div>
+  <div class="flow" style="margin-top:22px">
+    <div class="node acc hl" data-g="bytes">рычаг 1: меньше байт<small>квантизация весов и кэша</small></div>
+    <div class="node acc hl" data-g="tok">рычаг 2: больше токенов за чтение<small>спекулятивное декодирование</small></div>
+  </div>
+</div>
+<div class="caption">Мы уже на 82 % физического потолка. Оптимизировать вычисления почти бесполезно — работают только два рычага.</div></div>
+<pre><span class="c"># roofline для генерации</span>
+время_на_токен ≥ размер_весов / пропускная_способность
+FP8:      29,6 ГБ / 1344 ГБ/с = <span class="k">22 мс</span>   (измерено 26,7)
+RTX 3060: 10,9 ГБ /  360 ГБ/с = <span class="k">30 мс</span>   (измерено ~48, т.е. 21 ток/с)</pre>
+<div class="quiz"><div class="eyebrow">Проверь себя</div><h3>Модель стала считать вдвое быстрее, а веса остались прежними. Что будет со скоростью генерации?</h3>
+<div class="opts"><button class="opt" data-ok="0">Вырастет почти вдвое</button><button class="opt" data-ok="1">Почти не изменится</button><button class="opt" data-ok="0">Упадёт</button></div>
+<div class="why">Генерация упирается в чтение весов. Быстрее считать — не значит быстрее читать: время шага почти не изменится. А вот обработку длинного промпта это ускорит — там узкое место именно вычисления.</div></div>
+</section>
+
+<!-- 03 -->
+<section class="block" id="b3" data-title="Методы курса">
+<div class="eyebrow">Блок 03</div>
+<h2>Шесть методов и какой рычаг они двигают</h2>
+<div class="grid3">
+  <div class="cell hl" data-g="bytes"><span class="label">меньше байт</span><h3>Квантизация</h3>Веса и кэш в 8, 4 или 3 битах вместо 16.</div>
+  <div class="cell"><span class="label">меньше работы</span><h3>Прунинг</h3>Удалить слои, мало влияющие на ответ.</div>
+  <div class="cell"><span class="label">перенос знаний</span><h3>Дистилляция</h3>Ученик повторяет вероятности или ответы учителя.</div>
+  <div class="cell hl" data-g="tok"><span class="label">больше токенов за проход</span><h3>Спекуляция</h3>Черновик угадывает, модель проверяет разом.</div>
+  <div class="cell"><span class="label">не считать дважды</span><h3>Кэширование</h3>KV-кэш и префикс-кэш общих начал запросов.</div>
+  <div class="cell"><span class="label">меньше походов в память</span><h3>Эффективные ядра</h3>FlashAttention, FlashInfer: см. блок 09б.</div>
+</div>
+<p>Все шесть я применил. В итог вошли квантизация, спекуляция, кэширование и ядра; прунинг и дистилляция проверены и отвергнуты по числам.</p>
+</section>
+
+<!-- 04 -->
+<section class="block" id="b4" data-title="ДЗ 1 · RTX 3060">
+<div class="eyebrow">Блок 04 · ДЗ 1</div>
+<h2>RTX 3060: целиком в видеопамять любой ценой</h2>
+<p>Обычная 4-битная версия не помещалась в 12 ГБ, часть слоёв уходила в ОЗУ. ОЗУ читается со скоростью ~53 ГБ/с против 360 у видеокарты, и эта медленная часть складывается с быстрой: 15 % слоёв на CPU отнимают 36 % скорости.</p>
+<div class="fig"><div class="canvas">
+  <div class="bars">
+    <div class="bar"><span>Q4_K_M + выгрузка в ОЗУ</span><div class="t"><div class="f" style="width:20%"></div><span class="v">7,6 ток/с</span></div></div>
+    <div class="bar"><span>IQ3_XXS целиком на GPU</span><div class="t"><div class="f blue" style="width:54%"></div><span class="v">21,0 ток/с</span></div></div>
+    <div class="bar"><span>+ FlashAttention, KV q8_0, MTP</span><div class="t"><div class="f acc" style="width:100%"></div><span class="v">38,8 ток/с</span></div></div>
+  </div>
+</div>
+<div class="caption">×5 к генерации. Цена: перплексия +3,4 % (5,93 → 6,13), сильнее страдают код и математика.</div></div>
+<details><summary>Что я делал руками</summary><div class="in"><p><code>run_bench_27b.sh</code> — сравнил 4 квантизации и раскладку слоёв GPU/ОЗУ; <code>mtp_test.sh</code> — подключил MTP и подобрал длину черновика (2 токена, принимается 89 % на коде); <code>bench_llm.py</code> — свой замер скорости и перплексии.</p></div></details>
+</section>
+
+<!-- 05 -->
+<section class="block" id="b5" data-title="ДЗ 2 · прунинг">
+<div class="eyebrow">Блок 05 · ДЗ 2</div>
+<h2>Прунинг: вырезать 20 слоёв из 64</h2>
+<p>Слои выбирал жадным поиском: удаляю тот, без которого калибровочная перплексия растёт меньше всего, по 4 слоя за раунд с переоценкой — всего 168 прогонов. Удалял прямо из квантованного GGUF-файла своим скриптом.</p>
+<div class="widget" id="prune">
+  <div class="wtitle">Интерактив · прунинг по шагам жадного поиска</div>
+  <div class="ctrls"><label>Удалено слоёв <input type="range" id="pr-n" min="0" max="28" step="4" value="20"> <b id="pr-nv" class="mono">20</b></label>
+  <span class="mono" style="font-size:13px;color:var(--muted)">кликните на слой</span></div>
+  <div class="lbtns" id="pr-layers"></div>
+  <div class="legend"><span><i></i>линейное внимание (48)</span><span><i style="background:var(--blue-soft);border-color:var(--blue)"></i>полное внимание (16)</span><span><i style="border-style:dashed;border-color:var(--no);background:var(--no-soft)"></i>удалён</span></div>
+  <div class="status" id="pr-status"></div>
+  <div class="status" id="pr-layer">Слой не выбран.</div>
+</div>
+<p style="font-size:16px;color:var(--muted)">Данные — реальный лог поиска (<code>hw2/results/search_path.json</code>). Перплексия здесь калибровочная, на кусочке wikitext-2 train: исходная модель 9,49. В таблице ниже — тестовая, поэтому числа другие. Края сети критичны: без слоя 0 перплексия больше 100 тысяч.</p>
+<table><tr><th>Модель</th><th class="n">Перплексия ↓</th><th class="n">HellaSwag ↑</th><th class="n">Генерация</th></tr>
+<tr><td>Исходная Q4_K_M, 64 слоя</td><td class="n">5,93</td><td class="n">83 %</td><td class="n">8,2 ток/с</td></tr>
+<tr><td>−20 слоёв</td><td class="n">10,57</td><td class="n">60 %</td><td class="n">23,8 ток/с</td></tr>
+<tr><td>IQ3_XXS, все слои</td><td class="n">6,13</td><td class="n">82 %</td><td class="n">19,3 ток/с</td></tr></table>
+<p>Почему квантизация выигрывает: она добавляет маленький шум во все слои, и остаточные связи его гасят. Удаление слоя убирает преобразование целиком.</p>
+</section>
+
+<!-- 06 -->
+<section class="block" id="b6" data-title="ДЗ 2 · дистилляция">
+<div class="eyebrow">Блок 06 · ДЗ 2</div>
+<h2>Дистилляция: «лечим» обрезанную модель</h2>
+<p>Ученик — модель без 20 слоёв — учится повторять не правильный токен, а <b>распределение вероятностей</b> учителя. Пайплайн из четырёх моих скриптов.</p>
+<div class="fig"><div class="canvas">
+  <div class="flow">
+    <div class="node blue hl" data-g="t">учитель<small>Qwen 27B FP8, 64 слоя · vLLM</small></div>
+    <span class="arrow">→<small>топ-20 вероятностей</small></span>
+    <div class="node hl" data-g="d">данные<small>8,4 млн токенов FineWeb-Edu</small></div>
+    <span class="arrow">→</span>
+    <div class="node acc hl" data-g="s">ученик + LoRA r=32<small>44 слоя, обучается 0,77 %</small></div>
+    <span class="arrow">→</span>
+    <div class="node ok">GGUF-адаптер<small>к квантованному файлу</small></div>
+  </div>
+  <div class="flow" style="margin-top:18px">
+    <div class="node ghost hl" data-g="t"><b>teacher_logits.py</b></div>
+    <div class="node ghost hl" data-g="s"><b>build_student.py</b><small>потоково: 55 ГБ при 30 ГБ ОЗУ</small></div>
+    <div class="node ghost hl" data-g="s"><b>train_kd.py</b></div>
+    <div class="node ghost"><b>eval_heal.py</b></div>
+  </div>
+</div>
+<div class="caption">147 минут на RTX PRO 5000. Перплексия 10,57 → 7,83, HellaSwag 59 → 72 %: вернулось 54–59 % потерь. До IQ3_XXS (6,13 и 82 %) не дотянули.</div></div>
+<pre><span class="c"># функция потерь</span>
+loss = <span class="k">0.9</span> · CE(p_teacher[top-20], p_student)   <span class="c"># мягкие метки, ~90 % массы</span>
+     + <span class="k">0.1</span> · CE(true_token, p_student)        <span class="c"># жёсткая метка</span></pre>
+<details><summary>Что такое LoRA (по занятию 7 курса NLP)</summary><div class="in">
+<p>Вместо того чтобы менять большую матрицу весов W, рядом обучают поправку низкого ранга: W′ = W + B·A, где A имеет размер r × k, B — d × r, а ранг r маленький (у меня 32). Обучаются только A и B: 150 млн параметров из 19,5 млрд (0,77 %). После обучения поправку можно влить в W или, как у меня, хранить отдельным адаптером: я сконвертировал её в GGUF и подключил поверх того же квантованного файла. Подробно: <a href="https://xufana.github.io/dsba_nlp/add-2026/week07/">занятие 7 курса, «LoRA: ранг, матрицы и слияние»</a>.</p></div></details>
+<details><summary>Почему вернулась только половина</summary><div class="in"><p>LoRA ранга 32 упёрлась в потолок за первые 100 шагов (шаг 100 ≈ шаг 512). В Minitron учат все параметры на миллиардах токенов, у меня — 8,4 млн. Учитель в FP8 и только топ-20. Это гипотеза: ранг и объём данных я не варьировал.</p></div></details>
+<div class="quiz"><div class="eyebrow">Проверь себя</div><h3>Чем мягкие метки учителя лучше обычного «правильного» токена?</h3>
+<div class="opts"><button class="opt" data-ok="0">Их проще посчитать</button><button class="opt" data-ok="1">Ученик видит, насколько учитель уверен в альтернативах</button><button class="opt" data-ok="0">Они не требуют учителя</button></div>
+<div class="why">Распределение несёт больше информации на токен: например, что «кот» и «кошка» почти равновероятны. Ученик учится быстрее и ближе повторяет поведение учителя.</div></div>
+</section>
+
+<!-- 07 -->
+<section class="block" id="b7" data-title="Спекуляция MTP">
+<div class="eyebrow">Блок 07</div>
+<h2>MTP: черновик угадывает, модель проверяет разом</h2>
+<p>У Qwen3.8 есть встроенная голова MTP, обученная вместе с моделью предсказывать токены наперёд — по сути встроенный дистиллированный черновик. Модель проверяет угаданные токены за один проход, то есть за одно чтение весов.</p>
+<div class="fig"><div class="canvas">
+  <div class="flow">
+    <div class="node blue">голова MTP<small>угадывает 3 токена</small></div>
+    <span class="arrow">→</span>
+    <div class="node">«def» «merge» «(»<small>черновик</small></div>
+    <span class="arrow">→<small>1 проход</small></span>
+    <div class="node acc">основная модель<small>проверяет все 3 сразу</small></div>
+    <span class="arrow">→</span>
+    <div class="node ok">принято 3 + 1 свой<small>в среднем 3,6 за проход</small></div>
+  </div>
+</div>
+<div class="caption">При жадном декодировании принимается только то, что модель выбрала бы сама, поэтому качество не меняется. Демо: принято 87 % угаданных токенов.</div></div>
+<div class="widget" id="spec">
+  <div class="wtitle">Интерактив · как работает проверка черновика (учебный пример)</div>
+  <div class="ctrls"><button class="btn" id="sp-step">Следующий проход →</button><button class="btn ghost" id="sp-reset">Сначала</button>
+  <span class="mono" style="font-size:13px" id="sp-count"></span></div>
+  <div class="rowlbl">уже сгенерировано</div><div class="toks" id="sp-text"></div>
+  <div class="rowlbl">последний проход: черновик MTP (3 токена) → проверка → +1 токен самой модели</div><div class="toks" id="sp-draft"></div>
+  <div class="status" id="sp-why">Нажмите «Следующий проход».</div>
+</div>
+<div class="widget" id="mtpk">
+  <div class="wtitle">Интерактив · длина черновика k (замеры ДЗ 3, FP8)</div>
+  <div class="ctrls"><span>k =</span><span class="seg" id="k-seg"></span></div>
+  <div class="tiles" id="k-tiles"></div>
+  <div class="status" id="k-note"></div>
+</div>
+<div class="bars" style="display:none">
+  <div class="bar"><span>без MTP</span><div class="t"><div class="f" style="width:100%"></div><span class="v">26,7 мс</span></div></div>
+  <div class="bar"><span>k = 1</span><div class="t"><div class="f blue" style="width:89%"></div><span class="v">23,8</span></div></div>
+  <div class="bar"><span>k = 2</span><div class="t"><div class="f blue" style="width:68%"></div><span class="v">18,1</span></div></div>
+  <div class="bar"><span>k = 3 (выбрано)</span><div class="t"><div class="f acc" style="width:59%"></div><span class="v">15,8</span></div></div>
+  <div class="bar"><span>k = 5</span><div class="t"><div class="f blue" style="width:53%"></div><span class="v">14,2 · но 2,25 сессии</span></div></div>
+</div>
+<p style="margin-top:16px">Голова и её кэш занимают память, поэтому k = 3 — компромисс между скоростью и вместимостью.</p>
+</section>
+
+<!-- 08 -->
+<section class="block" id="b8" data-title="ДЗ 3 · стек">
+<div class="eyebrow">Блок 08 · ДЗ 3</div>
+<h2>Стек на Blackwell: 26,7 → 7,0 мс на токен</h2>
+<p>«Стек» — это набор методов, которые одновременно работают внутри сервера vLLM. Каждый действует в своём месте: одни сокращают работу над запросом, другие ускоряют печать ответа, третьи экономят память. Сначала посмотрите, <b>где</b> работает каждый метод, затем — <b>как</b> менялись числа, когда я добавлял методы по одному.</p>
+
+<div class="widget" id="path">
+  <div class="wtitle">Интерактив 1 · путь одного запроса агента через сервер — кликните на этап</div>
+  <div class="flow" id="pa-nodes"></div>
+  <div class="grid2" style="margin-top:18px;align-items:start">
+    <div><div class="rowlbl" style="margin-top:0">что происходит</div><div id="pa-what" style="font-size:17px"></div></div>
+    <div><div class="rowlbl" style="margin-top:0">какие методы здесь работают и что дали</div><div id="pa-how" style="font-size:17px"></div></div>
+  </div>
+</div>
+
+<div class="widget" id="steps">
+  <div class="wtitle">Интерактив 2 · добавляем методы по одному (реальные замеры ДЗ 3)</div>
+  <div class="ctrls"><button class="btn ghost" id="sx-prev">←</button><span class="seg" id="sx-seg"></span><button class="btn" id="sx-next">→</button></div>
+  <div style="display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start" class="sx-grid">
+    <div class="vstack" id="sx-stack"></div>
+    <div id="sx-text" style="font-size:17px"></div>
+  </div>
+  <div class="rowlbl">один проход модели: читаем все веса один раз → получаем токены</div>
+  <div id="sx-pass"></div>
+  <div class="rowlbl">видеопамять: 48 ГиБ на карте, vLLM берёт 88 %</div>
+  <div id="sx-mem"></div>
+  <div class="rowlbl">требования (в скобках — изменение к предыдущему шагу)</div>
+  <div class="tiles" id="sx-tiles"></div>
+</div>
+
+<div class="widget" id="stack">
+  <div class="wtitle">Интерактив 3 · свободный режим: соберите стек сами</div>
+  <div class="ctrls">
+    <label>Веса <span class="seg" data-opt="w"><button data-v="fp8">FP8</button><button data-v="nvfp4">NVFP4</button></span></label>
+    <label>MTP <span class="seg" data-opt="k"><button data-v="0">нет</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="5">5</button></span></label>
+    <label>Ядра <span class="seg" data-opt="fi"><button data-v="0">FlashAttention</button><button data-v="1">FlashInfer</button></span></label>
+    <label>KV-кэш <span class="seg" data-opt="kv"><button data-v="bf16">BF16</button><button data-v="fp8">FP8</button></span></label>
+    <label>Префикс-кэш <span class="seg" data-opt="pc"><button data-v="1">вкл</button><button data-v="0">выкл</button></span></label>
+  </div>
+  <div class="tiles" id="st-tiles"></div>
+  <div class="status" id="st-note"></div>
+</div>
+
+<pre style="margin-top:20px"><span class="c"># final/serve.sh final — итоговая конфигурация</span>
+vllm serve ~/models/qwen38-nvfp4 \
+  --enable-auto-tool-choice --tool-call-parser qwen3_coder --reasoning-parser qwen3 \
+  <span class="k">--speculative-config '{"method":"mtp","num_speculative_tokens":3}'</span> \
+  <span class="k">--kv-cache-dtype fp8</span> \
+  --max-model-len 65536 --max-num-seqs 16 --gpu-memory-utilization 0.88</pre>
+<details><summary>Почему FP8-кэш не ускорил генерацию, хотя кэш стал вдвое меньше</summary><div class="in"><p>В vLLM FP8-кэш работает только с бэкендом FlashInfer, поэтому в первом прогоне поменялись две вещи сразу и ускорение выглядело как заслуга кэша. Контрольный прогон «FlashInfer + обычный кэш» (шаг 3) показал: ускорение даёт FlashInfer, он быстрее выполняет проверку черновика MTP. Сам FP8-кэш даёт вместимость, а время до первого токена из-за него растёт на ~0,25 с.</p></div></details>
+</section>
+
+<!-- 09 -->
+<section class="block" id="b9" data-title="Память">
+<div class="eyebrow">Блок 09 · ДЗ 3</div>
+<h2>Память: вдвое больше длинных сессий</h2>
+<p>48 ГБ делятся между весами и KV-кэшем. Чем меньше веса и чем компактнее кэш, тем больше разговоров по 64k токенов помещается одновременно. Требование — не меньше 4.</p>
+<div class="fig"><div class="canvas">
+  <div class="memrow"><span>FP8</span><div class="mem"><div style="flex:29;background:var(--soft)">веса 29 ГиБ</div><div style="flex:12;background:var(--blue-soft)">KV · 3,07 сессии</div><div style="flex:6">резерв</div></div></div>
+  <div class="memrow"><span>NVFP4 + MTP</span><div class="mem"><div style="flex:21;background:var(--soft)">веса 21</div><div style="flex:3">MTP</div><div style="flex:17;background:var(--blue-soft)">KV BF16 · 3,97</div><div style="flex:6">резерв</div></div></div>
+  <div class="memrow"><span>итог + FP8 KV</span><div class="mem"><div style="flex:21;background:var(--soft)">веса 21</div><div style="flex:3">MTP</div><div style="flex:17;background:var(--acc-soft)">KV FP8 · 6,22 сессии · 408k токенов</div><div style="flex:6">резерв</div></div></div>
+</div>
+<div class="caption">Схема по пропорциям условная. Тот же объём кэша в FP8 вмещает вдвое больше токенов.</div></div>
+<div class="widget" id="kvw">
+  <div class="wtitle">Интерактив · из чего складывается KV-кэш одной сессии</div>
+  <div class="ctrls">
+    <label>Модель <select id="kv-model"><option value="q">Qwen3.8-27B · гибрид</option><option value="d">DeepSeek-R1-Distill-32B · обычный трансформер</option></select></label>
+    <label>Головы K,V <span class="seg" id="kv-heads"><button data-v="gqa">как в модели (GQA)</button><button data-v="mha">как у Q (MHA)</button></span></label>
+    <label>Формат <span class="seg" id="kv-dt"><button data-v="2">BF16</button><button data-v="1">FP8</button></span></label>
+    <label>Контекст <input type="range" id="kv-ctx" min="4" max="64" step="4" value="64"> <b class="mono" id="kv-ctxv">64k</b></label>
+  </div>
+  <pre id="kv-formula" style="margin-bottom:14px"></pre>
+  <div class="tiles" id="kv-tiles"></div>
+  <div class="status" id="kv-note"></div>
+</div>
+<p>Почему у Qwen кэш вчетверо компактнее: из 64 слоёв только 16 используют полное внимание и хранят K,V для каждого токена. Остальные 48 — линейное внимание: у них состояние фиксированного размера, оно не растёт с длиной разговора. Плюс GQA: 24 головы запросов делят 4 пары голов K,V.</p>
+<details><summary>Откуда формула: KV-кэш и GQA (по занятию 6 курса NLP)</summary><div class="in">
+<p>При генерации модель на каждом шаге добавляет один токен. Чтобы не пересчитывать весь префикс, ключи K и значения V прошлых токенов сохраняют в каждом слое — это KV-кэш. Prefill считает их для всего промпта сразу, decode добавляет по одной строке.</p>
+<p>Размер кэша на токен: 2 (K и V) × число слоёв с полным вниманием × число голов K,V × ширина головы × байт на число. GQA уменьшает именно число голов K,V: несколько голов запросов используют общую пару. Вдвое меньше голов K,V — вдвое меньше кэш.</p>
+<p>Подробные схемы и вопросы: <a href="https://xufana.github.io/dsba_nlp/add-2026/week06/#cache">занятие 6, «Что можно сохранить между шагами»</a> и <a href="https://xufana.github.io/dsba_nlp/add-2026/week06/#gqa">«Кэш растёт с длиной»</a>.</p></div></details>
+<div class="quiz"><div class="eyebrow">Проверь себя</div><h3>Агент поменял одну строку в самом начале системного промпта. Что будет с префикс-кэшем для следующего запроса?</h3>
+<div class="opts"><button class="opt" data-ok="0">Ничего: длина промпта та же</button><button class="opt" data-ok="1">Кэш годится только до изменённого места — почти весь промпт считается заново</button><button class="opt" data-ok="0">Пересчитать нужно только V, K можно оставить</button></div>
+<div class="why">K и V каждого токена зависят от всех токенов до него. Изменили начало — изменилось всё после. Первый токен придёт как в холодном режиме: ~4,7 с вместо 2,1. Поэтому агенту выгодно держать неизменное в начале промпта, а новое — в конце.</div></div>
+</section>
+
+<!-- 10 -->
+<section class="block" id="b9b" data-title="FlashAttention и FlashInfer">
+<div class="eyebrow">Блок 09б · ядра внимания</div>
+<h2>FlashAttention и FlashInfer: то же внимание, меньше походов в память</h2>
+<p>У видеокарты есть большая, но медленная память (HBM, 48 ГБ) и крошечная, но очень быстрая память на самом чипе (SRAM и регистры). Обычное внимание считает матрицу оценок S = QKᵀ и вероятностей P = softmax(S) целиком и складывает их в HBM, а потом читает обратно. При длинном контексте это гигантские матрицы.</p>
+<div class="widget" id="faw">
+  <div class="wtitle">Интерактив · сколько данных гоняет обычное внимание (учебный расчёт)</div>
+  <div class="ctrls"><label>Длина промпта <input type="range" id="fa-n" min="1" max="64" step="1" value="29"> <b class="mono" id="fa-nv">29k</b></label>
+  <span class="seg" id="fa-mode"><button data-v="naive">обычное внимание</button><button data-v="flash">FlashAttention</button></span></div>
+  <div class="tiles" id="fa-tiles"></div>
+  <div class="status" id="fa-note"></div>
+</div>
+<p><b>FlashAttention</b> режет Q, K, V на плитки, считает каждую плитку прямо на чипе и накапливает результат с «бегущим» softmax: хранит текущий максимум и сумму, а старый результат пересчитывает поправочным множителем. Матрицы S и P целиком никогда не записываются в HBM. Результат точно тот же — меняется только порядок вычислений. Схема по шагам: <a href="https://xufana.github.io/dsba_nlp/add-2026/week06/#flash">занятие 6 курса NLP, «Attention и память GPU»</a>.</p>
+<div class="fig"><div class="canvas">
+  <div class="flow">
+    <div class="node">FlashAttention<small>алгоритм: плитки + бегущий softmax</small></div>
+    <span class="arrow">→</span>
+    <div class="node blue">FlashInfer<small>библиотека ядер внимания для серверов</small></div>
+    <span class="arrow">→</span>
+    <div class="node acc">vLLM на Blackwell<small>бэкенд внимания в итоговом стеке</small></div>
+  </div>
+</div>
+<div class="caption">FlashAttention — идея вычисления. FlashInfer — готовый набор ядер, построенный на тех же идеях и заточенный под обслуживание многих запросов: страничный KV-кэш, decode, FP8-кэш.</div></div>
+<details open><summary>Заметка: что такое FlashInfer и почему он дал ×1,4</summary><div class="in">
+<p><b>Что это.</b> Открытая библиотека ядер внимания для серверов LLM. Она работает со <b>страничным KV-кэшем</b>: кэш каждой сессии лежит не одним куском, а блоками-страницами, как память в ОС. Поэтому много сессий разной длины помещаются без дыр, а общий префикс можно хранить один раз — на этом держится префикс-кэш.</p>
+<p><b>Чем отличается от FlashAttention в vLLM.</b> У FlashInfer есть отдельные ядра под разные формы задачи: prefill длинного промпта, decode по одному токену и промежуточный случай — когда на сессию приходится несколько новых токенов. Ровно такой случай у проверки черновика MTP: модель смотрит сразу на 4 позиции. И только с FlashInfer vLLM 0.34 умеет хранить кэш в FP8.</p>
+<p><b>Что я намерил.</b> С MTP проход модели ускорился 49 → 35 мс, время на токен 15,8 → 11,4 мс. Моё объяснение — более удачное ядро для проверки черновика; это интерпретация замера, профилированием ядер я её не подтверждал.</p>
+<p><b>Чего стоило.</b> FlashInfer собирает ядра под конкретную видеокарту при первом запуске (JIT). Для Blackwell (sm_120) понадобилась CUDA 13, а сборка FP4-ядер без ограничения потоков съела всю ОЗУ и упала (ninja, код 137) — помогло ограничение <code>MAX_JOBS=4</code>.</p></div></details>
+<div class="quiz"><div class="eyebrow">Проверь себя</div><h3>Почему FlashAttention ускоряет внимание, хотя число умножений не меняется?</h3>
+<div class="opts"><button class="opt" data-ok="0">Он выбрасывает дальние токены</button><button class="opt" data-ok="1">Промежуточные матрицы не ходят через медленную память — считаются плитками на чипе</button><button class="opt" data-ok="0">Он заменяет softmax на линейную функцию</button></div>
+<div class="why">Как и генерация в целом, внимание упирается в обмен с памятью. Плитки + бегущий softmax убирают запись и чтение матриц N×N, а ответ получается точно тем же.</div></div>
+</section>
+
+<section class="block" id="b10" data-title="Качество">
+<div class="eyebrow">Блок 10</div>
+<h2>Качество: три уровня проверки</h2>
+<div class="fig"><div class="canvas">
+  <div class="flow">
+    <div class="node acc">1 · потокенно к BF16<small>131 тыс. позиций</small><b>PPL ×1,018 · top-1 93 %</b></div>
+    <span class="arrow">→<small>грубее</small></span>
+    <div class="node">2 · задачи<small>шум ±1,4–2,2 п.п.</small><b>GSM8K 90,25 · IFEval 82,7</b></div>
+    <span class="arrow">→<small>ближе к делу</small></span>
+    <div class="node ok">3 · работа агента<small>свой тест</small><b>инструменты 8 / 8</b></div>
+  </div>
+</div>
+<div class="caption">Бенчмарки ловят только грубую поломку, поэтому главная метрика — сравнение распределений следующего токена с эталоном на коде и веб-тексте (код ×1,010, веб ×1,027).</div></div>
+</section>
+
+<!-- 11 -->
+<section class="block" id="b11" data-title="Требования">
+<div class="eyebrow">Блок 11</div>
+<h2>Итог: 7 из 8 требований</h2>
+<table>
+<tr><th>Требование</th><th class="n">FP8</th><th class="n">Итог</th><th></th></tr>
+<tr><td>Первый токен, тёплый кэш ≤ 2,0 с</td><td class="n">2,39</td><td class="n">2,14</td><td><span class="tag no">нет</span></td></tr>
+<tr><td>Время на токен, 1 сессия ≤ 20 мс</td><td class="n">26,7</td><td class="n">7,0</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>Время на токен, 4 сессии ≤ 30 мс</td><td class="n">40,7</td><td class="n">16,5</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>Видеопамять ≤ 45 ГиБ</td><td class="n">42,1</td><td class="n">42,5</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>Сессий по 64k ≥ 4</td><td class="n">3,07</td><td class="n">6,22</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>GSM8K ≥ 88,75</td><td class="n">91,0</td><td class="n">90,25</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>IFEval ≥ 80,3</td><td class="n">82,3</td><td class="n">82,7</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>Перплексия ≤ ×1,02 к BF16</td><td class="n">1,002</td><td class="n">1,018</td><td><span class="tag ok">да</span></td></tr>
+</table>
+<p>Первый токен — осознанный компромисс: без FP8-кэша он укладывается (1,97 с), но сессий 3,97 &lt; 4. На ответе в 1,5k токенов выигрыш 8,7 с против потери 0,17 с.</p>
+</section>
+
+<!-- 12 -->
+<section class="block" id="b12" data-title="Прототип">
+<div class="eyebrow">Блок 12</div>
+<h2>Прототип: агент работает на этом стеке</h2>
+<div class="fig"><div class="canvas">
+  <div class="flow">
+    <div class="node">браузер на Mac<small>localhost:8787</small></div>
+    <span class="arrow">→<small>ssh-туннель</small></span>
+    <div class="node">OpenWork + OpenCode<small>агент, рабочие папки</small></div>
+    <span class="arrow">→<small>OpenAI API</small></span>
+    <div class="node acc">vLLM<small>итоговая конфигурация</small></div>
+    <span class="arrow">→</span>
+    <div class="node">RTX PRO 5000<small>сервер pop</small></div>
+  </div>
+</div>
+<div class="caption">Живое демо: 40 → 157 ток/с, MTP принимает 87 % угаданных токенов, префикс-кэш 3,2 → 0,12 с на промпте 21k, вызовы инструментов 8 / 8.</div></div>
+<pre><span class="c"># в ~/final на сервере</span>
+./serve.sh final            <span class="c"># или base / prod / ds-fp8 / ds-awq</span>
+python3 demo_speed.py       <span class="c"># стрим ответа + TTFT, ток/с, приём MTP</span>
+python3 toolcall_test.py    <span class="c"># 8 сценариев вызова инструментов</span></pre>
+</section>
+
+<!-- 13 -->
+<section class="block" id="b13" data-title="Бонус: DeepSeek">
+<div class="eyebrow">Блок 13 · бонус</div>
+<h2>DeepSeek: та же методика на другой модели</h2>
+<p>«Flash» у DeepSeek — облегчённая версия поколения, но это MoE на сотни миллиардов параметров: считает часть экспертов, а хранить нужно все веса. В 48 ГБ не помещается даже в 2 битах, поэтому взят дистиллят R1 → Qwen2.5-32B. Как устроены эксперты и маршрутизатор — <a href="https://xufana.github.io/dsba_nlp/add-2026/week06/#growth">занятие 6 курса, MoE</a>.</p>
+<div class="fig"><div class="canvas">
+  <div class="cap-top">память под веса в 2 битах · оценка</div>
+  <div class="bars">
+    <div class="bar"><span>V4-Pro · 1,6 трлн</span><div class="t"><div class="f" style="width:100%"></div><span class="v">~400 ГБ</span></div></div>
+    <div class="bar"><span>R1 · 671 млрд</span><div class="t"><div class="f" style="width:42%"></div><span class="v">~168 ГБ</span></div></div>
+    <div class="bar"><span>V4-Flash · 284 млрд</span><div class="t"><div class="f" style="width:18%"></div><span class="v">~71 ГБ</span></div></div>
+    <div class="bar"><span>видеокарта</span><div class="t"><div class="f acc" style="width:12%"></div><span class="v">48 ГБ — предел</span></div></div>
+    <div class="bar"><span>R1-Distill-32B, AWQ</span><div class="t"><div class="f blue" style="width:4.5%"></div><span class="v">18 ГиБ — влезает</span></div></div>
+  </div>
+</div></div>
+<div class="grid2">
+  <div class="cell"><span class="label">AWQ = W4A16</span><h3>веса 4 бита, счёт в 16</h3>Перед умножением веса распаковываются. Ответ ×1,7 (33 → 57 ток/с), но промпт ×1,8 медленнее (2,32 → 4,26 с).</div>
+  <div class="cell"><span class="label">NVFP4 = W4A4</span><h3>и веса, и счёт в 4 битах</h3>Blackwell считает в FP4 напрямую — ускоряются обе фазы. Поэтому для Qwen выбран NVFP4.</div>
+</div>
+<table style="margin-top:18px"><tr><th></th><th>R1-Distill (DeepSeek)</th><th>Моя дистилляция (ДЗ 2)</th></tr>
+<tr><td>Что передаётся</td><td>готовые тексты рассуждений · жёсткие метки</td><td>топ-20 вероятностей · мягкие метки</td></tr>
+<tr><td>Данные</td><td>800 тыс. примеров</td><td>8,4 млн токенов</td></tr>
+<tr><td>Что обучается</td><td>все параметры</td><td>LoRA, 0,77 %</td></tr></table>
+<p>Спекуляция на DeepSeek не помогла: встроенной MTP нет, угадывание по промпту (n-gram) принимает 4–5 % токенов, а черновик R1-Distill-1.5B vLLM не принял из-за разного размера словаря (152 064 и 151 936).</p>
+</section>
+
+<!-- 14 -->
+<section class="block" id="b14" data-title="Что сделал сам">
+<div class="eyebrow">Блок 14</div>
+<h2>Что я сделал сам, а что взял готовым</h2>
+<table>
+<tr><th>Метод</th><th>Моя работа</th><th>В итоге</th></tr>
+<tr><td>Квантизация NVFP4, FP8, IQ3</td><td>выбор формата под железо, сравнение, проверка качества (<code>kl_eval.py</code>)</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>KV-кэш FP8</td><td>абляция: отделил эффект от FlashInfer</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>MTP</td><td>подбор длины черновика k = 1…5</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>Префикс-кэш</td><td>нагрузка как у агента (<code>make_workload.py</code>)</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>FlashInfer</td><td>сборка под Blackwell и CUDA 13</td><td><span class="tag ok">да</span></td></tr>
+<tr><td>Прунинг</td><td><span class="tag mine">свой код</span> <code>prune_gguf.py</code>, <code>search_layers.py</code></td><td><span class="tag no">нет</span></td></tr>
+<tr><td>Дистилляция</td><td><span class="tag mine">свой код</span> пайплайн из 4 скриптов в <code>hw2/heal/</code></td><td><span class="tag no">нет</span></td></tr>
+</table>
+<p><b>Готовым взяты</b> квантованные чекпойнты (NVIDIA NVFP4 и FP8, Unsloth GGUF) и движки vLLM и llama.cpp. Выбор, сборка, комбинирование и проверка — мои.</p>
+<p><b>Что дальше:</b> закрыть требование по первому токену (крупнее чанки prefill, профилирование FP8-кэша), MTP k = 5 и EAGLE-3, для дистилляции — больший ранг и больше данных.</p>
+</section>
+</main>
+</div>
+
+<script>
+// оглавление
+const toc=document.getElementById('toc');
+const blocks=[...document.querySelectorAll('section.block')];
+blocks.forEach((b,i)=>{const e=b.querySelector('.eyebrow');if(e)e.textContent=e.textContent.replace(/Блок \S+/,'Блок '+String(i+1).padStart(2,'0'));const li=document.createElement('li');li.innerHTML=`<a href="#${b.id}"><span>${String(i+1).padStart(2,'0')}</span>${b.dataset.title}</a>`;toc.appendChild(li)});
+const links=[...toc.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-30% 0px -60% 0px'});
+blocks.forEach(b=>io.observe(b));
+// подсветка связанных элементов
+document.querySelectorAll('.hl').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.querySelectorAll(`.hl[data-g="${el.dataset.g}"]`).forEach(x=>x.classList.add('lit')));
+  el.addEventListener('mouseleave',()=>document.querySelectorAll('.hl.lit').forEach(x=>x.classList.remove('lit')));
+});
+// вопросы
+document.querySelectorAll('.quiz').forEach(q=>q.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+  q.querySelectorAll('.opt').forEach(o=>o.classList.add(o.dataset.ok==='1'?'right':(o===b?'wrong':'x')));q.classList.add('done');
+})));
+
+// ---------- интерактивы ----------
+const fmt=(x,d=1)=>x==null?'—':x.toFixed(d).replace('.',',');
+function seg(el,cb){const bs=[...el.querySelectorAll('button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v)});return v=>bs.forEach(x=>x.classList.toggle('on',x.dataset.v===String(v)))}
+function tile(k,v,unit,ok){return `<div class="tile ${ok===true?'pass':ok===false?'fail':''}"><span class="k">${k}</span><span class="val">${v}${unit?'<small style="font-size:13px"> '+unit+'</small>':''}</span>${ok===true?'<span class="tag ok">выполнено</span>':ok===false?'<span class="tag no">не выполнено</span>':''}</div>`}
+
+// прунинг
+const PATH=[{"n":0,"d":[],"p":9.4919},{"n":4,"d":[6,9,11,13],"p":9.8956},{"n":8,"d":[6,9,11,13,16,17,28,37],"p":10.6285},{"n":12,"d":[6,9,11,13,15,16,17,28,33,36,37,48],"p":11.3666},{"n":16,"d":[6,9,11,13,15,16,17,27,28,29,33,36,37,45,46,48],"p":13.1353},{"n":20,"d":[6,9,11,12,13,14,15,16,17,27,28,29,32,33,36,37,40,45,46,48],"p":17.3391},{"n":24,"d":[6,9,11,12,13,14,15,16,17,22,27,28,29,31,32,33,36,37,39,40,42,45,46,48],"p":21.2919},{"n":28,"d":[6,9,11,12,13,14,15,16,17,22,27,28,29,31,32,33,34,36,37,38,39,40,41,42,44,45,46,48],"p":33.0451}];
+const SOLO={"0":121828.6106,"1":9.7381,"2":9.7485,"3":9.6268,"4":9.7355,"5":9.6023,"6":9.4611,"7":9.6251,"8":9.8209,"9":9.4895,"10":9.5661,"11":9.48,"12":9.5926,"13":9.3976,"14":9.5434,"15":9.5025,"16":9.5076,"17":9.5089,"18":9.5279,"19":9.59,"20":9.6651,"21":9.5388,"22":9.6518,"23":9.9269,"24":9.6091,"25":9.7295,"26":9.6387,"27":9.6266,"28":9.5936,"29":9.5676,"30":9.762,"31":9.6228,"32":9.6039,"33":9.5539,"34":9.7188,"35":9.8264,"36":9.6094,"37":9.6034,"38":9.6985,"39":9.6713,"40":9.6194,"41":9.6428,"42":9.6577,"43":9.7289,"44":9.6725,"45":9.5842,"46":9.5944,"47":9.7467,"48":9.615,"49":9.7782,"50":9.947,"51":10.1833,"52":10.0257,"53":10.0578,"54":10.5024,"55":10.1916,"56":10.3067,"57":10.025,"58":10.5814,"59":10.7799,"60":10.5367,"61":10.2297,"62":11.5825,"63":28.3765};
+(function(){
+  const box=document.getElementById('pr-layers'),rng=document.getElementById('pr-n');let sel=null;
+  const firstCut=i=>{for(const r of PATH){if(r.d.includes(i))return r.n}return null};
+  for(let i=0;i<64;i++){const b=document.createElement('button');b.textContent=i;b.title='слой '+i;b.onclick=()=>{sel=i;draw()};box.appendChild(b)}
+  function draw(){
+    const n=+rng.value,r=PATH.find(x=>x.n===n),cut=new Set(r.d);
+    document.getElementById('pr-nv').textContent=n;
+    [...box.children].forEach((b,i)=>{b.className=(cut.has(i)?'cut':(i+1)%4===0?'full':'')+(i===sel?' sel':'')});
+    const pct=Math.round((r.p/9.4919-1)*100);
+    document.getElementById('pr-status').innerHTML=n===0?'Исходная модель: <b>64 слоя</b>, калибровочная перплексия <b>9,49</b>.':`Удалено <b>${n}</b> из 64 слоёв, осталось ${64-n}. Калибровочная перплексия <b>${fmt(r.p,2)}</b> (+${pct} %).${n===20?' Это вариант из ДЗ 2: он целиком влезает в 12 ГБ.':''}`;
+    if(sel!==null){const f=firstCut(sel),full=(sel+1)%4===0;
+      document.getElementById('pr-layer').innerHTML=`<b>Слой ${sel}</b> · ${full?'полное внимание':'линейное внимание'} · если удалить только его: перплексия <b>${SOLO[sel]>1000?'≈ '+Math.round(SOLO[sel]).toLocaleString('ru'):fmt(SOLO[sel],2)}</b> · ${f===null?'в первые 28 не удалялся':'удалён на шаге «'+f+' слоёв»'}${cut.has(sel)?' (сейчас удалён)':''}.`}
+  }
+  rng.oninput=draw;draw();
+})();
+
+// спекуляция: учебный пример
+(function(){
+  const T=['def',' merge','(','intervals','):','\n   ',' intervals','.','sort','(','key','=','lambda',' x',':',' x','[','0',']',')','\n   ',' out',' =',' []'];
+  const OK=[3,3,1,3,0,3,2,3,3];          // сколько токенов черновика угадано в каждом проходе
+  const WRONG=[' list',' return','(',' None','.',' if',' sorted',' ['];
+  let pos,step,passes;
+  const txt=document.getElementById('sp-text'),dr=document.getElementById('sp-draft'),why=document.getElementById('sp-why'),cnt=document.getElementById('sp-count');
+  function reset(){pos=1;step=0;passes=1;txt.innerHTML='<span class="chip">def</span>';dr.innerHTML='';why.textContent='Первый токен модель выдала сама. Нажмите «Следующий проход».';count()}
+  function count(){cnt.textContent=`проходов модели: ${passes} · токенов: ${pos} · в среднем ${fmt(pos/passes,2)} за проход`}
+  function next(){
+    if(pos>=T.length){why.textContent='Пример закончился — нажмите «Сначала».';return}
+    const k=OK[step%OK.length];step++;passes++;
+    const draft=[];for(let j=0;j<3;j++){const ok=j<k&&pos+j<T.length;draft.push({t:ok?T[pos+j]:(j===k?WRONG[step%WRONG.length]:'…'),c:ok?'ok':(j===k?'no':'skip')})}
+    const acc=Math.min(k,T.length-pos);const own=T[pos+acc];
+    dr.innerHTML=draft.map(d=>`<span class="chip ${d.c}">${d.t.replace('\n','↵')}</span>`).join('')+(own!==undefined?`<span class="arrow">+</span><span class="chip own">${own.replace('\n','↵')}</span>`:'');
+    for(let j=0;j<acc;j++)txt.insertAdjacentHTML('beforeend',`<span class="chip ok">${T[pos+j].replace('\n','↵')}</span>`);
+    if(own!==undefined)txt.insertAdjacentHTML('beforeend',`<span class="chip own">${own.replace('\n','↵')}</span>`);
+    pos+=acc+(own!==undefined?1:0);
+    why.innerHTML=k===3?'Все 3 угаданных токена совпали с выбором модели: за <b>одно чтение весов — 4 токена</b>.':k===0?'Первый же угаданный токен неверен: остальные отбрасываются, модель даёт <b>1 токен</b> — как без MTP, но не хуже.':`Принято ${k}, на ${k+1}-м черновик ошибся — дальше всё отбрасывается. Модель добавляет свой токен: <b>${k+1} за проход</b>.`;
+    count();
+  }
+  document.getElementById('sp-step').onclick=next;document.getElementById('sp-reset').onclick=reset;reset();
+})();
+
+// длина черновика
+(function(){
+  const K={0:[26.7,40.7,null,3.07,81],1:[23.8,37.0,1.88,null,92],2:[18.1,32.9,2.57,null,89],3:[15.8,31.2,3.09,2.43,90],5:[14.2,23.6,3.73,2.25,95]};
+  const el=document.getElementById('k-seg');el.innerHTML=Object.keys(K).map(k=>`<button data-v="${k}">${k==0?'без MTP':k}</button>`).join('');
+  const set=seg(el,draw);
+  function draw(k){const d=K[k];document.getElementById('k-tiles').innerHTML=
+    tile('время на токен, 1 сессия',fmt(d[0]),'мс',d[0]<=20)+tile('время на токен, 4 сессии',fmt(d[1]),'мс',d[1]<=30)+tile('токенов за проход модели',d[2]==null?'1,00':fmt(d[2],2),'',null)+tile('сессий по 64k (без FP8-кэша)',d[3]==null?'не замерял':fmt(d[3],2),'',d[3]==null?null:d[3]>=4);
+    document.getElementById('k-note').innerHTML=k==3?'<b>Выбрано k = 3:</b> требование по скорости выполнено, а голова MTP съедает меньше памяти, чем при k = 5.':k==5?'Быстрее всего, но вместимость падает до 2,25 сессии, а первый токен при 8 запросах — 16,6 с.':k==0?'Точка отсчёта: каждый проход модели даёт ровно 1 токен.':'Каждый следующий токен черновика угадывается реже, поэтому прирост убывает.'}
+  set(3);draw(3);
+})();
+
+
+// путь запроса
+(function(){
+  const N=[
+   {t:'запрос агента',s:'29k токенов',w:'Агент присылает весь контекст: системный промпт, файлы, историю разговора. В среднем 29 тыс. токенов, и 63 % из них совпадает с предыдущим запросом.',h:'<ul class="mlist"><li>Требования к серверу взяты из счётчиков этого трафика: 27 реальных запросов.</li><li>Нагрузку для замеров я сгенерировал так же (<code>make_workload.py</code>): длинный общий префикс + новый хвост.</li></ul>'},
+   {t:'префикс-кэш',s:'общее начало',w:'vLLM ищет в KV-кэше уже посчитанное начало запроса. Найденную часть заново не обрабатывает — пересчитывается только новый хвост.',h:'<ul class="mlist"><li><b>Префикс-кэш</b>: время до первого токена 5,59 → 2,42 с (×2,3).</li><li>Без него при 8 запросах пропускная способность падает вдвое: 90 → 46 ток/с.</li><li>В демо: тот же промпт 21k второй раз — 3,2 → 0,12 с.</li></ul>'},
+   {t:'prefill',s:'обработка промпта',w:'Новые токены промпта обрабатываются пачкой. Здесь много вычислений и мало чтения памяти, поэтому узкое место — мощность тензорных ядер.',h:'<ul class="mlist"><li><b>NVFP4 (W4A4)</b>: Blackwell умножает прямо в 4 битах — холодный промпт 28k: 5,38 → 4,33 с.</li><li><b>FP8 KV-кэш</b> здесь мешает: +0,25 с (итог 4,70 с). Поэтому одно требование не выполнено: 2,14 с при цели 2,0.</li></ul>'},
+   {t:'decode',s:'печать ответа',w:'Ответ печатается по токену; на каждый проход нужно прочитать все веса. Это самая долгая часть: ответ агента — около 1,5 тыс. токенов.',h:'<ul class="mlist"><li><b>MTP</b>: голова угадывает 3 токена, модель проверяет их за один проход — ~3,1 токена вместо 1.</li><li><b>FlashInfer</b>: быстрее выполняет эту проверку — проход 49 → 35 мс.</li><li><b>NVFP4</b>: весов вдвое меньше читать — проход 35 → 22 мс.</li><li>Итог: 26,7 → 7,0 мс на токен.</li></ul>'},
+   {t:'KV-кэш',s:'память сессий',w:'Для каждой сессии хранятся ключи и значения внимания всех её токенов. Чем больше места — тем больше длинных сессий агента работает одновременно без вытеснения.',h:'<ul class="mlist"><li><b>FP8 KV-кэш</b>: вдвое меньше байт на токен.</li><li><b>NVFP4</b> освободил ~8 ГиБ от весов под кэш.</li><li>Вместе: 201 → 408 тыс. токенов, 3,07 → 6,22 сессии по 64k.</li></ul>'},
+   {t:'ответ',s:'вызовы инструментов',w:'Парсер vLLM (qwen3_coder) превращает текст модели в вызовы инструментов агента: прочитать файл, запустить команду, записать файл.',h:'<ul class="mlist"><li>Главный риск 4 бит — сломать формат вызовов. Бенчмарки это не ловят.</li><li>Мой тест <code>toolcall_test.py</code>: 8 из 8 корректных вызовов и на FP8, и на NVFP4.</li></ul>'}];
+  const box=document.getElementById('pa-nodes');
+  box.innerHTML=N.map((n,i)=>(i?'<span class="arrow">→</span>':'')+`<div class="node" data-i="${i}"><b>${n.t}</b><small>${n.s}</small></div>`).join('');
+  const nodes=[...box.querySelectorAll('.node')];
+  function sel(i){nodes.forEach((x,j)=>x.classList.toggle('sel',j===i));document.getElementById('pa-what').innerHTML=N[i].w;document.getElementById('pa-how').innerHTML=N[i].h}
+  nodes.forEach((x,i)=>x.onclick=()=>sel(i));sel(3);
+})();
+
+// стек по шагам
+(function(){
+  const S=[
+   {n:'FP8 — точка отсчёта',k:'fp8',w:'FP8',mtp:0,att:'FlashAttention',kv:'BF16',acc:1,c1:26.7,c4:40.7,t:2.39,s:3.07,kvt:201,wg:27.55,kvg:14.6,p:1.0018,
+    what:'Модель в 8 битах (W8A8): из 55 ГБ получилось 29 ГБ, и она влезает в карту. Так работал прод до ДЗ 3.',why:'Каждый проход читает все 29,6 ГБ весов и даёт ровно 1 токен. Это 82 % физического потолка памяти.',cost:'Качество почти как у BF16: перплексия ×1,002.'},
+   {n:'+ MTP, черновик из 3 токенов',k:'fp8_mtp3',w:'FP8',mtp:3,att:'FlashAttention',kv:'BF16',acc:3.09,c1:15.8,c4:31.2,t:2.42,s:2.43,kvt:159,wg:27.99,kvg:14.1,p:1.0018,
+    what:'Встроенная голова MTP угадывает 3 следующих токена, модель проверяет их за один проход.',why:'Проход стал дольше (проверить 4 позиции + голова), но даёт в среднем 3,1 токена: на токен выходит 15,8 мс вместо 26,7.',cost:'Голова и её кэш занимают память: сессий 3,07 → 2,43. Качество не меняется — принимаются только токены, которые модель выбрала бы сама.'},
+   {n:'+ FlashInfer',k:'fp8_mtp3_fi',w:'FP8',mtp:3,att:'FlashInfer',kv:'BF16',acc:3.08,c1:11.4,c4:22.2,t:2.43,s:2.22,kvt:145,wg:27.99,kvg:14.1,p:1.0018,
+    what:'Другая библиотека ядер внимания. Пришлось собрать её под Blackwell: CUDA 13, ограничение потоков сборки.',why:'Быстрее выполняет проверку черновика: проход 49 → 35 мс при тех же 3,1 токена. Это контрольный прогон, который разделил эффекты.',cost:'Чуть меньше места под кэш: 2,22 сессии.'},
+   {n:'+ KV-кэш в FP8',k:'fp8_mtp3_kv8',w:'FP8',mtp:3,att:'FlashInfer',kv:'FP8',acc:3.12,c1:11.3,c4:19.6,t:2.68,s:3.80,kvt:249,wg:27.99,kvg:14.1,p:1.0021,
+    what:'Ключи и значения внимания хранятся в 8 битах вместо 16.',why:'Скорость почти не изменилась, зато в тот же объём кэша влезает 249 тыс. токенов вместо 145: сессий 2,22 → 3,80.',cost:'Первый токен +0,25 с: 2,68 с. Перплексия ×1,0021 — практически ноль.'},
+   {n:'+ веса NVFP4 — итог',k:'nvfp4_mtp3_kv8',w:'NVFP4',mtp:3,att:'FlashInfer',kv:'FP8',acc:3.12,c1:7.0,c4:16.5,t:2.14,s:6.22,kvt:408,wg:19.75,kvg:22.0,p:1.0183,
+    what:'Веса в 4 битах формата NVFP4 (W4A4): масштаб на каждые 16 чисел. Чекпойнт от NVIDIA, голова MTP оставлена в BF16.',why:'Читать надо 19,75 ГиБ вместо 28: проход 35 → 22 мс. Тензорные ядра считают прямо в FP4 — промпт тоже быстрее. Освободившиеся 8 ГиБ ушли под кэш.',cost:'Перплексия ×1,018 (порог ×1,02), top-1 совпадает в 93 %, вызовы инструментов 8/8.'}];
+  let cur=0;const segEl=document.getElementById('sx-seg');
+  segEl.innerHTML=S.map((x,i)=>`<button data-v="${i}">${i+1}</button>`).join('');
+  const set=seg(segEl,v=>go(+v));
+  document.getElementById('sx-prev').onclick=()=>go(Math.max(0,cur-1));
+  document.getElementById('sx-next').onclick=()=>go(Math.min(S.length-1,cur+1));
+  const d=(a,b,dec,unit,lowGood)=>{if(b==null)return '';const x=a-b;if(Math.abs(x)<1e-9)return '<span class="delta">(без изменений)</span>';const good=lowGood?x<0:x>0;return `<span class="delta ${good?'good':'bad'}">(${x>0?'+':'−'}${fmt(Math.abs(x),dec)}${unit})</span>`};
+  function go(i){cur=i;set(i);const c=S[i],p=i?S[i-1]:null;
+    const rows=[
+     ['агент (OpenCode)','запросы по API',1,0],
+     ['vLLM + префикс-кэш','планировщик, общий префикс',1,0],
+     ['голова MTP',c.mtp?'черновик из 3 токенов':'выключена',c.mtp?1:0,i===1],
+     ['ядра внимания',c.att,1,i===2],
+     ['KV-кэш',c.kv,1,i===3],
+     ['веса',c.w==='FP8'?'FP8 · 28 ГиБ':'NVFP4 · 19,75 ГиБ',1,i===4],
+     ['RTX PRO 5000','48 ГБ · 1344 ГБ/с · sm_120',1,0]];
+    document.getElementById('sx-stack').innerHTML=rows.map(r=>`<div class="sxrow ${r[3]?'new':r[2]?'on':'off'}">${r[3]?'<span class="nw">новое</span>':''}<b>${r[0]}</b><small>${r[1]}</small></div>`).join('');
+    document.getElementById('sx-text').innerHTML=`<h3 style="font-size:22px;margin-bottom:10px">Шаг ${i+1}. ${c.n}</h3><p><b>Что это.</b> ${c.what}</p><p><b>Почему быстрее.</b> ${c.why}</p><p style="margin:0"><b>Цена.</b> ${c.cost}</p>`;
+    const pass=c.c1*c.acc,maxp=48.8,full=Math.floor(c.acc),part=c.acc-full;
+    document.getElementById('sx-pass').innerHTML=`<div class="passbar"><div class="w" style="width:${Math.max(160,pass/maxp*420)}px">чтение весов ≈ ${fmt(pass,1)} мс</div><span class="arrow">→</span><div class="tk">${'<i></i>'.repeat(full)}${part>0.05?`<i class="part" style="--p:${Math.round(part*100)}%"></i>`:''}</div><span>≈ ${fmt(c.acc,1)} токена за проход → <b>${fmt(c.c1,1)} мс на токен</b></span></div>`;
+    const tot=47.8*0.88,other=Math.max(0.6,tot-c.wg-c.kvg);
+    document.getElementById('sx-mem').innerHTML=`<div class="mem"><div style="flex:${c.wg};background:var(--soft)">веса ${fmt(c.wg,1)} ГиБ</div><div style="flex:${c.kvg};background:${c.kv==='FP8'?'var(--acc-soft)':'var(--blue-soft)'}">KV ${c.kv}: ${c.kvt} тыс. токенов · ${fmt(c.s,2)} сессии</div><div style="flex:${other+47.8*0.12}">прочее и запас</div></div>`;
+    document.getElementById('sx-tiles').innerHTML=
+      tile('первый токен, тёплый кэш · ≤ 2,0 с',fmt(c.t,2)+' '+(p?d(c.t,p.t,2,' с',true):''),'',c.t<=2.0)+
+      tile('время на токен, 1 сессия · ≤ 20 мс',fmt(c.c1)+' '+(p?d(c.c1,p.c1,1,' мс',true):''),'',c.c1<=20)+
+      tile('время на токен, 4 сессии · ≤ 30 мс',fmt(c.c4)+' '+(p?d(c.c4,p.c4,1,' мс',true):''),'',c.c4<=30)+
+      tile('сессий по 64k · ≥ 4',fmt(c.s,2)+' '+(p?d(c.s,p.s,2,'',false):''),'',c.s>=4);
+  }
+  go(0);
+})();
+
+// конструктор стека
+(function(){
+  const C={fp8:{n:'fp8',t:2.39,c1:26.7,c4:40.7,tp:81,s:3.07,p:1.0018,kv:201},fp8_mtp1:{t:2.46,c1:23.8,c4:37.0,tp:92,s:null,p:1.0018},fp8_mtp2:{t:2.44,c1:18.1,c4:32.9,tp:89,s:null,p:1.0018},
+    fp8_mtp3:{t:2.42,c1:15.8,c4:31.2,tp:90,s:2.43,p:1.0018,kv:159},fp8_mtp5:{t:2.48,c1:14.2,c4:23.6,tp:95,s:2.25,p:1.0018},fp8_noprefix:{t:5.59,c1:17.1,c4:46.2,tp:46,s:2.43,p:1.0018},
+    fp8_mtp3_fi:{t:2.43,c1:11.4,c4:22.2,tp:119,s:2.22,p:1.0018,kv:145},fp8_mtp3_kv8:{t:2.68,c1:11.3,c4:19.6,tp:103,s:3.80,p:1.0021,kv:249},
+    nvfp4_mtp3:{t:1.97,c1:12.8,c4:18.8,tp:139,s:3.97,p:1.0189,kv:260},nvfp4_mtp3_kv8:{t:2.14,c1:7.0,c4:16.5,tp:151,s:6.22,p:1.0183,kv:408}};
+  const st={w:'nvfp4',k:'3',fi:'1',kv:'fp8',pc:'1'};const setters={};
+  document.querySelectorAll('#stack .seg').forEach(el=>{const o=el.dataset.opt;setters[o]=seg(el,v=>{st[o]=v;if(o==='kv'&&v==='fp8')st.fi='1';if(o==='fi'&&v==='0')st.kv='bf16';sync();draw()})});
+  function sync(){for(const o in setters)setters[o](st[o])}
+  function key(){const {w,k,fi,kv,pc}=st;
+    if(w==='fp8'&&pc==='0')return k==='3'&&fi==='0'&&kv==='bf16'?'fp8_noprefix':null;
+    if(pc!=='1')return null;
+    if(w==='fp8'){if(kv==='fp8')return k==='3'?'fp8_mtp3_kv8':null;if(fi==='1')return k==='3'?'fp8_mtp3_fi':null;return k==='0'?'fp8':'fp8_mtp'+k}
+    if(w==='nvfp4'&&k==='3'){if(kv==='fp8')return 'nvfp4_mtp3_kv8';if(fi==='0')return 'nvfp4_mtp3'}
+    return null}
+  function draw(){const kk=key(),t=document.getElementById('st-tiles'),n=document.getElementById('st-note');
+    if(!kk){t.innerHTML='';n.innerHTML='Такую комбинацию я не измерял: из 11 конфигураций ДЗ 3 каждая меняла один метод относительно предыдущей. Попробуйте <b>FP8 + MTP 3</b>, затем добавляйте FlashInfer, FP8-кэш, NVFP4.';return}
+    const d=C[kk];const pass=[d.t<=2.0,d.c1<=20,d.c4<=30,d.s==null?null:d.s>=4];
+    t.innerHTML=tile('первый токен, тёплый кэш · ≤ 2,0 с',fmt(d.t,2),'с',pass[0])+tile('время на токен, 1 сессия · ≤ 20 мс',fmt(d.c1),'мс',pass[1])+tile('время на токен, 4 сессии · ≤ 30 мс',fmt(d.c4),'мс',pass[2])+tile('сессий по 64k · ≥ 4',d.s==null?'не замерял':fmt(d.s,2),'',pass[3]);
+    const extra=kk==='fp8_noprefix'?' Без префикс-кэша первый токен ждём 5,6 с вместо 2,4.':kk==='fp8_mtp3_fi'?' FlashInfer ускорил генерацию на 28 % — это и есть эффект, который сначала приписывался FP8-кэшу.':kk==='nvfp4_mtp3_kv8'?' <b>Итоговая конфигурация:</b> 7 из 8 требований.':kk==='nvfp4_mtp3'?' Первый токен уложился, но сессий 3,97 < 4.':'';
+    n.innerHTML=`Конфигурация <b>${kk}</b> · 8 запросов: ${d.tp} ток/с суммарно · перплексия к BF16 ×${fmt(d.p,4)}${d.kv?` · кэш на ${d.kv} тыс. токенов`:''}.${extra}`}
+  sync();draw();
+})();
+
+// KV-кэш: формула
+(function(){
+  const M={q:{n:'Qwen3.8-27B',L:16,Lall:64,kv:4,q:24,hd:256},d:{n:'DeepSeek-R1-Distill-32B',L:64,Lall:64,kv:8,q:40,hd:128}};
+  let heads='gqa',bytes=2;const sel=document.getElementById('kv-model'),ctx=document.getElementById('kv-ctx');
+  const sh=seg(document.getElementById('kv-heads'),v=>{heads=v;draw()}),sd=seg(document.getElementById('kv-dt'),v=>{bytes=+v;draw()});sh('gqa');sd(2);
+  function draw(){const m=M[sel.value],h=heads==='gqa'?m.kv:m.q,per=2*m.L*h*m.hd*bytes,n=+ctx.value*1024,gib=per*n/2**30;
+    document.getElementById('kv-ctxv').textContent=ctx.value+'k';
+    document.getElementById('kv-formula').innerHTML=`<span class="c"># байт на токен = 2 (K и V) × слоёв с полным вниманием × голов K,V × ширина головы × байт</span>\n2 × ${m.L}${m.L<m.Lall?' <span class="c">(из '+m.Lall+')</span>':''} × ${h}${heads==='mha'?' <span class="c">(как голов Q)</span>':' <span class="c">(голов Q: '+m.q+')</span>'} × ${m.hd} × ${bytes} = <span class="k">${(per/1024).toLocaleString('ru')} КиБ</span>`;
+    document.getElementById('kv-tiles').innerHTML=tile('КиБ на токен',(per/1024).toLocaleString('ru'),'',null)+tile('одна сессия '+ctx.value+'k',fmt(gib,1),'ГиБ',null)+tile('сессий в 22 ГиБ кэша',fmt(22/gib,1),'',null)+tile('токенов в 22 ГиБ',Math.round(22*2**30/per/1000).toLocaleString('ru')+' тыс.','',null);
+    document.getElementById('kv-note').innerHTML=(heads==='mha'?`Без GQA кэш был бы в ${m.q/m.kv} раз больше. `:'')+(sel.value==='q'?'22 ГиБ — объём кэша итоговой конфигурации; по замеру vLLM с FP8-кэшем в него вошло 408 тыс. токенов (часть пула занимают состояния линейных слоёв и кэш MTP).':'Обычный трансформер: K,V хранят все 64 слоя.')+' Расчёт, не замер.'}
+  sel.onchange=draw;ctx.oninput=draw;draw();
+})();
+
+// FlashAttention: объём промежуточных матриц
+(function(){
+  let mode='naive';const r=document.getElementById('fa-n');
+  const sm=seg(document.getElementById('fa-mode'),v=>{mode=v;draw()});sm('naive');
+  const human=b=>b>=2**40?fmt(b/2**40,1)+' ТиБ':b>=2**30?fmt(b/2**30,1)+' ГиБ':b>=2**20?fmt(b/2**20,0)+' МиБ':fmt(b/1024,0)+' КиБ';
+  function draw(){const n=+r.value*1000;document.getElementById('fa-nv').textContent=r.value+'k';
+    const one=2*n*n*2*2; // S и P, FP16, запись + чтение
+    const all=one*24*16;
+    if(mode==='naive'){document.getElementById('fa-tiles').innerHTML=tile('матрица S или P, одна голова',human(n*n*2),'',null)+tile('трафик S и P в HBM, одна голова',human(one),'',null)+tile('все головы (24) × 16 слоёв',human(all),'',null)+tile('время только на это при 1344 ГБ/с',fmt(all/1344e9,1),'с',null);
+      document.getElementById('fa-note').innerHTML='Обычное внимание записывает S и P в HBM и читает обратно. Для промпта агента это больше, чем вся память карты, — так считать нельзя.'}
+    else{const tile_b=2*128*128*4;document.getElementById('fa-tiles').innerHTML=tile('матрица S или P в HBM','0','',null)+tile('плитка на чипе (128 × 128)',human(tile_b),'',null)+tile('лишний трафик в HBM','≈ 0','',null)+tile('результат','точно тот же','',null);
+      document.getElementById('fa-note').innerHTML='FlashAttention держит на чипе только текущую плитку и бегущие максимум и сумму softmax. Из HBM читаются только Q, K, V, записывается только ответ O.'}}
+  r.oninput=draw;draw();
+})();
+
+// сброс ответов
+document.getElementById('reset').onclick=()=>document.querySelectorAll('.quiz').forEach(q=>{q.classList.remove('done');q.querySelectorAll('.opt').forEach(o=>o.className='opt')});
+
+// тема
+const root=document.documentElement;
+document.getElementById('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'':'dark'};
+</script>
+</body>
+</html>

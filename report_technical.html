@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen3.8-27B: ускорение на одной видеокарте — итоги ДЗ 1–3</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --surface-2: #f3f3f3;
+  --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac;
+  --neutral-bar: #b9b9b9;
+  --good: #0aac23; --good-text: #006c10; --critical: #dc3c3d; --warning: #fbb315;
+  --accent-wash: #eaf3fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --surface-2: #222222;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
+    --neutral-bar: #5a5a5a;
+    --good-text: #53c556; --accent-wash: #16263a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface-1: #191919; --surface-2: #222222;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
+  --neutral-bar: #5a5a5a;
+  --good-text: #53c556; --accent-wash: #16263a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1060px; margin: 0 auto; padding: 32px 20px 80px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 24px; margin: 56px 0 6px; padding-top: 8px; border-top: 1px solid var(--border); }
+h3 { font-size: 18px; margin: 32px 0 8px; }
+h4 { font-size: 15px; margin: 18px 0 6px; }
+p, li { max-width: 78ch; }
+.sub { color: var(--text-secondary); margin: 0 0 20px; }
+a { color: var(--series-1); }
+code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+nav.toc a { text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); font-size: 14px; }
+nav.toc a:hover { background: var(--surface-2); }
+.theme-toggle { float: right; font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 14px 0; }
+.card > h3:first-child, .card > h4:first-child { margin-top: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 16px 0; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .k { font-size: 13px; color: var(--text-secondary); }
+.tile .v { font-size: 26px; font-weight: 650; line-height: 1.15; margin: 4px 0; }
+.tile .d { font-size: 13px; color: var(--text-secondary); }
+.tile .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-secondary); margin-bottom: 4px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; }
+@media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 13px; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: var(--accent-wash); }
+.tablewrap { overflow-x: auto; }
+.ok, .bad { font-weight: 600; white-space: nowrap; }
+.ok { color: var(--good-text); }
+.bad { color: var(--critical); }
+.ok::before { content: "✓ "; }
+.bad::before { content: "✗ "; }
+.callout { border-left: 3px solid var(--series-1); background: var(--surface-1); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; }
+.callout.warn { border-left-color: var(--warning); }
+.callout b:first-child { display: block; margin-bottom: 2px; }
+.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.gloss div { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.gloss b { display: block; font-size: 15px; }
+.chart { margin: 4px 0 0; }
+.chart-title { font-weight: 600; font-size: 15px; margin: 0; }
+.chart-sub { font-size: 13px; color: var(--text-secondary); margin: 2px 0 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--text-secondary); margin: 4px 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 16px; height: 2px; border-radius: 1px; }
+.legend i.box { width: 10px; height: 10px; border-radius: 2px; }
+svg text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15);
+  display: none; min-width: 150px; max-width: 320px; }
+.tip .t { color: var(--text-secondary); margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tip .r i { width: 12px; height: 2px; flex: none; }
+.tip .r b { font-variant-numeric: tabular-nums; }
+.tip .r span { color: var(--text-secondary); }
+details { margin: 6px 0; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 14px; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 10px 0; }
+.flow div { flex: 1 1 150px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.flow div b { display: block; font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+.flow .arrow { flex: 0 0 auto; border: 0; background: none; padding: 0; align-self: center; color: var(--text-secondary); }
+img.fig { max-width: 100%; border-radius: 8px; background: #fff; }
+footer { margin-top: 60px; color: var(--text-secondary); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="tip" id="tip" role="status"></div>
+<main>
+<button class="theme-toggle" id="themeToggle" type="button">Тема: авто</button>
+<h1>Qwen3.8-27B на одной видеокарте: где тормозит и как ускорить</h1>
+<p class="sub">Итоги трёх домашних заданий курса «Дистилляция и ускорение моделей» (ИПИИ НИУ ВШЭ). Все числа измерены на реальном железе;
+расчётные значения помечены. Отчёты целиком лежат в репозитории: <code>hw1/</code>, <code>hw2/</code>, <code>hw3/</code>.</p>
+
+<nav class="toc">
+  <a href="#summary">Коротко</a><a href="#basics">Термины</a><a href="#hw1">ДЗ 1 · RTX 3060</a>
+  <a href="#hw2">ДЗ 2 · прунинг и дистилляция</a><a href="#hw3">ДЗ 3 · стратегия на Blackwell</a><a href="#lessons">Что из этого следует</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="summary">Коротко: одна модель, две видеокарты, три вопроса</h2>
+<p>Во всех трёх работах ускоряется одна и та же модель, <b>Qwen3.8-27B</b>: 27 млрд параметров, плотная, гибридная
+(48 слоёв линейного внимания + 16 слоёв полного). В BF16 она весит 55 ГБ, больше любой из двух видеокарт.</p>
+<div class="flow">
+  <div><b>ДЗ 1 · RTX 3060 12 ГБ</b>Где узкие места и что даёт квантизация, FlashAttention и MTP?</div>
+  <div class="arrow">→</div>
+  <div><b>ДЗ 2 · RTX 3060 → Blackwell</b>Можно ли вместо квантизации выкинуть слои? А если «вылечить» дистилляцией?</div>
+  <div class="arrow">→</div>
+  <div><b>ДЗ 3 · RTX PRO 5000 48 ГБ</b>Полная стратегия под реальный продакшен: агент, длинные контексты, несколько сессий.</div>
+</div>
+<div class="tiles">
+  <div class="tile"><span class="tag">ДЗ 1</span><div class="k">Генерация на RTX 3060</div><div class="v">7,6 → 38,8 ток/с</div><div class="d">×5: 3-битная квантизация целиком на GPU + FlashAttention + MTP. Цена: +3,4 % перплексии</div></div>
+  <div class="tile"><span class="tag">ДЗ 2</span><div class="k">Прунинг 20 слоёв из 64</div><div class="v">PPL 5,93 → 10,57</div><div class="d">Скорость ×2,9, но качество рушится. Дистилляция вернула PPL до 7,83, а IQ3-квантизация даёт 6,13</div></div>
+  <div class="tile"><span class="tag">ДЗ 3</span><div class="k">Время на токен, 1 пользователь</div><div class="v">26,7 → 7,0 мс</div><div class="d">×3,8 к FP8: MTP + префикс-кэш + FlashInfer + FP8 KV + NVFP4</div></div>
+  <div class="tile"><span class="tag">ДЗ 3</span><div class="k">Сессий по 64k токенов в памяти</div><div class="v">3,1 → 6,2</div><div class="d">×2 к вместимости при PPL ×1,018 к BF16. Выполнено 7 из 8 ограничений</div></div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="basics">Термины, без которых не понять цифры</h2>
+<p class="sub">Если всё это знакомо, раздел можно пропустить.</p>
+<div class="gloss">
+  <div><b>Prefill</b>Обработка промпта: все его токены проходят через модель одной пачкой. Много вычислений на каждый прочитанный байт весов, поэтому упирается в <i>вычисления</i>.</div>
+  <div><b>Decode (генерация)</b>Ответ пишется по одному токену, и на каждом шаге нужно прочитать <i>все</i> веса модели. Вычислений мало, чтения много, поэтому упирается в <i>пропускную способность памяти</i>.</div>
+  <div><b>TTFT</b>Time To First Token: сколько ждать первого слова ответа. Почти целиком определяется prefill.</div>
+  <div><b>TPOT и ток/с</b>Time Per Output Token: время на каждый следующий токен. 20 мс/токен = 50 ток/с. Определяется decode.</div>
+  <div><b>Перплексия (PPL)</b>Насколько модель «удивлена» правильным текстом. Меньше — лучше. Отношение PPL к эталону ×1,02 значит «на 2 % хуже».</div>
+  <div><b>Квантизация</b>Хранить веса меньшим числом бит: BF16 (16) → FP8 (8) → 4 → 3 бита. Меньше байт читать на каждом шаге, значит быстрее decode и меньше памяти.</div>
+  <div><b>KV-кэш</b>Сохранённые ключи и значения внимания для всех уже прочитанных токенов. Растёт с длиной контекста и ограничивает, сколько длинных разговоров помещается в память.</div>
+  <div><b>MTP-спекуляция</b>Встроенная «голова» модели угадывает следующие 1–5 токенов, а основная модель проверяет их одним проходом. Веса читаются один раз, а токенов получается 2–3.</div>
+  <div><b>Префикс-кэш</b>Если начало промпта (системный промпт, документы) совпадает с прошлым запросом, его не пересчитывают заново, а берут из кэша.</div>
+  <div><b>Прунинг по глубине</b>Удалить целые слои модели. Меньше весов и меньше последовательных шагов, но модель теряет часть преобразований.</div>
+  <div><b>Дистилляция</b>Учить «ученика» (здесь — обрезанную модель) повторять распределение вероятностей «учителя» (полной модели), а не только правильные ответы.</div>
+  <div><b>Roofline: потолок decode</b>Скорость decode не может быть выше «пропускная способность памяти ÷ байты весов». Это главный инструмент всех трёх работ.</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="hw1">ДЗ 1. RTX 3060 12 ГБ: где тормозит и как ускорить</h2>
+<p class="sub">Сценарий: локальный ассистент для одного пользователя (вопросы по своим документам и коду). Цель: ≥ 15–20 ток/с, первый токен за 3–5 с. Движок llama.cpp.</p>
+
+<div class="card">
+  <h3>Узкие места платформы</h3>
+  <table>
+    <tr><th>#</th><th>Узкое место</th><th>Почему возникает</th><th>Цифра</th></tr>
+    <tr><td>B1</td><td><b>Пропускная способность видеопамяти на decode</b> — главное</td><td>Каждый токен = прочитать все веса; один пользователь, делить чтение не с кем</td><td>360 ГБ/с ÷ 10,9 ГБ ≈ потолок 33 ток/с</td></tr>
+    <tr><td>B2</td><td><b>Объём видеопамяти</b> — главное ограничение</td><td>BF16 = 55 ГБ, даже 4 бита = 16,5 ГБ, а на карте 12</td><td>доступно ~11,9 ГБ</td></tr>
+    <tr><td>B3</td><td>Выгрузка слоёв на CPU</td><td>Оперативная память в ~7 раз медленнее видеопамяти</td><td>DDR5 ~53 ГБ/с (измерено)</td></tr>
+    <tr><td>B4</td><td>Prefill на длинном промпте</td><td>Упирается в вычисления</td><td>~600 ток/с: 8k токенов = 14 с</td></tr>
+    <tr><td>B5</td><td>Внимание на длинном контексте</td><td>Только 16 слоёв из 64 полные, поэтому эффект мал</td><td>decode −3,8 % на 8k</td></tr>
+    <tr><td>B6</td><td>Распаковка весов при 2–3 битах</td><td>Распаковка уже стоит столько же, сколько чтение</td><td>Q2 на 10 % меньше IQ3, быстрее лишь на 3 %</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <p class="chart-title">Скорость генерации: от «не влезает» к ×5</p>
+  <p class="chart-sub">Decode, токенов в секунду, RTX 3060. Каждый шаг добавляет один приём к предыдущему.</p>
+  <div class="chart" id="c_hw1_steps"></div>
+  <details><summary>Таблица</summary><div class="tablewrap"><table id="t_hw1_steps"></table></div></details>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <p class="chart-title">Почему выгрузка на CPU так дорога</p>
+    <p class="chart-sub">Decode, ток/с, в зависимости от числа слоёв на GPU (из 65). Медленная часть складывается с быстрой последовательно.</p>
+    <div class="legend" id="lg_hw1_offload"></div>
+    <div class="chart" id="c_hw1_offload"></div>
+    <p style="font-size:14px">Даже 15 % слоёв на CPU у IQ3 отнимают 36 % скорости (21,0 → 13,5). Поэтому 3 бита целиком на GPU выгоднее 4 бит с выгрузкой: <b>×2,8</b> при +3,4 % перплексии.</p>
+  </div>
+  <div class="card">
+    <h4>Квантизации: скорость против качества</h4>
+    <table>
+      <tr><th>Вариант</th><th class="n">Размер</th><th class="n">Decode</th><th class="n">% потолка</th><th class="n">PPL</th></tr>
+      <tr><td>BF16</td><td class="n">55,6 ГБ</td><td class="n" colspan="3">не влезает ни в VRAM, ни в RAM</td></tr>
+      <tr><td>Q4_K_M (40 из 64 слоёв на GPU)</td><td class="n">16,5 ГБ</td><td class="n">6,8</td><td class="n">—</td><td class="n">5,93</td></tr>
+      <tr class="hl"><td>IQ3_XXS целиком на GPU</td><td class="n">10,9 ГБ</td><td class="n">21,0</td><td class="n">64 %</td><td class="n">6,13</td></tr>
+      <tr><td>Q2_K_XL</td><td class="n">9,8 ГБ</td><td class="n">21,7</td><td class="n">59 %</td><td class="n">6,27</td></tr>
+    </table>
+    <p style="font-size:14px">Перплексия на WikiText-2, 40 × 512 токенов. Эталона BF16 нет: модель не влезает даже в 30 ГБ ОЗУ. Q2 — плохая сделка: +3 % скорости за +5,7 % перплексии (B6).</p>
+    <h4>Другие приёмы</h4>
+    <table>
+      <tr><th>Приём</th><th>Эффект</th></tr>
+      <tr><td>FlashAttention (контекст 8k)</td><td>decode +16 %, prefill +10 %, бесплатно</td></tr>
+      <tr><td>KV-кэш q8_0</td><td>16k контекста с запасом; f16 — впритык (11,55 из 12 ГБ), 32k — нехватка памяти</td></tr>
+      <tr><td>MTP, черновик ≥ 3 токенов</td><td>не влезает в 12 ГБ (CUDA OOM)</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <p class="chart-title">Полный ответ ассистента: промпт 4k токенов + ответ 400 токенов</p>
+  <p class="chart-sub">Секунды, расчёт из измеренных скоростей. После ускорения decode главным становится prefill.</p>
+  <div class="legend" id="lg_hw1_req"></div>
+  <div class="chart" id="c_hw1_req"></div>
+</div>
+
+<div class="callout"><b>Вывод ДЗ 1</b>Рекомендуемая конфигурация: IQ3_XXS целиком на GPU + FlashAttention + MTP (черновик 2), контекст 8k.
+Генерация <b>~5 раз быстрее</b> (7,6 → 38,8 ток/с), полный ответ с ~61 до ~18 с. Цена: +3,4 % перплексии, видеопамять занята почти полностью,
+время до первого токена не улучшилось.</div>
+
+<!-- ============================================================ -->
+<h2 id="hw2">ДЗ 2. Прунинг слоёв против квантизации, плюс «лечение» дистилляцией</h2>
+<p class="sub">Вопрос: если выкинуть из модели Q4_K_M столько слоёв, чтобы она поместилась в 12 ГБ, будет ли она лучше 3-битной квантизации IQ3_XXS?</p>
+
+<div class="card">
+  <h3>Как это сделано</h3>
+  <div class="flow">
+    <div><b>1 · Удаление прямо в GGUF</b>Блоки выбрасываются, остальные перенумеровываются, байты весов копируются как есть. Типы слоёв (линейное / полное внимание) записаны явно.</div>
+    <div class="arrow">→</div>
+    <div><b>2 · Жадный поиск</b>Какой слой убрать: тот, без которого калибровочная перплексия растёт меньше всего. По 4 слоя за раунд, с переоценкой: 168 прогонов, 66 минут.</div>
+    <div class="arrow">→</div>
+    <div><b>3 · Оценка</b>Перплексия WikiText-2 test, HellaSwag (400 задач), скорость llama-bench. Все модели размещены по одному правилу.</div>
+  </div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <p class="chart-title">Скорость растёт…</p>
+    <p class="chart-sub">Decode, ток/с, RTX 3060. Серым — эталоны без прунинга.</p>
+    <div class="chart" id="c_hw2_speed"></div>
+  </div>
+  <div class="card">
+    <p class="chart-title">…но качество падает быстрее</p>
+    <p class="chart-sub">HellaSwag, % правильных (больше — лучше). Шум ±4–5 п.п.</p>
+    <div class="chart" id="c_hw2_hs"></div>
+  </div>
+</div>
+<div class="card">
+  <p class="chart-title">Перплексия по числу удалённых слоёв</p>
+  <p class="chart-sub">WikiText-2 test, меньше — лучше. Пунктир — IQ3_XXS (6,13), конкурирующее решение из ДЗ 1.</p>
+  <div class="chart" id="c_hw2_ppl"></div>
+  <details><summary>Полная таблица конфигураций</summary><div class="tablewrap"><table>
+    <tr><th>Конфигурация</th><th class="n">Слоёв</th><th class="n">Файл, ГБ</th><th class="n">На GPU</th><th class="n">PPL</th><th class="n">HellaSwag</th><th class="n">Prefill</th><th class="n">Decode</th></tr>
+    <tr><td>q4_base</td><td class="n">64</td><td class="n">16,46</td><td class="n">47/65</td><td class="n">5,93</td><td class="n">83,0</td><td class="n">485</td><td class="n">8,19</td></tr>
+    <tr><td>iq3_base</td><td class="n">64</td><td class="n">10,93</td><td class="n">65/65</td><td class="n">6,13</td><td class="n">82,3</td><td class="n">580</td><td class="n">19,25</td></tr>
+    <tr><td>q4_prune8</td><td class="n">56</td><td class="n">14,82</td><td class="n">47/57</td><td class="n">6,65</td><td class="n">77,0</td><td class="n">596</td><td class="n">11,41</td></tr>
+    <tr><td>q4_prune12</td><td class="n">52</td><td class="n">13,99</td><td class="n">47/53</td><td class="n">7,40</td><td class="n">72,0</td><td class="n">680</td><td class="n">14,28</td></tr>
+    <tr><td>q4_prune16</td><td class="n">48</td><td class="n">13,13</td><td class="n">47/49</td><td class="n">8,60</td><td class="n">67,0</td><td class="n">784</td><td class="n">18,94</td></tr>
+    <tr class="hl"><td>q4_prune20</td><td class="n">44</td><td class="n">12,29</td><td class="n">45/45</td><td class="n">10,57</td><td class="n">59,8</td><td class="n">886</td><td class="n">23,75</td></tr>
+    <tr><td>q4_prune24</td><td class="n">40</td><td class="n">11,41</td><td class="n">41/41</td><td class="n">13,29</td><td class="n">56,5</td><td class="n">962</td><td class="n">25,55</td></tr>
+    <tr><td>q4_prune28</td><td class="n">36</td><td class="n">10,52</td><td class="n">37/37</td><td class="n">20,53</td><td class="n">50,5</td><td class="n">1 065</td><td class="n">27,74</td></tr>
+    <tr><td>q4_naive16 (сплошной блок)</td><td class="n">48</td><td class="n">12,58</td><td class="n">49/49</td><td class="n">9 723</td><td class="n">55,3</td><td class="n">830</td><td class="n">22,90</td></tr>
+    <tr><td>q4_naive24 (сплошной блок)</td><td class="n">40</td><td class="n">10,85</td><td class="n">41/41</td><td class="n">53 240</td><td class="n">42,3</td><td class="n">979</td><td class="n">26,51</td></tr>
+  </table></div></details>
+</div>
+
+<div class="card">
+  <h3>Что показал поиск слоёв</h3>
+  <ul>
+    <li><b>Избыточна середина сети, слои 6–21.</b> Без слоя 13 калибровочная перплексия даже чуть ниже (9,40 против 9,49).</li>
+    <li><b>Последние слои важны</b>, вопреки части литературы: без слоя 63 перплексия 28,4. Без слоя 0 модель полностью ломается (121 828).</li>
+    <li><b>Эффекты не складываются.</b> Четыре слоя, каждый из которых по отдельности почти ничего не значил, вместе подняли перплексию 9,49 → 9,90. Поэтому поиск итеративный.</li>
+    <li><b>Удаляются в основном слои линейного внимания</b>: среди 20 удалённых только 3 полных, хотя их доля 25 %.</li>
+    <li><b>Наивный «отрезать хвост» катастрофичен:</b> перплексия 9 723 и 53 240, хотя HellaSwag падает мягче. Одной метрики качества мало.</li>
+  </ul>
+  <details><summary>График важности слоёв из отчёта ДЗ 2</summary><img class="fig" alt="Рост перплексии при удалении каждого слоя" src="data:image/png;base64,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8vf3V5MmTdSuXbs0z0lGbd26VevXr9f58+eVP39+NWjQQO3bt5e3t7dVvZMnT2rcuHFprhsaFRWlN954Q4ULF9aHH35oOe7FixdLkuLj4zV06FCrNt98802m4z9//rx+//13HTt2TJGRkSpWrJiaNGmili1bys3NzVIvNDRUkydPVoUKFe76QKWUtRXff/99lShRwmrbiRMntGLFCoWHh8swDFWtWlVdu3ZV0aJFU/Vz/fp1vfLKKypQoIA++eQTXbx4Ub/88ouOHDmihIQEffXVV+ke29ChQ+Xp6amvv/46zX7Pnj2rRYsWKTw8XAEBAerUqZPq1atnqf/ff//p119/1dmzZ1W8eHH17NlTQUFBd4319j79/PzUpk0btWjR4q6xZnQcpXdeHn74YbvGTEbff1v7joiI0IIFC/Tff//J29tbTZo0UYcOHVK1u92pU6e0atUqhYWFyTAMVaxYUY888ojKlStns749YyajHD3XjhxvRl28eFGffvqpJOntt9/Wiy++aLNex44d9f3336tnz55atGiRtm7dqkaNGlm233n/TuHv76+nn35ab7zxhg4fPpzpeCdMmKC1a9dq2bJlmjNnjvr06aNt27bpww8/lLe3t+bMmSNPT0+ntd29e7ckqVOnTrrvvvts9ps/f37df//9mT42W+y9pu25rlL8+eef2rRpk2VN1XLlyumRRx5RqVKlbNY349qw5/p05BhtsXWfvlNGz789nxsZjd+ez+H0jsUV7z0pXn/9dY0ZM0Y3b97UP//8o8qVK5vSxtX88ccfkqQePXqkWi/az89P77zzjh5//HHNnDlTb775pt39nzhxQq+++qrat2+vp59+Wt999122xQIANmVnVhsAYM2RGcvffPONzbU08+TJY7zzzjs224wePdrw9fW1uf5auXLlUs1yqFWrliHJWLNmjc3+rly5Yvj4+Bienp7GpUuXMh1fRqxcudIoWrSozWN46qmnjNjYWKv6KbNiRo0aZQwcONDmuqNz5syxua///vvPqFu3rs19NWjQwDh16pRDxxAREWGEhISk+T78888/VvW3b99uSDKaNGlis79Tp05Z2t553Gl9JSQkZChWpTFTrGfPnkaePHls9v3AAw8Y586ds9SNjY01AgICDHd3d+PEiRM29/PHH38Ykoxq1apZlScmJhovv/yyzbVf/fz8jNmzZ6fq6/YZa4sXL7Yah76+vg4f9539+vn5pYrpww8/NAzDMN5//33Dzc3NapuPj0+qdWpv73PBggWWGaW3f3Xv3t24ceNGqhjtHUfpnRd7xow97/+d+161apVRsGDBVO3atWtnc6bqzZs3jZdeesnmGMiTJ48xZswYq/qOjJn0ZOZc23u8d2NrNt9XX31lSLdm5F6/fj3dPlLuaUOHDs3wfj/44ANDktGzZ0+74k3LihUrDElGwYIFjbCwMKNq1aqGJOPTTz91etsXXnjBkGR07drVKbGnJzPXtL3XVUxMjNG2bVub9T08PFKtG23GtWHv9WnvMRqG42ss23P+M/q5YU/89txT0zpGV7733K5MmTKGJGPy5MmmtrHH559/bgwZMsTur4x+f9SjRw9DkvHmm2/a3L5161bLOT979qxdsScnJxutWrUyAgICjNOnTxuGYdx1xrKZsQBAWpixDAA52OTJkzVs2DBJUsuWLdWsWTP5+/tr9+7dmj9/vsaOHatChQrppZdesmq3c+dO5c+fXz179lT58uUVEBCgs2fPaunSpTp06JA6d+6sI0eOyMfHR5LUr18/jRw5UjNnzlSbNm1SxTF//nzduHFDXbt2VZEiRTIdX3p27typLl266ObNm6pataqeeOIJFSxYUNu3b9f8+fP1448/KikpSfPnz7d5ziIjI9W5c2c98MADSkxM1IIFC7Rv3z4NHjxYISEhVrO1zp49q2bNmunChQuW2ably5fX+fPnNW/ePO3YsUMdOnTQtm3bUs0Yupvk5GR16dJFf/75p3x8fNSnTx/VrFlTFy5c0Jw5c3TixAm1a9dOu3fvVvny5e06P7dr3769AgIC9MILL8jb2zvV2o558uRxuG/p1uypoKAgtWrVSuXKlZOXl5eOHz+uRYsW6Z9//lHv3r21du1aSZKvr6/69eunr776St99950++OCDVP1NmzZNkjR48GCr8qFDh+q7776Tu7u7unXrprp16ypPnjzatGmTfvvtNz399NMqVaqUWrdunarPq1ev6qmnnlLJkiU1aNAgBQUF2fVepSWl36CgID366KMKCAjQ6tWrtW7dOo0aNUoRERH64osv1LJlSz300ENyd3fXTz/9pH379unpp5/WyZMnrf46IKXPPn36KDAwUL169VKhQoW0Y8cOzZs3T4sWLVLBggU1ffp0S/3MjKO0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4gv9999/drebNGlShj8jCxQooLlz52r8+PHaunWroqKiVK5cObVs2VKXL1+2TOQoV65chvp74403lDdvXm3ZskVbtmyx2pYykWHu3LnasWOH6tSpo6FDh5oWCwCkh8QyAORQAQEBkqRHH31UDz/88F3rNmrUyPL/hQsXKjY2Vm3atNGqVatSfdN89uxZm314enrqqaee0sSJEzVr1ix98MEHWr9+vU6dOqW6deuqdu3aTonvnXfe0eXLl6223x5jSr93zmq+3cmTJyXdShxkRsq+ChUqpA8//PCudW//wah58+aWh1zdLiWpfHvfaR1HRESEZSZUynGkzDxLTEy02ebKlSt3jdHZUmarjxgxQl9++WWq7StXrrTZzsPDQ88884zGjBmj7777TmPGjLEk4u98aJ/0f+dq2LBhqlGjxl1jql69uj2H4HKuXr2qmJgYmz9op4yV28e1I+PIWRx9/x2RkhRLechTeswYM9l5rjPioYce0uzZs7V+/XpdunTprg/CSkpK0oIFCyTdetBaRri5uendd9/VN998o9DQ0HT3kZ5z585ZkiHTpk1TlSpVNG3aNHXs2FEjRoxQ27Zt05ypl5m2aWnVqpVCQkK0dOlS/fvvvw4f153svaYdva6aNGmiJUuWKDExUfv379c///yjefPmaeLEifr777+1ZcsWeXh4mHJt2Ht9ZuW9w97znxFZGb/kmveezp07W2ZKm9nGGcx+eN/tSpUqpW7dulmVrVixQtKtX3Kkd82lSHk/bU1SSLFx40Zt3LhRjz76qFVi2dmxAEB6SCwDQA71wAMP6Ntvv1VsbKzNbyjTkvKDX9u2bVN9w5ycnKzff/89zbZPP/20Jk6cqNmzZ2v06NGWH67unK2cmfh69Ohx1+3VqlWTt7e3YmNjtXbtWrVp0yZVnaVLl0pSmktlZFT16tWVP39+RUZGqm3btjb/nDStdun9QF6nTh1t3bpVS5YsUZ8+fVJt//XXXyVJJUuWVLFixST9358tpiTO7/Tnn3/aLE954nxCQkKG4s+olLGU8meVt4uKitLff/+dZtvBgwdr3LhxmjFjhoYNG6bFixfLx8dHffv2TVX3gQce0NatW+Xr62vXWMqpli1bpqeeesqqLDk52fIn/rePa0fGUUZkZMxk5v231wMPPKAtW7Zo3rx56tmzZ4bqO3vMmHWuneWxxx7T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44965ZVX5O3trc8++0zbtm2z1N20aZPGjRunfPnyacyYMVq4cKFefvllGYahIUOG6PTp09l4JEDGJCUlqX///urfv7+KFy9us85LL72kAwcOqF69evrhhx80Z84cNWnSREePHtXzzz+fxRED9uvdu7eWLVtm9fXNN99Y1bl8+bIGDBighIQEDR06VAsXLtT48eMVEBCgiRMnauXKldkUPZC+M2fOqH379rp48aIaNWqkb7/9VgsXLtRrr72mGzduWNWdOnWqFi9erJIlS2rixIn6+eef9dRTTykmJka9evVSfHx8Nh0FXFZ2Z7aBFPHx8Ya/v7/h7+9vnD9/3lKemJho3H///YYkY+/evdkYIWC/U6dOGTdu3DAMwzDmzJlz1xnLFStWNPLkyWMcOHDAqrxz586GJGPlypWmxws44uzZs6lmJRuGYcyaNcuQZDzxxBOWsj/++MOQZLRs2dJITk62lJ84ccLw8fExAgMDrcoBV3L79ye3+/jjjw1JxsyZMy1lPXv2NCQZP/74o1XdDz74wJBkfPDBB6bGCjjDxx9/bAQFBRkxMTFGYGBgqhnLkZGRhqenp1GyZEnj6tWrlvK4uDijSpUqhpubm3H69OksjhrImJQZy2PGjEm37pdffmlzdvLq1asNSUb79u3NChPItKFDhxqSjI4dOxqJiYlW2y5evGj1ukaNGoa7u7uxe/duq/LHH3/ckGQsXrzY9HiRszBjGS5j165dio6OVrdu3axmROTJk0dDhgyRJG3YsCGbogMcU7p0aXl7e6db78yZMzp69Kgeeugh3XfffVbbnnvuOUmMf7iukiVLysMj9WMbGjduLElWa+Rv3LhRkjR06FC5ublZysuWLauOHTvqzJkzCgsLMzliwDG2ZmwmJibq33//lZubm+rWrWsp37hxowoVKqSePXta1U8Z+9zT4eoOHz6sDz74QDNnzky1/maKLVu2KCEhQb169ZK/v7+l3MfHRwMGDJBhGNq0aVNWhQw4ZOvWrerXr58ef/xxvf3229q/f3+qOinfv6R8X56ibdu2qlSpkjZu3CjDMLIkXsAehmHo559/lpubm7766qtUzzMpWrSo5f8RERHav3+/GjdunOp5EPxMirTw8D64jJREgq0H2qSUkWzAvYrxj3vRTz/9JHd3d6uljNIb6wsXLlRYWJgqV66cZXEC9ho/frw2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GRkZuHTpElq3bu1ye3rqMoeuatq0qcPzX3vtNbz22msAgNdff139o4AiNzcXb7/9NrZt24bS0lK7869du4bAwECn7dfXnK5du1b9QkLF5s2b8cILLziNR69df39/w7HWxS8ZzzFjxmDhwoVITEzU/DFGUd+x18ZkMuG3v/2tbkzO5qT63Du615566il8++239y7YBrJ582bMmjUL33//PUREc8zRl98ZYWS8FV27drWr07JlSwDQfY26orb3h9TUVOTm5mr+YGA0jvLycnh6etYpPiIiovrCxDIREdEDYMGCBZg6dSqAuwklPz8/uLu7o7KyEufOnUNFRYWmflxcHGbOnImUlBR89NFHSE5ORuvWrTFgwABNPbPZDIvFglatWjlsu2biUm8VaW1qnqOsFg4KCkKTJk10zwkJCbE7x9EqaQ8PD93y6okQpR8lJSV29ZSy6n0NCAjAc889h61bt+LGjRuwWCzYuHEjnnnmGc14GemLEqde0sHIylUloV5UVISgoCC74yKC27dvqyvpavbT0XgBd/ujtwr1xo0bdvUAY3Poqo4dO8LLywsHDhzArVu31FW6tRER9O/fH5mZmTCbzWjRogUaNWoEk8mEn3/+GUVFRXb3ip76mlN/f39YrVZNmat9UygrKx999FHDsRr1S8fTbDZj7ty5iImJweLFi9GuXTu74/UVuys8PT3t7hElpprzVJ0yZx4eHg7vNaMr0V2lxOfKPfpLHThwADExMRARNGrUCIGBgWpi9OzZsy7dS7UxMt4KZ8+vmslvV1V/fwgICNAc03t/MBpHcXExysrK1Gc3ERHRrwUTy0RERA+A1NRUBAQE4PDhw2jfvr1avnv3bkRHR9vVDw4OxuDBg7F27VqMHz8eO3fuxKxZs9Rf4hWPPvooCgoKcPToUd1VhxUVFU5/ea6rTp06wWQyoW/fvvjss89069yLpEV1yrht2bIFM2bM0IzFpk2bAEDzkXjg7jYAaWlp2LRpE/z8/FBUVITY2FhNHSN9+c1vfgPg7irAyZMna+qkpaW53BdlpdypU6d0E8tKGy+//LL67+LiYuzcuRP+/v4IDg52eO2WLVvi6NGjdgndf/3rX5p69TmHXl5eGDx4MNavX49JkyYhOTnZpa1XMjMzkZmZieHDhyMlJQWNGjVSjw0fPhz//Oc/NfWV10DN13l9zenIkSM1q92NWr58OY4cOYKQkBB1ley9mAdH42B0PPUMHjwYPXr0QFJSEj744APNMaOxO4rzXlIS9ikpKfj9739vd7yyslKNo/rc17zXduzYUS/xKStiT506pSkvLy+/59uGpKWlQUSwbds2DBw4ECaTCcDdVeo1E6TV56YmZ8eMjLcRztrUo7w/pKamYtKkSWp5VVWVeh/XfH8wIjMzE4D+KmciIqKGxMQyERHRA8DX1xclJSU4cOAAKioqUF5ejmPHjmH27NkOzxk/fjw2bNiAIUOGwGw2Iy4uzq5OfHw8tm7disjISEyePBmdO3eGl5cXcnJysHv3bhw/fvye7KNZU1BQEF588UWsW7cOIoIRI0agdevWKC4uxpkzZ/DZZ5/hueee0/yC/0uFhIQgKioK+/fvx6BBg/DWW2+hadOm2LVrF2bOnAmTyYRhw4ZpzhkwYACCgoKwZs0a+Pn5wdfXF4MHD65zX0JDQ/H000/j0KFDGDp0KCZMmABvb29s3rwZixcvdrkvSgLm2LFjiIqK0q3zxhtv4Pr164iKisLly5cxe/ZsXLhwAePGjVMTRHo6d+6MDRs2YOTIkZg2bRrMZjO++uorJCUl1bnfwN3E1/nz5+Hr66vZWsWROXPmID09HStWrMCPP/6IsWPHokuXLvDx8UFhYSFOnDiBr776CsD/ryRUEuE5OTlqAvby5cvYsGEDNm7caNeGkpRftmwZ+vXrB3d3d7Rs2bJB5rS6/Px82Gw2VFVV4caNG8jMzMSGDRvU5H5SUpK6cvRe3EuOxsHoeDoyb9489O7dGx9++KFdu0ZidxSnj4+P4deXI6NGjUJiYiJiYmLwzjvvoFevXvD390deXh6OHTuGTz75BKdOnYKvry9eeuklJCYmYuLEibr3Wk2FhYW4du0aQkJCNEl6I3x9fREeHo7169eje/fuiIqKQkFBAT744ANkZWXVud+O2gKAI0eOIDQ0FO7u7sjMzERSUhIqKys1dU0mEwIDA7Fv3z4cPHgQLVq0gNlsRtu2bZ0eMzLeRjhrU8+QIUMwa9YsTJs2DSUlJejbty9u3LiBRYsW4cSJE+jevTsiIiLqNpAAjh49CgC6yXMiIqIGdd+/LpCIiIjq1fHjxwWALF++XC1bv369+i301X+mTJkiAGT27Nm61+rQoYMAkD/+8Y8O25sxY4butQHI448/rtbbuXOnAJC1a9e63Bdn51y5ckUee+wxh20vW7ZMrTt06FCxWCx219i2bZsAkH/84x92xwIDA2XgwIGasp9++kkCAwN12/vLX/6i24c33nhDTCaTuLu7S2xsrG4dI3357rvvpHHjxnZ1Jk2aJAAkISFBt42aOnfuLJGRkXblyliNGzfOro2wsDC5fPmyWjc+Pl4ASEVFhVp29epV8ff3tzv33XfftXutGel3RkaGAJCYmBiX+idy91546KGHHF7f19dXUlJSNOc888wzdvWCgoLk5ZdfFgBy8eJFte6ePXvs6m7atMlw3+7VnE6dOtVhewDEx8dHPvnkE7vzjMSqN+fOxsHIeCrxZ2Rk2MXYv39/9fzqzzYjsTuL0+jry9EzRUQkNTVVvLy8dONxd3eX4uJita5yX1T/adq0qYwePVoASG5urlp3woQJAkDS09NdirFPnz4SHBxsV/73v//drs2WLVvqzonZbLZ7bumV6fnpp590x2HUqFESHBxs93z905/+pKnn5+fn0jFXx/vmzZsCQCZMmGAX65IlS+xee87a1BuDuXPn6sbQtGlT+e6779R6RuMQuTuXDz/8sIORJiIiajhcsUxERPQ/xsvLC1arFX5+fmrZ8OHDYbFYkJycjNzcXISGhiI+Ph49evRAWlqa3Z6QimHDhiEhIcHuS/uqS0xMRHR0ND799FP1C5ratm2L6OhozRduNWrUCFar1dAey87OadasGb755ht8+umn+PLLL5Gbm4umTZuiffv2GDlyJHr37q3WbdGihe4enD4+Pg6vHx4ebrc/a8eOHZGRkYEFCxbg4MGDKC0tRUREBMaMGYM//OEPun145ZVX1JWxY8aM0a1jpC+dO3fG0aNHMWfOHJw8eRKBgYGIi4tDnz598OWXXzqcy5pee+01vPrqq8jOzkZ4eLharozVsmXLEB4ejs2bN6O0tBSRkZGYMWOGZuuM5s2bw2q1alYwBwQEYP/+/UhMTERmZiZatGiBiRMn4vHHH8fGjRs18Rnpt8VigdVqVT/K74ru3burK1e3b9+O7OxslJWVISQkBL1798af//xnu4/kp6WlISkpCXv37kVpaSm6d++O6dOnY8uWLbBarZp9Unv37o2VK1di9erVuHjxIiorK9WVkQ0xp82aNdO8zj09PdGkSRNYrVY8/fTTGDZsmO61jMSqN+fOxsHIeCrx19xvGLi7atlms0FENM82I7E7i1P5os4OHTq4NNaOninA3e07Tp48iaVLl+Kbb75BcXExWrdujR49emDs2LGa1cbvv/8+2rdvj1WrVqGwsBCdOnVCQkIC0tPTcejQIc34BAUFwWq1wsfHx6UYQ0NDdfdqHjt2LEQEa9aswfXr19G9e3fMmjULGzdutJuTiIgIu61v9Mr0dOzYEQcPHkRSUhJOnz6NJk2aICYmBm+88QYiIyPtnq9LlixBQEAADh06hJs3b2qey86OuTrebm5usFqtutv/KPuXV3/tOWtTbwzee+89dOnSBcnJycjKyoLFYsFTTz2Ft99+G2FhYWo9o3Hk5eVh7969+Oijj2odcyIiovvNJFLHbyggIiKi/3mRkZG4dOnSPf+INDW88vJydOjQAf369cOyZcsaOhyiBjVt2jSsWLECNpvN4RcBEjWEN998E6mpqThz5gy8vb0bOhwiIiKN2r/FhIiIiB4oRUVFOHPmDBITE3Ho0CGMGjWqoUOieuDp6YkFCxZg37596mpNogdVVlYW3n//fSaV6Vfl+vXr2LVrF+bPn8+kMhER/SpxxTIRERFpzJkzBzNmzAAA+Pn5ISsrS/cju0RERERERPTg4oplIiIi0ggICEBERASio6ORnp7OpDIRERERERHZ4YplIiIiIiIiIiIiIjKEK5aJiIiIiIiIiIiIyBAmlomIiIiIiIiIiIjIECaWiYiIiIiIiIiIiMgQJpaJiIiIiIiIiIiIyBAmlomIiIiIiIiIiIjIECaWiYiIiIiIiIiIiMgQJpaJiIiIiIiIiIiIyBAmlomIiIiIiIiIiIjIECaWiYiIiIiIiIiIiMgQJpaJiIiIiIiIiIiIyBAmlomIiIiIiIiIiIjIECaWiYiIiIiIiIiIiMgQJpaJiIiIiIiIiIiIyBAmlomIiIiIiIiIiIjIECaWiYiIiIiIiIiIiMgQJpaJiIiIiIiIiIiIyBAmlomIiIiIiIiIiIjIECaWiYiIiIiIiIiIiMgQJpaJiIiIiIiIiIiIyJD/A4d+mtMt6tnlAAAAAElFTkSuQmCC"></details>
+</div>
+
+<h3>Лечение дистилляцией (на RTX PRO 5000 Blackwell)</h3>
+<div class="card">
+  <div class="flow">
+    <div><b>Учитель</b>Полная 64-слойная модель в FP8 (vLLM): для каждого токена топ-20 следующих токенов с вероятностями.</div>
+    <div class="arrow">→</div>
+    <div><b>Ученик</b>BF16-модель без тех же 20 слоёв. Веса заморожены, учится LoRA ранга 32 (150 млн параметров, 0,77 %).</div>
+    <div class="arrow">→</div>
+    <div><b>Обучение</b>8,4 млн токенов FineWeb-Edu, 512 шагов, 147 минут. Потеря 0,9·KD + 0,1·CE.</div>
+    <div class="arrow">→</div>
+    <div><b>Проверка</b>Адаптер подключается к тому же <code>q4_prune20.gguf</code>; веса не меняются.</div>
+  </div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <p class="chart-title">Перплексия: дистилляция вернула 59 % потерь</p>
+    <p class="chart-sub">WikiText-2 test, меньше — лучше</p>
+    <div class="chart" id="c_heal_ppl"></div>
+  </div>
+  <div class="card">
+    <p class="chart-title">HellaSwag: +12,8 п.п., но до IQ3 не дотянули</p>
+    <p class="chart-sub">% правильных, больше — лучше</p>
+    <div class="chart" id="c_heal_hs"></div>
+  </div>
+</div>
+<div class="card">
+  <table>
+    <tr><th>Модель (Blackwell, всё на GPU)</th><th class="n">PPL</th><th class="n">HellaSwag</th><th class="n">Prefill, ток/с</th><th class="n">Decode, ток/с</th></tr>
+    <tr><td>q4_base (64 слоя)</td><td class="n">5,93</td><td class="n">82,8</td><td class="n">2 690</td><td class="n">62,5</td></tr>
+    <tr><td>iq3_base (64 слоя)</td><td class="n">6,13</td><td class="n">82,0</td><td class="n">2 568</td><td class="n">71,3</td></tr>
+    <tr><td>q4_prune20 (44 слоя)</td><td class="n">10,57</td><td class="n">59,0</td><td class="n">3 888</td><td class="n">86,8</td></tr>
+    <tr><td>+ KD-LoRA, шаг 100 (≈30 мин)</td><td class="n">7,96</td><td class="n">72,8</td><td class="n">4 068</td><td class="n">86,4</td></tr>
+    <tr class="hl"><td>+ KD-LoRA, шаг 512</td><td class="n">7,83</td><td class="n">71,8</td><td class="n">4 075</td><td class="n">86,5</td></tr>
+  </table>
+  <p style="font-size:14px">Почти весь эффект — за первые 100 шагов: дальше LoRA ранга 32 упирается в свой предел. Адаптер по скорости бесплатен (86,5 против 86,4 ток/с).</p>
+</div>
+<div class="callout"><b>Вывод ДЗ 2</b>Без дообучения прунинг проигрывает квантизации на всей кривой: при равной скорости (prune16 против IQ3, ~19 ток/с) у прунинга
+перплексия 8,60 против 6,13 и HellaSwag на 15 п.п. хуже. Дистилляция превращает его в осмысленный компромисс (+22 % decode и +50 % prefill за −10 п.п. HellaSwag),
+но лучшим решением для RTX 3060 остаётся IQ3_XXS + MTP. Прунинг с лечением имеет смысл, когда важен prefill или нужна модель промежуточного размера.</div>
+
+<!-- ============================================================ -->
+<h2 id="hw3">ДЗ 3. Стратегия ускорения под продакшен-ограничения</h2>
+<p class="sub">Сценарий: Qwen3.8-27B — модель моего кодового агента (OpenWork/OpenCode), сервер vLLM на одной RTX PRO 5000 Blackwell 48 ГБ (1344 ГБ/с).
+Ограничения взяты из реального трафика агента.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="k">Средний промпт агента</div><div class="v">29,1 тыс.</div><div class="d">токенов: инструкции, инструменты, история, файлы</div></div>
+  <div class="tile"><div class="k">Средний ответ</div><div class="v">1,48 тыс.</div><div class="d">токенов: при 27 мс/токен это 40 с ожидания</div></div>
+  <div class="tile"><div class="k">Повторяющийся префикс</div><div class="v">63 %</div><div class="d">промпта берётся из префикс-кэша</div></div>
+  <div class="tile"><div class="k">Вывод</div><div class="v" style="font-size:20px">Задержку определяет decode, память — длинные контексты</div></div>
+</div>
+
+<div class="card">
+  <h3>1. Ограничения (все измеримы)</h3>
+  <div class="tablewrap"><table>
+    <tr><th>#</th><th>Ограничение</th><th>Порог</th><th>Как измеряется</th></tr>
+    <tr><td>L1</td><td>Время до первого токена, 1 пользователь, общий префикс в кэше</td><td>p50 ≤ 2,0 с</td><td>vllm bench serve, промпт 28k, 18k из кэша</td></tr>
+    <tr><td>L2</td><td>Время на токен, 1 пользователь</td><td>p50 ≤ 20 мс</td><td>то же</td></tr>
+    <tr><td>L3</td><td>Время на токен, 4 сессии (агент + 3 подагента)</td><td>p50 ≤ 30 мс</td><td>то же, 4 параллельных</td></tr>
+    <tr><td>M1</td><td>Видеопамять, включая моего бота</td><td>≤ 45 ГиБ из 47,8</td><td>nvidia-smi</td></tr>
+    <tr><td>M2</td><td>Вместимость KV-кэша</td><td>≥ 4 запросов по 64k</td><td>лог vLLM</td></tr>
+    <tr><td>Q1</td><td>GSM8K (400 задач)</td><td>≥ BF16 − 2 п.п.</td><td>lm_eval</td></tr>
+    <tr><td>Q2</td><td>IFEval (300 промптов)</td><td>≥ эталон − 2 п.п.</td><td>lm_eval</td></tr>
+    <tr><td>Q3</td><td>Распределение следующего токена</td><td>PPL ≤ ×1,02 к BF16</td><td>131 тыс. позиций кода и веб-текста</td></tr>
+  </table></div>
+  <p style="font-size:14px">У GSM8K и IFEval шум ±1,4 и ±2,2 п.п., поэтому главная чувствительная проверка — Q3: по-токенное сравнение с BF16.</p>
+</div>
+
+<div class="card">
+  <h3>2. Точка отсчёта и узкие места</h3>
+  <p><b>BF16 «как выпущено» не работает:</b> ~50 ГиБ весов больше 48 ГБ карты. С выгрузкой 12 ГБ в ОЗУ контекст ужимается до 4k,
+  генерация &lt; 2 ток/с на запрос, а 400 задач GSM8K идут 2 ч 08 мин вместо ~2,5 мин у FP8. Поэтому BF16 — <b>только эталон качества</b>.</p>
+  <p><b>Рабочая точка отсчёта — официальный FP8 без ускорений.</b> Его узкие места:</p>
+  <ul>
+    <li><b>Decode упирается в память:</b> 29,6 ГБ весов ÷ 1344 ГБ/с = 22 мс минимум на шаг. Измерено 26,7 мс, это 82 % потолка: ядра оптимизировать почти некуда, нужно читать меньше байт или получать больше токенов за чтение.</li>
+    <li><b>Prefill упирается в вычисления:</b> холодный промпт 28k = 5,4 с.</li>
+    <li><b>Вместимость:</b> в KV-кэш влезает 3,1 сессии по 64k. При 8 параллельных запросах ожидание первого токена p90 доходит до 23 с.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>3. Стратегия: каждый метод — в своё узкое место</h3>
+  <div class="flow">
+    <div><b>0 · FP8 веса</b>Чтобы вообще поместиться</div><div class="arrow">→</div>
+    <div><b>1 · MTP-спекуляция</b>Decode: ~3 токена за чтение весов. Без потерь</div><div class="arrow">→</div>
+    <div><b>2 · Префикс-кэш</b>Prefill: не пересчитывать общие 63 %. Без потерь</div><div class="arrow">→</div>
+    <div><b>3 · FlashInfer + FP8 KV</b>Вместимость и скорость проверки черновика</div><div class="arrow">→</div>
+    <div><b>4 · NVFP4 веса</b>−29 % байт, FP4-ядра. Главный риск качества</div>
+  </div>
+  <p style="font-size:14px">Порядок: сначала шаги без потерь качества, потом с потерями. При провале любого шага откатываемся только на него.</p>
+  <details><summary>Что отвергнуто и почему</summary>
+  <table>
+    <tr><td>Прунинг слоёв</td><td>ДЗ 2: −20 % слоёв = +78 % перплексии, порог Q3 недостижим</td></tr>
+    <tr><td>Дистилляция в меньшую модель</td><td>хуже вызывает инструменты, нужно дорогое обучение</td></tr>
+    <tr><td>INT4 AWQ/GPTQ</td><td>ускоряет только decode; NVFP4 на Blackwell аппаратный и ускоряет обе фазы</td></tr>
+    <tr><td>EAGLE-3 / отдельный черновик</td><td>MTP уже встроен и даёт ~3 токена за шаг</td></tr>
+    <tr><td>Выгрузка весов в ОЗУ</td><td>на порядок медленнее (см. BF16)</td></tr>
+    <tr><td>TensorRT-LLM / SGLang</td><td>прод на vLLM с парсером вызовов инструментов</td></tr>
+  </table></details>
+</div>
+
+<div class="card">
+  <p class="chart-title">4. Результат по шагам: время на токен при разной нагрузке</p>
+  <p class="chart-sub">TPOT p50, мс (меньше — лучше). Нагрузка как у агента: промпт ~28k токенов, 18k общего префикса, ответ до 768 токенов. Пунктир — цели L2 (20 мс при 1 запросе) и L3 (30 мс при 4).</p>
+  <div class="legend" id="lg_hw3_tpot"></div>
+  <div class="chart" id="c_hw3_tpot"></div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <p class="chart-title">Время до первого токена, 1 пользователь</p>
+    <p class="chart-sub">TTFT p50 в тёплом режиме, с. Цель L1 — 2,0 с. * FP8 KV всегда идёт с бэкендом FlashInfer</p>
+    <div class="chart" id="c_hw3_ttft"></div>
+  </div>
+  <div class="card">
+    <p class="chart-title">Сколько сессий по 64k помещается</p>
+    <p class="chart-sub">Вместимость KV-кэша. Цель M2 — 4</p>
+    <div class="chart" id="c_hw3_cap"></div>
+  </div>
+</div>
+<div class="grid2">
+  <div class="card">
+    <p class="chart-title">Качество: перплексия относительно BF16</p>
+    <p class="chart-sub">×1,000 = как BF16. Порог Q3 — ×1,020</p>
+    <div class="chart" id="c_hw3_ppl"></div>
+    <p style="font-size:14px">NVFP4 на коде портит вдвое меньше, чем на обычном тексте: ×1,009 против ×1,029. Для кодового агента это лучший случай.</p>
+  </div>
+  <div class="card">
+    <p class="chart-title">Пропускная способность при 8 запросах</p>
+    <p class="chart-sub">Токенов ответа в секунду суммарно</p>
+    <div class="chart" id="c_hw3_thr"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Вклад отдельных шагов (абляции)</h3>
+  <div class="grid2">
+    <div>
+      <p class="chart-title">MTP: какой длины черновик</p>
+      <p class="chart-sub">TPOT p50, мс, FP8. 0 = без MTP</p>
+      <div class="legend" id="lg_hw3_mtp"></div>
+      <div class="chart" id="c_hw3_mtp"></div>
+      <p style="font-size:14px">k = 3: ×1,7 при 1 запросе, 3,1 токена за шаг. Цена — память: голова MTP отнимает 21 % KV-кэша, и при 8 запросах первый токен ждут 11 с вместо 4. k = 5 быстрее, но ещё −7 % кэша.</p>
+    </div>
+    <div>
+      <h4>Префикс-кэш: что будет, если выключить</h4>
+      <table>
+        <tr><th></th><th class="n">С кэшем</th><th class="n">Без</th></tr>
+        <tr><td>TTFT, 1 пользователь</td><td class="n">2,42 с</td><td class="n">5,59 с</td></tr>
+        <tr><td>TPOT, 4 запроса</td><td class="n">31 мс</td><td class="n">46 мс</td></tr>
+        <tr><td>Ток/с, 8 запросов</td><td class="n">90</td><td class="n">46</td></tr>
+        <tr><td>TTFT p50, 8 запросов</td><td class="n">11 с</td><td class="n">29 с</td></tr>
+      </table>
+      <p style="font-size:14px">Самый дешёвый рычаг: включён по умолчанию. Его легко сломать, если менять начало промпта (время в системном промпте, порядок инструментов).</p>
+      <h4>FP8 KV-кэш или FlashInfer? Контрольный прогон</h4>
+      <p style="font-size:14px">FP8-кэш в vLLM работает только с бэкендом FlashInfer, поэтому менялись сразу две вещи. Прогон «FlashInfer + обычный кэш» их разделил:</p>
+      <table>
+        <tr><th>Переход</th><th class="n">TPOT 1 запр.</th><th class="n">TTFT</th><th class="n">Кэш, тыс. ток.</th></tr>
+        <tr><td>FlashAttention → FlashInfer</td><td class="n"><b>15,8 → 11,4</b></td><td class="n">2,42 → 2,43</td><td class="n">159 → 145</td></tr>
+        <tr><td>KV BF16 → FP8</td><td class="n">11,4 → 11,3</td><td class="n"><b>2,43 → 2,68</b></td><td class="n"><b>145 → 249</b></td></tr>
+      </table>
+      <p style="font-size:14px">Ускорение даёт бэкенд, вместимость даёт FP8-кэш, а он же стоит +0,25 с к первому токену.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>5. До и после относительно ограничений</h3>
+  <div class="tablewrap"><table>
+    <tr><th>#</th><th>Ограничение</th><th class="n">FP8 (точка отсчёта)</th><th class="n">FP8 + MTP3 (прод сейчас)</th><th class="n">Итог: NVFP4 + MTP3 + FlashInfer + FP8 KV</th><th class="n">Изменение</th></tr>
+    <tr><td>L1</td><td>TTFT ≤ 2,0 с</td><td class="n"><span class="bad">2,39</span></td><td class="n"><span class="bad">2,42</span></td><td class="n"><span class="bad">2,14</span></td><td class="n">−10 %</td></tr>
+    <tr><td>L2</td><td>TPOT 1 запрос ≤ 20 мс</td><td class="n"><span class="bad">26,7</span></td><td class="n"><span class="ok">15,8</span></td><td class="n"><span class="ok">7,0</span></td><td class="n">×3,8</td></tr>
+    <tr><td>L3</td><td>TPOT 4 запроса ≤ 30 мс</td><td class="n"><span class="bad">40,7</span></td><td class="n"><span class="bad">31,2</span></td><td class="n"><span class="ok">16,5</span></td><td class="n">×2,5</td></tr>
+    <tr><td>M1</td><td>Видеопамять ≤ 45 ГиБ</td><td class="n"><span class="ok">42,1</span></td><td class="n"><span class="ok">42,0</span></td><td class="n"><span class="ok">42,5</span></td><td class="n">—</td></tr>
+    <tr><td>M2</td><td>≥ 4 сессий по 64k</td><td class="n"><span class="bad">3,07</span></td><td class="n"><span class="bad">2,43</span></td><td class="n"><span class="ok">6,22</span></td><td class="n">×2,0</td></tr>
+    <tr><td>Q1</td><td>GSM8K ≥ 88,75 %</td><td class="n"><span class="ok">91,0</span></td><td class="n"><span class="ok">91,75</span></td><td class="n"><span class="ok">90,25</span></td><td class="n">−0,75 п.п.</td></tr>
+    <tr><td>Q2</td><td>IFEval ≥ 80,3 %</td><td class="n"><span class="ok">82,3</span></td><td class="n"><span class="ok">83,0</span></td><td class="n"><span class="ok">82,7</span></td><td class="n">+0,4 п.п.</td></tr>
+    <tr><td>Q3</td><td>PPL ≤ ×1,02 к BF16</td><td class="n"><span class="ok">1,0018</span></td><td class="n"><span class="ok">1,0018</span></td><td class="n"><span class="ok">1,0183</span></td><td class="n">+1,7 %</td></tr>
+    <tr><td>—</td><td>Чекпойнт на диске</td><td class="n">29 ГиБ</td><td class="n">29 ГиБ</td><td class="n">21 ГиБ</td><td class="n">−28 %</td></tr>
+  </table></div>
+  <div class="callout warn"><b>Выполнено 7 из 8: L1 промахнулся на 7 %</b>Конфигурация NVFP4 + MTP3 без FP8-кэша выполняет L1 (1,97 с), но не выполняет M2 (3,97 сессии).
+  Абляция показала, что это не случайность: +0,2 с к первому токену — прямая цена FP8-кэша, который и даёт вместимость. Для агента, у которого полный ответ на порядок
+  дольше первого токена, выбран вариант с FP8-кэшем: −0,17 с на первом токене, но +8,7 с выигрыша на ответе в 1,5 тыс. токенов и в 1,6 раза больше сессий.</div>
+  <details><summary>Все 11 конфигураций: скорость, память, качество</summary><div class="tablewrap"><table id="t_hw3_all"></table></div></details>
+</div>
+
+<div class="card">
+  <h3>6. Инженерный вывод</h3>
+  <div class="grid2">
+    <div>
+      <h4>Компромиссы</h4>
+      <ul style="font-size:15px">
+        <li><b>MTP</b> — почти бесплатный ×1,7 для одного пользователя, но съедает 21 % KV-кэша.</li>
+        <li><b>Префикс-кэш</b> — самый большой рычаг по первому токену (×2,3), хрупкий к изменению начала промпта.</li>
+        <li><b>FlashInfer</b> — скрытый рычаг: ×1,4 к decode без изменения модели. Нашёлся только благодаря абляции.</li>
+        <li><b>FP8 KV</b> — +71 % вместимости при ΔPPL 0,03 %, цена +0,25 с TTFT и сборка FlashInfer под Blackwell.</li>
+        <li><b>NVFP4</b> — единственный шаг с заметной ценой качества (PPL +1,8 %), но и самый большой выигрыш.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Когда оправдано, а когда избыточно</h4>
+      <ul style="font-size:15px">
+        <li><b>Оправдано:</b> одна карта, длинные контексты, несколько параллельных сессий, задержку определяет генерация.</li>
+        <li><b>Избыточно для чата одного пользователя:</b> FP8 + MTP уже дают 15,8 мс/токен.</li>
+        <li><b>Избыточно, где важна каждая доля качества</b> (длинные тексты, перевод): лучше FP8 + FlashInfer + FP8 KV — 3,8 сессии и 11,3 мс без измеримой потери.</li>
+        <li><b>Для пакетной обработки</b> MTP почти не помогает: правильный рычаг — больший батч.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="lessons">Что из этого следует</h2>
+<div class="gloss">
+  <div><b>1. Сначала посчитать потолок</b>Во всех трёх работах decode шёл на 60–82 % от «пропускная способность ÷ байты весов». Это сразу говорит, что оптимизировать ядра бесполезно, а уменьшать байты и получать больше токенов за чтение — полезно.</div>
+  <div><b>2. Квантизация бьёт прунинг</b>Шум в каждом слое модель переносит намного лучше, чем потерю целых слоёв. 3 бита на всех 64 слоях лучше 4 бит на 44 даже после дистилляции.</div>
+  <div><b>3. Спекуляция — лучший «бесплатный» приём</b>MTP дал ×1,7–1,9 на обеих картах без потерь качества. Его цена — память, и на маленькой карте она быстро становится ограничением.</div>
+  <div><b>4. Память важнее скорости</b>На 12 ГБ она решала, что вообще запустится; на 48 ГБ — сколько сессий обслужится одновременно. Освобождённую память выгоднее отдать под кэш, чем оставить пустой.</div>
+  <div><b>5. Одна метрика качества врёт</b>Наивный прунинг: перплексия 53 240 при HellaSwag 42 %. NVFP4: GSM8K в шуме, а по-токенное сравнение показывает −7 % совпадений. Нужна чувствительная метрика плюс задачи.</div>
+  <div><b>6. Абляции находят неочевидное</b>Ускорение «от FP8-кэша» оказалось ускорением от бэкенда внимания. Без контрольного прогона вывод был бы неверным.</div>
+</div>
+
+<footer>
+  Железо: ДЗ 1–2 — RTX 3060 12 ГБ (360 ГБ/с); лечение в ДЗ 2 и ДЗ 3 — RTX PRO 5000 Blackwell 48 ГБ (1344 ГБ/с). Ryzen 7 7700, 30 ГБ DDR5.
+  Софт: llama.cpp a4d4f2f (ДЗ 1–2), vLLM 0.34.0 + FlashInfer 0.7.3 (ДЗ 3). Сырые данные и скрипты — в папках hw1, hw2, hw3 репозитория.
+</footer>
+</main>
+
+<script>
+// ---------------- data ----------------
+const D = {
+  hw1Steps: [
+    { label: "Q4_K_M, 44 слоя на GPU, остальное на CPU", value: 7.6, base: true },
+    { label: "IQ3_XXS целиком на GPU", value: 21.0 },
+    { label: "+ MTP, черновик 1 токен (код)", value: 33.1 },
+    { label: "+ MTP, черновик 2 токена (код)", value: 38.8, top: true },
+    { label: "+ MTP, черновик 2 токена (проза)", value: 34.4 },
+  ],
+  hw1Offload: {
+    series: [
+      { name: "Q4_K_M", pts: [[0,3.20],[16,4.23],[24,4.82],[32,5.63],[40,6.79],[44,7.63]] },
+      { name: "IQ3_XXS", pts: [[32,7.00],[48,10.68],[56,13.52],[65,21.0]] },
+    ],
+  },
+  hw1Req: [
+    { label: "Q4_K_M, выгрузка", parts: [8.6, 53] },
+    { label: "IQ3_XXS на GPU", parts: [6.7, 19] },
+    { label: "IQ3_XXS + MTP", parts: [6.7, 11] },
+  ],
+  hw2: [
+    { label: "q4_base · 64 слоя, выгрузка", k: 0, ppl: 5.93, hs: 83.0, dec: 8.19, base: true },
+    { label: "iq3_base · 64 слоя", k: 0, ppl: 6.13, hs: 82.3, dec: 19.25, base: true },
+    { label: "prune8 · 56 слоёв", k: 8, ppl: 6.65, hs: 77.0, dec: 11.41 },
+    { label: "prune12 · 52", k: 12, ppl: 7.40, hs: 72.0, dec: 14.28 },
+    { label: "prune16 · 48", k: 16, ppl: 8.60, hs: 67.0, dec: 18.94 },
+    { label: "prune20 · 44 (влезла целиком)", k: 20, ppl: 10.57, hs: 59.8, dec: 23.75, top: true },
+    { label: "prune24 · 40", k: 24, ppl: 13.29, hs: 56.5, dec: 25.55 },
+    { label: "prune28 · 36", k: 28, ppl: 20.53, hs: 50.5, dec: 27.74 },
+  ],
+  heal: [
+    { label: "q4_base, 64 слоя", ppl: 5.93, hs: 82.8, base: true },
+    { label: "iq3_base, 64 слоя", ppl: 6.13, hs: 82.0, base: true },
+    { label: "prune20, без лечения", ppl: 10.57, hs: 59.0 },
+    { label: "prune20 + KD-LoRA, 100 шагов", ppl: 7.96, hs: 72.8 },
+    { label: "prune20 + KD-LoRA, 512 шагов", ppl: 7.83, hs: 71.8, top: true },
+  ],
+  hw3Steps: ["fp8","fp8_mtp3","fp8_mtp3_kv8","nvfp4_mtp3","nvfp4_mtp3_kv8"],
+  hw3Names: { fp8: "FP8", fp8_mtp3: "FP8 + MTP3 (прод)", fp8_mtp3_kv8: "FP8 + MTP3 + FlashInfer + FP8 KV",
+              nvfp4_mtp3: "NVFP4 + MTP3", nvfp4_mtp3_kv8: "NVFP4 + MTP3 + FlashInfer + FP8 KV (итог)" },
+  // name: [ttftWarm s, ttftCold s, tpot c1,c2,c4,c8 ms, ttft c8 s, thr c8, accept, kvTok k, sessions, weightsGiB, gsm8k, ifeval, ppl, pplCode, pplWeb, top1]
+  hw3: {
+    bf16_offload:   { n: "BF16, 12 ГБ в ОЗУ (эталон)", ttft: null, gsm: 90.75, ife: null, ppl: 1, pc: 1, pw: 1, top1: 100, w: "38,1 + 12 в ОЗУ", kv: 24, ses: null },
+    fp8:            { n: "FP8", ttft: 2.39, cold: 5.38, tpot: [26.7,34.0,40.7,62.7], t8: 4.2, thr: 81, acc: null, kv: 201, ses: 3.07, w: 27.55, gsm: 91.0, ife: 82.3, ppl: 1.0018, pc: 1.0015, pw: 1.0021, top1: 97.9 },
+    fp8_mtp1:       { n: "FP8 + MTP1", ttft: 2.46, cold: 5.54, tpot: [23.8,26.1,37.0,64.5], t8: 4.4, thr: 92, acc: 1.88, kv: 174, ses: 2.66, w: 27.99 },
+    fp8_mtp2:       { n: "FP8 + MTP2", ttft: 2.44, cold: 5.55, tpot: [18.1,24.7,32.9,56.8], t8: 5.6, thr: 89, acc: 2.57, kv: 166, ses: 2.53, w: 27.99 },
+    fp8_mtp3:       { n: "FP8 + MTP3 (прод)", ttft: 2.42, cold: 5.42, tpot: [15.8,18.8,31.2,46.3], t8: 11.1, thr: 90, acc: 3.09, kv: 159, ses: 2.43, w: 27.99, gsm: 91.75, ife: 83.0, ppl: 1.0018, pc: 1.0015, pw: 1.0021, top1: 97.9 },
+    fp8_mtp5:       { n: "FP8 + MTP5", ttft: 2.48, cold: 5.54, tpot: [14.2,18.1,23.6,40.4], t8: 16.6, thr: 95, acc: 3.73, kv: 148, ses: 2.25, w: 27.99 },
+    fp8_noprefix:   { n: "FP8 + MTP3 без префикс-кэша", ttft: 5.59, cold: 5.46, tpot: [17.1,26.7,46.2,68.0], t8: 29.4, thr: 46, acc: 3.01, kv: 170, ses: 2.59, w: 27.99 },
+    fp8_mtp3_fi:    { n: "FP8 + MTP3 + FlashInfer (KV BF16)", ttft: 2.43, cold: 5.48, tpot: [11.4,18.0,22.2,34.4], t8: 12.3, thr: 119, acc: 3.08, kv: 145, ses: 2.22, w: 27.99 },
+    fp8_mtp3_kv8:   { n: "FP8 + MTP3 + FlashInfer + FP8 KV", ttft: 2.68, cold: 6.05, tpot: [11.3,13.1,19.6,47.7], t8: 6.8, thr: 103, acc: 3.12, kv: 249, ses: 3.80, w: 27.99, gsm: 91.75, ife: 83.0, ppl: 1.0021, pc: 1.0018, pw: 1.0024, top1: 97.8 },
+    nvfp4_mtp3:     { n: "NVFP4 + MTP3", ttft: 1.97, cold: 4.33, tpot: [12.8,17.3,18.8,38.7], t8: 5.4, thr: 139, acc: 3.17, kv: 260, ses: 3.97, w: 19.75, gsm: 89.75, ife: 83.3, ppl: 1.0189, pc: 1.0092, pw: 1.0288, top1: 93.3 },
+    nvfp4_mtp3_kv8: { n: "NVFP4 + MTP3 + FlashInfer + FP8 KV (итог)", ttft: 2.14, cold: 4.70, tpot: [7.0,11.8,16.5,31.4], t8: 6.2, thr: 151, acc: 3.12, kv: 408, ses: 6.22, w: 19.75, gsm: 90.25, ife: 82.7, ppl: 1.0183, pc: 1.0097, pw: 1.0269, top1: 93.3 },
+  },
+};
+
+// ---------------- helpers ----------------
+const NS = "http://www.w3.org/2000/svg";
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = (v, d = 1) => v == null ? "—" : v.toLocaleString("ru-RU", { minimumFractionDigits: d, maximumFractionDigits: d });
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
+const tip = document.getElementById("tip");
+function showTip(evt, title, rows) {
+  tip.replaceChildren();
+  const t = document.createElement("div"); t.className = "t"; t.textContent = title; tip.appendChild(t);
+  for (const r of rows) {
+    const row = document.createElement("div"); row.className = "r";
+    const i = document.createElement("i"); i.style.background = r.color; row.appendChild(i);
+    const b = document.createElement("b"); b.textContent = r.value; row.appendChild(b);
+    if (r.name) { const s = document.createElement("span"); s.textContent = r.name; row.appendChild(s); }
+    tip.appendChild(row);
+  }
+  tip.style.display = "block";
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + w > innerWidth - 8) x = evt.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = evt.clientY - h - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p; return v; }
+function legend(id, items, box = false) {
+  const lg = document.getElementById(id); if (!lg) return; lg.replaceChildren();
+  for (const it of items) {
+    const s = document.createElement("span"); const i = document.createElement("i");
+    if (box) i.className = "box"; i.style.background = it.color; s.appendChild(i);
+    s.appendChild(document.createTextNode(it.name)); lg.appendChild(s);
+  }
+}
+
+// Horizontal bars, one value per row. rows: {label, value, color?}. opts: unit, digits, ref {value,label}, min
+function hbar(id, rows, opts = {}) {
+  const host = document.getElementById(id); host.replaceChildren();
+  const W = Math.max(320, host.clientWidth || 760), labelW = Math.min(opts.labelW || 300, W * 0.46), rowH = 30, top = opts.ref ? 22 : 6, bottom = 24;
+  const H = top + rows.length * rowH + bottom;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": opts.aria || "" }, host);
+  const min = opts.min ?? 0;
+  const max = opts.max ?? niceMax(Math.max(...rows.map(r => r.value), opts.ref ? opts.ref.value : 0) * 1.08);
+  const x0 = labelW, x1 = W - 70;
+  const sx = v => x0 + (v - min) / (max - min) * (x1 - x0);
+  const ticks = opts.ticks || 5;
+  for (let i = 0; i <= ticks; i++) {
+    const v = min + (max - min) * i / ticks, x = sx(v);
+    el("line", { x1: x, x2: x, y1: top - 4, y2: H - bottom, stroke: cssv(i === 0 ? "--axis" : "--grid"), "stroke-width": 1 }, svg);
+    txt(svg, x, H - 8, fmt(v, opts.tickDigits ?? 0), { "text-anchor": "middle", "font-size": 11, fill: cssv("--text-secondary") });
+  }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH, bh = 18, by = y + (rowH - bh) / 2;
+    const lt = txt(svg, x0 - 10, y + rowH / 2 + 4, r.short || r.label, { "text-anchor": "end", "font-size": 13, fill: cssv("--text-primary"), "font-weight": r.top ? 650 : 400 });
+    for (let fs = 13; fs > 10 && lt.getComputedTextLength() > x0 - 14; fs -= 0.5) lt.setAttribute("font-size", fs);
+    const w = Math.max(2, sx(r.value) - x0);
+    const color = r.color || (r.base ? cssv("--neutral-bar") : cssv("--series-1"));
+    // bar with rounded data end anchored to baseline
+    const rad = Math.min(4, w / 2);
+    el("path", { d: `M${x0},${by} H${x0 + w - rad} Q${x0 + w},${by} ${x0 + w},${by + rad} V${by + bh - rad} Q${x0 + w},${by + bh} ${x0 + w - rad},${by + bh} H${x0} Z`, fill: color }, svg);
+    txt(svg, x0 + w + 6, y + rowH / 2 + 4, (opts.prefix || "") + fmt(r.value, opts.digits ?? 1) + (opts.unit || ""), { "font-size": 12.5, fill: cssv("--text-primary"), "font-weight": r.top ? 650 : 400 });
+    const hit = el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent", tabindex: 0 }, svg);
+    const tipRows = r.tip || [{ color, value: fmt(r.value, opts.digits ?? 1) + (opts.unit || ""), name: opts.valueName || "" }];
+    hit.addEventListener("pointermove", e => showTip(e, r.label, tipRows));
+    hit.addEventListener("pointerleave", hideTip);
+    hit.addEventListener("focus", () => { const b = hit.getBoundingClientRect(); showTip({ clientX: b.left + b.width * .6, clientY: b.top }, r.label, tipRows); });
+    hit.addEventListener("blur", hideTip);
+  });
+  if (opts.ref) {
+    const x = sx(opts.ref.value);
+    el("line", { x1: x, x2: x, y1: top - 6, y2: H - bottom, stroke: cssv("--text-secondary"), "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    txt(svg, x, top - 9, opts.ref.label, { "text-anchor": "middle", "font-size": 11.5, fill: cssv("--text-secondary") });
+  }
+}
+
+// Stacked horizontal bars. rows: {label, parts[]}; parts names/colors in opts.parts
+function hstack(id, rows, opts) {
+  const host = document.getElementById(id); host.replaceChildren();
+  const W = Math.max(320, host.clientWidth || 760), labelW = Math.min(200, W * 0.4), rowH = 32, top = 6, bottom = 24, H = top + rows.length * rowH + bottom;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img" }, host);
+  const max = niceMax(Math.max(...rows.map(r => r.parts.reduce((a, b) => a + b, 0))) * 1.05);
+  const x0 = labelW, x1 = W - 70, sx = v => x0 + v / max * (x1 - x0);
+  for (let i = 0; i <= 5; i++) { const v = max * i / 5, x = sx(v);
+    el("line", { x1: x, x2: x, y1: top, y2: H - bottom, stroke: cssv(i ? "--grid" : "--axis") }, svg);
+    txt(svg, x, H - 8, fmt(v, 0), { "text-anchor": "middle", "font-size": 11, fill: cssv("--text-secondary") }); }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH, bh = 20, by = y + (rowH - bh) / 2; let acc = 0;
+    txt(svg, x0 - 10, y + rowH / 2 + 4, r.label, { "text-anchor": "end", "font-size": 13, fill: cssv("--text-primary") });
+    r.parts.forEach((p, j) => {
+      const xa = sx(acc) + (j ? 1 : 0), xb = sx(acc + p) - 1; acc += p;
+      el("rect", { x: xa, y: by, width: Math.max(1, xb - xa), height: bh, rx: j === r.parts.length - 1 ? 3 : 0, fill: opts.parts[j].color }, svg);
+    });
+    const total = r.parts.reduce((a, b) => a + b, 0);
+    txt(svg, sx(total) + 6, y + rowH / 2 + 4, "≈ " + fmt(total, 0) + " с", { "font-size": 12.5, fill: cssv("--text-primary"), "font-weight": 600 });
+    const hit = el("rect", { x: 0, y, width: W, height: rowH, fill: "transparent", tabindex: 0 }, svg);
+    const rowsT = r.parts.map((p, j) => ({ color: opts.parts[j].color, value: fmt(p, 1) + " с", name: opts.parts[j].name }));
+    hit.addEventListener("pointermove", e => showTip(e, r.label, rowsT)); hit.addEventListener("pointerleave", hideTip);
+  });
+}
+
+// Line chart with crosshair. series: {name, color, pts:[[x,y]]}. opts: xs (snap positions), xLabel(x), xPos(x)->0..1, yMax, unit, refs [{y,label}]
+function lineChart(id, series, opts) {
+  const host = document.getElementById(id); host.replaceChildren();
+  const W = Math.max(320, host.clientWidth || 760), H = opts.h || 300, L = 48, R = 20, T = 12, B = 38;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img" }, host);
+  const allY = series.flatMap(s => s.pts.map(p => p[1])).concat((opts.refs || []).map(r => r.y));
+  const yMax = opts.yMax || niceMax(Math.max(...allY) * 1.1);
+  const xPos = opts.xPos || (x => (x - opts.xMin) / (opts.xMax - opts.xMin));
+  const sx = x => L + xPos(x) * (W - L - R), sy = y => T + (1 - y / yMax) * (H - T - B);
+  for (let i = 0; i <= 5; i++) { const v = yMax * i / 5, y = sy(v);
+    el("line", { x1: L, x2: W - R, y1: y, y2: y, stroke: cssv(i ? "--grid" : "--axis") }, svg);
+    txt(svg, L - 8, y + 4, fmt(v, 0), { "text-anchor": "end", "font-size": 11, fill: cssv("--text-secondary") }); }
+  for (const x of opts.xTicks) txt(svg, sx(x), H - B + 18, opts.xLabel ? opts.xLabel(x) : String(x), { "text-anchor": "middle", "font-size": 11.5, fill: cssv("--text-secondary") });
+  if (opts.xTitle) txt(svg, (L + W - R) / 2, H - 4, opts.xTitle, { "text-anchor": "middle", "font-size": 12, fill: cssv("--text-secondary") });
+  for (const r of opts.refs || []) {
+    const x1 = r.x1 != null ? sx(r.x1) : L, x2 = r.x2 != null ? sx(r.x2) : W - R;
+    el("line", { x1, x2, y1: sy(r.y), y2: sy(r.y), stroke: cssv("--text-secondary"), "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    txt(svg, x2 - 2, sy(r.y) - 5, r.label, { "text-anchor": "end", "font-size": 11, fill: cssv("--text-secondary") });
+  }
+  for (const s of series) {
+    el("polyline", { points: s.pts.map(p => `${sx(p[0])},${sy(p[1])}`).join(" "), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+    for (const p of s.pts) el("circle", { cx: sx(p[0]), cy: sy(p[1]), r: 4, fill: s.color, stroke: cssv("--surface-1"), "stroke-width": 2 }, svg);
+  }
+  const cross = el("line", { y1: T, y2: H - B, stroke: cssv("--axis"), "stroke-width": 1, visibility: "hidden" }, svg);
+  const hit = el("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent" }, svg);
+  const snap = opts.snap || [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort((a, b) => a - b);
+  hit.addEventListener("pointermove", e => {
+    const b = svg.getBoundingClientRect(), mx = (e.clientX - b.left) / b.width * W;
+    let best = snap[0]; for (const x of snap) if (Math.abs(sx(x) - mx) < Math.abs(sx(best) - mx)) best = x;
+    cross.setAttribute("x1", sx(best)); cross.setAttribute("x2", sx(best)); cross.setAttribute("visibility", "visible");
+    const rows = series.map(s => { const p = s.pts.find(q => q[0] === best); return { color: s.color, value: p ? fmt(p[1], opts.digits ?? 1) + (opts.unit || "") : "—", name: s.name }; });
+    showTip(e, opts.tipTitle ? opts.tipTitle(best) : String(best), rows);
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+}
+
+// ---------------- render ----------------
+function render() {
+  const S = [1, 2, 3, 4, 5].map(i => cssv("--series-" + i));
+  // HW1
+  hbar("c_hw1_steps", D.hw1Steps, { unit: " ток/с", valueName: "decode", labelW: 310 });
+  const t1 = document.getElementById("t_hw1_steps");
+  t1.innerHTML = "<tr><th>Конфигурация</th><th class='n'>Decode, ток/с</th><th class='n'>К исходной</th></tr>";
+  for (const r of D.hw1Steps) { const tr = t1.insertRow(); tr.insertCell().textContent = r.label;
+    const c1 = tr.insertCell(); c1.className = "n"; c1.textContent = fmt(r.value);
+    const c2 = tr.insertCell(); c2.className = "n"; c2.textContent = "×" + fmt(r.value / 7.6, 2); }
+  const off = D.hw1Offload.series.map((s, i) => ({ ...s, color: S[i] }));
+  legend("lg_hw1_offload", off);
+  lineChart("c_hw1_offload", off, { xMin: 0, xMax: 65, xTicks: [0, 16, 24, 32, 40, 48, 56, 65], unit: " ток/с", h: 260,
+    xTitle: "слоёв на GPU из 65", tipTitle: x => x + " слоёв на GPU", yMax: 24 });
+  const parts = [{ name: "prefill 4k токенов", color: S[0] }, { name: "генерация 400 токенов", color: S[1] }];
+  legend("lg_hw1_req", parts, true);
+  hstack("c_hw1_req", D.hw1Req, { parts });
+  // HW2
+  hbar("c_hw2_speed", D.hw2.map(r => ({ ...r, value: r.dec })), { labelW: 250, valueName: "ток/с", max: 30, ticks: 6 });
+  hbar("c_hw2_hs", D.hw2.map(r => ({ ...r, value: r.hs })), { labelW: 250, valueName: "% HellaSwag", min: 0, max: 100, unit: " %" });
+  const pr = { name: "Q4_K_M с прунингом", color: S[0], pts: [[0, 5.93], ...D.hw2.filter(r => r.k).map(r => [r.k, r.ppl])] };
+  lineChart("c_hw2_ppl", [pr], { xMin: 0, xMax: 28, xTicks: [0, 8, 12, 16, 20, 24, 28], digits: 2, h: 260, yMax: 24,
+    xTitle: "удалено слоёв из 64", tipTitle: x => x ? `удалено ${x} слоёв` : "исходная Q4_K_M",
+    refs: [{ y: 6.13, label: "IQ3_XXS, 64 слоя: 6,13" }] });
+  hbar("c_heal_ppl", D.heal.map(r => ({ ...r, value: r.ppl })), { labelW: 250, digits: 2, valueName: "PPL", max: 12 });
+  hbar("c_heal_hs", D.heal.map(r => ({ ...r, value: r.hs })), { labelW: 250, valueName: "% HellaSwag", min: 0, max: 100, unit: " %" });
+  // HW3
+  const st = D.hw3Steps.map((k, i) => ({ name: D.hw3Names[k], color: S[i], pts: D.hw3[k].tpot.map((v, j) => [[1, 2, 4, 8][j], v]) }));
+  legend("lg_hw3_tpot", st);
+  lineChart("c_hw3_tpot", st, { xTicks: [1, 2, 4, 8], xPos: x => Math.log2(x) / 3, unit: " мс", h: 320, yMax: 70,
+    xTitle: "одновременных запросов", tipTitle: x => ({ 1: "1 запрос", 2: "2 одновременных запроса", 4: "4 одновременных запроса", 8: "8 одновременных запросов" })[x],
+    refs: [{ y: 20, label: "L2: 20 мс", x1: 1, x2: 1.6 }, { y: 30, label: "L3: 30 мс", x1: 3, x2: 5.3 }] });
+  const SH = { fp8: "FP8", fp8_mtp3: "FP8 + MTP3 (прод)", fp8_mtp3_kv8: "FP8 + MTP3 + FP8 KV*", nvfp4_mtp3: "NVFP4 + MTP3", nvfp4_mtp3_kv8: "NVFP4 + MTP3 + FP8 KV* (итог)" };
+  const row = (k, f) => ({ label: D.hw3[k].n, short: SH[k], value: f(D.hw3[k]), base: k === "fp8", top: k === "nvfp4_mtp3_kv8" });
+  hbar("c_hw3_ttft", D.hw3Steps.map(k => row(k, d => d.ttft)), { labelW: 330, unit: " с", digits: 2, max: 3, ref: { value: 2, label: "цель 2,0 с" }, valueName: "TTFT p50" });
+  hbar("c_hw3_cap", D.hw3Steps.map(k => row(k, d => d.ses)), { labelW: 330, digits: 2, max: 7, ticks: 7, ref: { value: 4, label: "цель 4" }, valueName: "сессий по 64k",
+    });
+  hbar("c_hw3_ppl", D.hw3Steps.map(k => ({ ...row(k, d => (d.ppl - 1) * 100), tip: [{ color: cssv("--series-1"), value: "×" + fmt(D.hw3[k].ppl, 4), name: "весь текст" }, { color: cssv("--series-2"), value: "×" + fmt(D.hw3[k].pc, 4), name: "код" }, { color: cssv("--series-3"), value: "×" + fmt(D.hw3[k].pw, 4), name: "веб-текст" }] })),
+    { labelW: 330, digits: 2, prefix: "+", unit: " %", max: 2.5, ticks: 5, tickDigits: 1, ref: { value: 2, label: "порог +2 %" } });
+  hbar("c_hw3_thr", D.hw3Steps.map(k => row(k, d => d.thr)), { labelW: 330, digits: 0, unit: " ток/с", max: 160, ticks: 8, valueName: "8 параллельных" });
+  const mk = [0, 1, 2, 3, 5], mkKey = ["fp8", "fp8_mtp1", "fp8_mtp2", "fp8_mtp3", "fp8_mtp5"];
+  const ms = [{ name: "1 запрос", color: S[0], pts: mk.map((k, i) => [k, D.hw3[mkKey[i]].tpot[0]]) },
+              { name: "4 запроса", color: S[1], pts: mk.map((k, i) => [k, D.hw3[mkKey[i]].tpot[2]]) }];
+  legend("lg_hw3_mtp", ms);
+  lineChart("c_hw3_mtp", ms, { xMin: 0, xMax: 5, xTicks: [0, 1, 2, 3, 5], unit: " мс", h: 240, yMax: 45, xTitle: "длина черновика MTP",
+    tipTitle: x => x ? `черновик ${x}, принято ${fmt(D.hw3[mkKey[mk.indexOf(x)]].acc, 2)} ток/шаг` : "без MTP" });
+  // full table
+  const T = document.getElementById("t_hw3_all");
+  T.innerHTML = "<tr><th>Конфигурация</th><th class='n'>TTFT, с</th><th class='n'>TPOT 1 / 4 / 8, мс</th><th class='n'>Ток/с, 8</th><th class='n'>Принято за шаг</th><th class='n'>Веса, ГиБ</th><th class='n'>KV, тыс. ток.</th><th class='n'>Сессий 64k</th><th class='n'>GSM8K</th><th class='n'>IFEval</th><th class='n'>PPL к BF16</th><th class='n'>top-1</th></tr>";
+  for (const [k, d] of Object.entries(D.hw3)) {
+    const tr = T.insertRow(); if (k === "nvfp4_mtp3_kv8") tr.className = "hl";
+    const cells = [d.n, fmt(d.ttft, 2), d.tpot ? d.tpot.map(v => fmt(v)).join(" / ") : "—", d.thr ?? "—", fmt(d.acc, 2),
+      typeof d.w === "number" ? fmt(d.w, 2) : d.w, d.kv, d.ses ? fmt(d.ses, 2) : "—", fmt(d.gsm, 2), d.ife ? fmt(d.ife) : "—",
+      d.ppl ? "×" + fmt(d.ppl, 4) : "—", d.top1 ? fmt(d.top1) + " %" : "—"];
+    cells.forEach((c, i) => { const td = tr.insertCell(); td.textContent = c; if (i) td.className = "n"; });
+  }
+}
+render();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+const tg = document.getElementById("themeToggle"); const modes = ["авто", "светлая", "тёмная"]; let mi = 0;
+tg.addEventListener("click", () => { mi = (mi + 1) % 3; tg.textContent = "Тема: " + modes[mi];
+  if (mi === 0) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = mi === 1 ? "light" : "dark"; render(); });
+</script>
+</body>
+</html>

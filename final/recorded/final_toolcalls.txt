@@ -1,0 +1,10 @@
+[read_file ] OK  read_file({"path": "src/main.py"})
+[run_shell ] OK  run_shell({"command": "pytest -q"})
+[write_file] OK  write_file({"path": "notes/todo.md", "content": "# Release Checklist — Version 1.2\n\n- [ ] Update th)
+[run_shell ] OK  run_shell({"command": "df -h"})
+[read_file ] OK  read_file({"path": "README.md"})
+[write_file] OK  write_file({"path": "hello.py", "content": "from datetime import date\n\nprint(f\"Today's date is: {d)
+[run_shell ] OK  run_shell({"command": "find . -type f -name \"*.py\" | sort"})
+[read_file ] OK  read_file({"path": "config/settings.yaml"})
+
+final: корректных вызовов 8 из 8
